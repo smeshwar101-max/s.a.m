@@ -1,0 +1,12 @@
+{
+  "name": "حاسبه المنظومة الشمسية سام انرجي | Sam Energy",
+  "short_name": "Sam Energy سام انرجي",
+  "description": "تطبيق حاسبة المنظومة الشمسية سام انرجي - المنازل والمصانع والغطاسات والكابلات والمتجر",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d3b46",
+  "theme_color": "#0d3b46",
+  "dir": "rtl",
+  "lang": "ar"
+}
