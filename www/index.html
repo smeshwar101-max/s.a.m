@@ -147,6 +147,7 @@
   }
   .chip.active { background: var(--brand-green); color: #fff; border-color: var(--brand-green); }
 
+  /* Store Grid & Single-Focus Product Category Tiles */
   .store-hero-card {
     background: linear-gradient(135deg, #ffffff 0%, #f1f8f5 100%);
     border: 2px solid var(--brand-green); border-radius: 18px; padding: 20px;
@@ -193,6 +194,7 @@
   .size-picker-box label { font-size: 0.78rem; margin-bottom: 4px; color: var(--brand-dark); }
   .size-picker-box select { padding: 7px 9px; font-size: 0.85rem; font-weight: 700; }
 
+  /* Invoice Styling with Sam Energy Logo */
   .invoice-box {
     background: #ffffff; border: 2px solid var(--brand-dark); border-radius: 16px;
     padding: 20px; margin-top: 16px; box-shadow: 0 8px 24px rgba(13,59,70,0.1);
@@ -237,75 +239,78 @@
     </div>
     <div class="brand-logo-box">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" width="100%" height="100%">
-        <defs>
-          <linearGradient id="samLogoSunGrad_0" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#f7b71d"/>
-            <stop offset="65%" stop-color="#e5c828"/>
-            <stop offset="100%" stop-color="#8bc34a"/>
-          </linearGradient>
-          <linearGradient id="samLogoArrowGrad_0" x1="0%" y1="100%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#145a4c"/>
-            <stop offset="50%" stop-color="#2e8b57"/>
-            <stop offset="100%" stop-color="#8bc34a"/>
-          </linearGradient>
-          <linearGradient id="samLogoBowlGrad_0" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#176152"/>
-            <stop offset="60%" stop-color="#38984e"/>
-            <stop offset="100%" stop-color="#7cb342"/>
-          </linearGradient>
-        </defs>
-        <rect width="320" height="300" rx="28" fill="#ffffff"/>
-        <g fill="url(#samLogoSunGrad_0)">
-          <polygon points="103,104 75,92 98,118"/>
-          <polygon points="113,84 91,63 123,74"/>
-          <polygon points="131,69 120,41 144,64"/>
-          <polygon points="154,61 156,31 168,61"/>
-          <polygon points="178,63 192,36 190,68"/>
-          <polygon points="200,74 222,54 208,84"/>
-          <polygon points="216,96 245,93 219,110"/>
-          <polygon points="218,120 245,134 214,132"/>
-        </g>
-        <path d="M 108 134 A 52 52 0 1 1 206 105" fill="none" stroke="url(#samLogoSunGrad_0)" stroke-width="11" stroke-linecap="round"/>
-        <path d="M 122 156 A 48 48 0 0 0 212 135 L 180 156 L 154 138 Z" fill="url(#samLogoBowlGrad_0)"/>
-        <path d="M 96 164 Q 124 156 150 124 L 174 142 L 210 100 L 198 89 L 234 83 L 227 118 L 216 108 L 175 158 L 151 140 Q 124 166 96 164 Z" fill="url(#samLogoArrowGrad_0)"/>
-        <text x="160" y="216" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="34" fill="#0d3b46" letter-spacing="-0.5">Sam Energy</text>
-        <text x="160" y="262" text-anchor="middle" font-family="Tahoma, Arial, sans-serif" font-weight="800" font-size="33" fill="#0d3b46">سام انرجي</text>
-      </svg>
+  <defs>
+    <linearGradient id="samLogoSunGrad_0" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7b71d"/>
+      <stop offset="65%" stop-color="#e5c828"/>
+      <stop offset="100%" stop-color="#8bc34a"/>
+    </linearGradient>
+    <linearGradient id="samLogoArrowGrad_0" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#145a4c"/>
+      <stop offset="50%" stop-color="#2e8b57"/>
+      <stop offset="100%" stop-color="#8bc34a"/>
+    </linearGradient>
+    <linearGradient id="samLogoBowlGrad_0" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#176152"/>
+      <stop offset="60%" stop-color="#38984e"/>
+      <stop offset="100%" stop-color="#7cb342"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="300" rx="28" fill="#ffffff"/>
+  <g fill="url(#samLogoSunGrad_0)">
+    <polygon points="103,104 75,92 98,118"/>
+    <polygon points="113,84 91,63 123,74"/>
+    <polygon points="131,69 120,41 144,64"/>
+    <polygon points="154,61 156,31 168,61"/>
+    <polygon points="178,63 192,36 190,68"/>
+    <polygon points="200,74 222,54 208,84"/>
+    <polygon points="216,96 245,93 219,110"/>
+    <polygon points="218,120 245,134 214,132"/>
+  </g>
+  <path d="M 108 134 A 52 52 0 1 1 206 105" fill="none" stroke="url(#samLogoSunGrad_0)" stroke-width="11" stroke-linecap="round"/>
+  <path d="M 122 156 A 48 48 0 0 0 212 135 L 180 156 L 154 138 Z" fill="url(#samLogoBowlGrad_0)"/>
+  <path d="M 96 164 Q 124 156 150 124 L 174 142 L 210 100 L 198 89 L 234 83 L 227 118 L 216 108 L 175 158 L 151 140 Q 124 166 96 164 Z" fill="url(#samLogoArrowGrad_0)"/>
+  <text x="160" y="216" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="34" fill="#0d3b46" letter-spacing="-0.5">Sam Energy</text>
+  <text x="160" y="262" text-anchor="middle" font-family="Tahoma, Arial, sans-serif" font-weight="800" font-size="33" fill="#0d3b46">سام انرجي</text>
+</svg>
     </div>
   </div>
 </header>
 
+<!-- Sticky Section Topbar with Single Back Button -->
 <div class="section-topbar no-print" id="section-topbar">
   <div class="topbar-inner">
-    <button type="button" id="btn-back-home" class="btn-back-main">🔙 رجوع للقائمة الرئيسية</button>
+    <button type="button" id="btn-back-home" class="btn-back-main" onclick="if(window.__backSamHome){window.__backSamHome();}">🔙 رجوع للقائمة الرئيسية</button>
     <span id="current-sec-label" class="active-sec-title">🏠 المنظومة المنزلية</span>
   </div>
 </div>
 
 <div class="container">
+
+  <!-- Main Home Menu Grid -->
   <div id="main-menu-view" class="main-menu-view no-print">
     <div class="menu-grid" id="menu-grid">
-      <div class="menu-tile highlighted" data-tab="home" data-title="🏠 المنظومة المنزلية">
+      <div class="menu-tile highlighted" data-tab="home" data-title="🏠 المنظومة المنزلية" onclick="if(window.__openSamTab){window.__openSamTab('home','🏠 المنظومة المنزلية');}">
         <span class="tile-ico">🏠</span>
         <span class="tile-label">المنظومة المنزلية</span>
       </div>
-      <div class="menu-tile" data-tab="factory" data-title="🏭 المصانع والورش">
+      <div class="menu-tile" data-tab="factory" data-title="🏭 المصانع والورش" onclick="if(window.__openSamTab){window.__openSamTab('factory','🏭 المصانع والورش');}">
         <span class="tile-ico">🏭</span>
         <span class="tile-label">المصانع والورش</span>
       </div>
-      <div class="menu-tile" data-tab="pump" data-title="💧 الغطاسات ورفع المياه">
+      <div class="menu-tile" data-tab="pump" data-title="💧 الغطاسات ورفع المياه" onclick="if(window.__openSamTab){window.__openSamTab('pump','💧 الغطاسات ورفع المياه');}">
         <span class="tile-ico">💧</span>
         <span class="tile-label">الغطاسات ورفع المياه</span>
       </div>
-      <div class="menu-tile" data-tab="cables" data-title="🔌 حاسبة الكابلات">
+      <div class="menu-tile" data-tab="cables" data-title="🔌 حاسبة الكابلات" onclick="if(window.__openSamTab){window.__openSamTab('cables','🔌 حاسبة الكابلات');}">
         <span class="tile-ico">🔌</span>
         <span class="tile-label">حاسبة الكابلات</span>
       </div>
-      <div class="menu-tile" data-tab="store" data-title="🏪 متاجر المنظومات الشمسية">
+      <div class="menu-tile" data-tab="store" data-title="🏪 متاجر المنظومات الشمسية" onclick="if(window.__openSamTab){window.__openSamTab('store','🏪 متاجر المنظومات الشمسية');}">
         <span class="tile-ico">🏪</span>
         <span class="tile-label">متاجر المنظومات الشمسية</span>
       </div>
-      <div class="menu-tile" data-tab="history" data-title="📂 سجل الدراسات">
+      <div class="menu-tile" data-tab="history" data-title="📂 سجل الدراسات" onclick="if(window.__openSamTab){window.__openSamTab('history','📂 سجل الدراسات');}">
         <span class="tile-ico">📂</span>
         <span class="tile-label">سجل الدراسات</span>
       </div>
@@ -330,13 +335,14 @@
         </div>
         <div>
           <label>ساعات الذروة الشمسية (PSH)</label>
-          <input type="number" id="home-psh" value="6.2" placeholder="مثال: 6.2" min="0.1" max="12" step="0.1" />
+          <input type="number" id="home-psh" value="" placeholder="مثال: 6.2" min="0.1" max="12" step="0.1" required />
         </div>
         <div>
           <label>نوع وحجم البطارية (جميع الأحجام)</label>
           <select id="home-bat-type">
             <option value="lithium_2.5kwh">بطارية ليثيوم 2.5 kWh (عمق تفريغ 85%)</option>
-            <option value="lithium_5kwh" selected>بطارية ليثيوم 5 kWh (عمق تفريغ 85%)</option>
+            <option value="" selected disabled>-- اختر البطارية --</option>
+            <option value="lithium_5kwh">بطارية ليثيوم 5 kWh (عمق تفريغ 85%)</option>
             <option value="lithium_10kwh">بطارية ليثيوم 10 kWh (عمق تفريغ 85%)</option>
             <option value="lithium_15kwh">بطارية ليثيوم 15 kWh (عمق تفريغ 85%)</option>
             <option value="tubular_100ah">بطارية أنبوبية / جل 100 Ah (12V)</option>
@@ -348,7 +354,8 @@
         <div>
           <label>فولتية النظام (System V)</label>
           <select id="home-sys-volt">
-            <option value="auto" selected>تلقائي حسب حجم الإنفرتر (Auto)</option>
+            <option value="" selected disabled>-- اختر الفولتية --</option>
+            <option value="auto">تلقائي حسب حجم الإنفرتر (Auto)</option>
             <option value="12">12 فولت</option>
             <option value="24">24 فولت</option>
             <option value="48">48 فولت (الأفضل كفاءة)</option>
@@ -360,7 +367,8 @@
             <option value="330">330 واط</option>
             <option value="450">450 واط</option>
             <option value="550">550 واط</option>
-            <option value="585" selected>585 واط</option>
+            <option value="" selected disabled>-- اختر قدرة اللوح --</option>
+            <option value="585">585 واط</option>
             <option value="600">600 واط</option>
             <option value="650">650 واط</option>
             <option value="700">700 واط</option>
@@ -368,16 +376,17 @@
         </div>
         <div>
           <label>مسافة الألواح للإنفرتر (متر)</label>
-          <input type="number" id="home-dist-pv" value="20" min="0.1" />
+          <input type="number" id="home-dist-pv" value="" placeholder="مثال: 20" min="0.1" required />
         </div>
         <div>
           <label>مسافة البطاريات للإنفرتر (متر)</label>
-          <input type="number" id="home-dist-bat" value="3" min="0.1" />
+          <input type="number" id="home-dist-bat" value="" placeholder="مثال: 3" min="0.1" required />
         </div>
         <div>
           <label>نوع معدن الكابلات</label>
           <select id="home-cable-metal">
-            <option value="copper" selected>نحاس (Copper)</option>
+            <option value="" selected disabled>-- اختر نوع الكابل --</option>
+            <option value="copper">نحاس (Copper)</option>
             <option value="aluminum">ألمنيوم (Aluminum)</option>
           </select>
         </div>
@@ -394,9 +403,18 @@
           <button type="button" class="chip" data-cat="heavy">🧺 غسالات ومضخات</button>
         </div>
         <div class="grid-3">
-          <div><label>إضافة جهاز جاهز</label><select id="home-preset-select"></select></div>
-          <div style="display:flex; align-items:flex-end;"><button type="button" id="btn-add-preset" class="btn btn-gold">+ إضافة للقائمة</button></div>
-          <div style="display:flex; align-items:flex-end;"><button type="button" id="btn-add-custom" class="btn btn-outline">+ جهاز مخصص</button></div>
+          <div><label>إضافة جهاز جاهز</label><select id="home-preset-select">
+  <option value="0">💡 إنارة LED منزلية (مجموعة) (120W)</option>
+  <option value="1">📺 شاشة تلفزيون 43 بوصة + ريسيفر (110W)</option>
+  <option value="2">📶 راوتر إنترنت وشواحن هواتف (40W)</option>
+  <option value="3">🧊 ثلاجة منزلية انفرتر (150W)</option>
+  <option value="4">❄️ فريزر متوسط (200W)</option>
+  <option value="5">❄️ مكيف انفرتر 1.5 طن (1200W)</option>
+  <option value="6">🧺 غسالة ملابس أوتوماتيك (500W)</option>
+  <option value="7">💧 مضخة ماء منزلية 1 حصان (750W)</option>
+</select></div>
+          <div style="display:flex; align-items:flex-end;"><button type="button" id="btn-add-preset" class="btn btn-gold" onclick="if(window.__addSamPreset){window.__addSamPreset();}">+ إضافة للقائمة</button></div>
+          <div style="display:flex; align-items:flex-end;"><button type="button" id="btn-add-custom" class="btn btn-outline" onclick="if(window.__addSamCustom){window.__addSamCustom();}">+ جهاز مخصص</button></div>
         </div>
       </div>
       <div class="table-wrap">
@@ -415,7 +433,7 @@
         </table>
       </div>
       <div class="actions-row no-print">
-        <button type="button" id="btn-calc-home" class="btn">⚡ احسب المنظومة المنزلية والتكلفة</button>
+        <button type="button" id="btn-calc-home" class="btn" onclick="if(window.__calcSamHome){window.__calcSamHome();}">⚡ احسب المنظومة المنزلية والتكلفة</button>
       </div>
       <div id="home-result" class="result-box" style="display:none;"></div>
     </div>
@@ -426,26 +444,27 @@
     <div class="card">
       <h2>1. إعدادات المنشأة الصناعية / الورشة</h2>
       <div class="grid-3">
-        <div><label>نظام التغذية الكهربائية</label><select id="fac-phase"><option value="3" selected>ثلاثي الطور (3-Phase 380V)</option><option value="1">أحادي الطور (1-Phase 220V)</option></select></div>
-        <div><label>ساعات الذروة الشمسية</label><input type="number" id="fac-psh" value="6.2" step="0.1" /></div>
+        <div><label>نظام التغذية الكهربائية</label><select id="fac-phase"><option value="" selected disabled>-- اختر النظام --</option><option value="3">ثلاثي الطور (3-Phase 380V)</option><option value="1">أحادي الطور (1-Phase 220V)</option></select></div>
+        <div><label>ساعات الذروة الشمسية</label><input type="number" id="fac-psh" value="" placeholder="مثال: 6.2" step="0.1" required /></div>
         <div>
           <label>قدرة اللوح الشمسي (جميع الأحجام)</label>
           <select id="fac-panel-w">
+            <option value="" selected disabled>-- اختر قدرة اللوح --</option>
             <option value="550">550 واط</option>
-            <option value="585" selected>585 واط</option>
+            <option value="585">585 واط</option>
             <option value="600">600 واط</option>
             <option value="650">650 واط</option>
             <option value="700">700 واط</option>
           </select>
         </div>
-        <div><label>مسافة الألواح للإنفرتر (متر)</label><input type="number" id="fac-dist-pv" value="35" /></div>
-        <div><label>مسافة الإنفرتر للوحة التوزيع (متر)</label><input type="number" id="fac-dist-load" value="25" /></div>
-        <div><label>نوع معدن الكابلات</label><select id="fac-metal"><option value="copper" selected>نحاس (Copper)</option><option value="aluminum">ألمنيوم (Aluminum)</option></select></div>
+        <div><label>مسافة الألواح للإنفرتر (متر)</label><input type="number" id="fac-dist-pv" value="" placeholder="مثال: 35" required /></div>
+        <div><label>مسافة الإنفرتر للوحة التوزيع (متر)</label><input type="number" id="fac-dist-load" value="" placeholder="مثال: 25" required /></div>
+        <div><label>نوع معدن الكابلات</label><select id="fac-metal"><option value="" selected disabled>-- اختر نوع الكابل --</option><option value="copper">نحاس (Copper)</option><option value="aluminum">ألمنيوم (Aluminum)</option></select></div>
       </div>
     </div>
     <div class="card">
       <h2>2. المحركات والمكائن الصناعية</h2>
-      <div class="actions-row no-print"><button type="button" id="btn-add-fac" class="btn btn-outline btn-sm">+ إضافة ماكينة</button></div>
+      <div class="actions-row no-print"><button type="button" id="btn-add-fac" class="btn btn-outline btn-sm" onclick="if(window.__addSamFac){window.__addSamFac();}">+ إضافة ماكينة</button></div>
       <div class="table-wrap">
         <table>
           <thead><tr><th class="col-dev">اسم الماكينة</th><th>القدرة</th><th>الوحدة</th><th>ساعات التشغيل</th><th>نظام الإقلاع</th><th>حذف</th></tr></thead>
@@ -453,7 +472,7 @@
         </table>
       </div>
       <div class="actions-row no-print">
-        <button type="button" id="btn-calc-fac" class="btn">🏭 احسب المنظومة الصناعية</button>
+        <button type="button" id="btn-calc-fac" class="btn" onclick="if(window.__calcSamFac){window.__calcSamFac();}">🏭 احسب المنظومة الصناعية</button>
       </div>
       <div id="fac-result" class="result-box" style="display:none;"></div>
     </div>
@@ -464,45 +483,50 @@
     <div class="card">
       <h2>دراسة الغطاس والمنظومة الشمسية لرفع المياه</h2>
       <div class="grid-3">
-        <div><label>العمق الديناميكي للماء في البئر (متر)</label><input type="number" id="pump-depth" value="120" min="0.1" /></div>
-        <div><label>ارتفاع الخزان فوق سطح الأرض (متر)</label><input type="number" id="pump-tank" value="10" min="0" /></div>
-        <div><label>طول الأنابيب الأفقية (متر)</label><input type="number" id="pump-pipe-len" value="80" min="0" /></div>
+        <div><label>العمق الديناميكي للماء في البئر (متر)</label><input type="number" id="pump-depth" value="" placeholder="مثال: 120" min="0.1" required /></div>
+        <div><label>ارتفاع الخزان فوق سطح الأرض (متر)</label><input type="number" id="pump-tank" value="" placeholder="مثال: 10" min="0" required /></div>
+        <div><label>طول الأنابيب الأفقية (متر)</label><input type="number" id="pump-pipe-len" value="" placeholder="مثال: 80" min="0" required /></div>
         <div>
           <label>كمية الماء المطلوب رفعها في الدقيقة (لتر / دقيقة)</label>
-          <input type="number" id="pump-flow-min" value="120" min="0.1" step="1" />
+          <input type="number" id="pump-flow-min" value="" placeholder="لتر / دقيقة" min="0.1" step="1" required />
         </div>
         <div>
           <label>حجم خط الضخ (من ربع هنش إلى 6 هنش)</label>
-          <select id="pump-pipe-size">
-            <option value="auto" selected>تلقائي حسب كمية الماء (موصى به)</option>
-            <option value="0.25">ربع هنش — 1/4" (DN8 / 12mm)</option>
-            <option value="0.5">نصف هنش — 1/2" (DN15 / 20mm)</option>
-            <option value="0.75">ثلاثة أرباع هنش — 3/4" (DN20 / 25mm)</option>
-            <option value="1">1 هنش (DN25 / 32mm)</option>
-            <option value="1.25">1.25 هنش (DN32 / 40mm)</option>
-            <option value="1.5">1.5 هنش (DN40 / 50mm)</option>
-            <option value="2">2 هنش (DN50 / 63mm)</option>
-            <option value="2.5">2.5 هنش (DN65 / 75mm)</option>
-            <option value="3">3 هنش (DN80 / 90mm)</option>
-            <option value="4">4 هنش (DN100 / 110mm)</option>
-            <option value="5">5 هنش (DN125 / 140mm)</option>
-            <option value="6">6 هنش (DN150 / 160mm)</option>
-          </select>
+          <div style="display:flex; flex-direction:column; gap:5px;">
+            <input type="text" id="pump-pipe-filter" placeholder="🔍 فلتر سريع لحجم خط الضخ (مثلاً: 2 هنش، ربع، 4)..." style="padding:7px 10px; font-size:0.84rem;" />
+            <select id="pump-pipe-size">
+              <option value="auto">تلقائي حسب كمية الماء (موصى به)</option>
+              <option value="0.25">ربع هنش — 1/4" (DN8 / 12mm)</option>
+              <option value="0.5">نصف هنش — 1/2" (DN15 / 20mm)</option>
+              <option value="0.75">ثلاثة أرباع هنش — 3/4" (DN20 / 25mm)</option>
+              <option value="1">1 هنش (DN25 / 32mm)</option>
+              <option value="1.25">1.25 هنش (DN32 / 40mm)</option>
+              <option value="1.5">1.5 هنش (DN40 / 50mm)</option>
+              <option value="" selected disabled>-- اختر حجم خط الضخ --</option>
+              <option value="2">2 هنش (DN50 / 63mm)</option>
+              <option value="2.5">2.5 هنش (DN65 / 75mm)</option>
+              <option value="3">3 هنش (DN80 / 90mm)</option>
+              <option value="4">4 هنش (DN100 / 110mm)</option>
+              <option value="5">5 هنش (DN125 / 140mm)</option>
+              <option value="6">6 هنش (DN150 / 160mm)</option>
+            </select>
+          </div>
         </div>
-        <div><label>ساعات الضخ الشمسية الفعالة يومياً</label><input type="number" id="pump-hours" value="6" min="0.5" max="24" step="0.5" /></div>
+        <div><label>ساعات الضخ الشمسية الفعالة يومياً</label><input type="number" id="pump-hours" value="" placeholder="ساعات الضخ" min="0.5" max="24" step="0.5" required /></div>
         <div>
           <label>قدرة اللوح الشمسي (جميع الأحجام)</label>
           <select id="pump-panel-w">
+            <option value="" selected disabled>-- اختر قدرة اللوح --</option>
             <option value="550">550 واط</option>
-            <option value="585" selected>585 واط</option>
+            <option value="585">585 واط</option>
             <option value="600">600 واط</option>
             <option value="650">650 واط</option>
             <option value="700">700 واط</option>
           </select>
         </div>
-        <div><label>مسافة الألواح إلى إنفرتر المضخة (متر)</label><input type="number" id="pump-dist-pv" value="25" min="0.1" /></div>
-        <div><label>طول كابل الغطاس داخل البئر (متر)</label><input type="number" id="pump-dist-motor" value="140" min="0.1" /></div>
-        <div><label>نوع معدن كابل الغطاس</label><select id="pump-metal"><option value="copper" selected>نحاس (Copper)</option><option value="aluminum">ألمنيوم (Aluminum)</option></select></div>
+        <div><label>مسافة الألواح إلى إنفرتر المضخة (متر)</label><input type="number" id="pump-dist-pv" value="" placeholder="مثال: 25" min="0.1" required /></div>
+        <div><label>طول كابل الغطاس داخل البئر (متر)</label><input type="number" id="pump-dist-motor" value="" placeholder="مثال: 140" min="0.1" required /></div>
+        <div><label>نوع معدن كابل الغطاس</label><select id="pump-metal"><option value="" selected disabled>-- اختر نوع الكابل --</option><option value="copper">نحاس (Copper)</option><option value="aluminum">ألمنيوم (Aluminum)</option></select></div>
       </div>
       <div class="actions-row no-print">
         <button type="button" id="btn-calc-pump" class="btn">💧 احسب الغطاس والمنظومة وخط الضخ</button>
@@ -530,36 +554,205 @@
     </div>
   </section>
 
-  <!-- 5. متاجر المنظومات الشمسية والفاتورة -->
+  <!-- 5. متاجر المنظومات الشمسية -> متجر سام انرجي -> المنتجات بأحجامها والفاتورة -->
   <section id="tab-store" class="section">
-    <div class="card">
-      <h2>🛒 متجر سام انرجي (Sam Energy) — المعدات والفاتورة</h2>
-      <div id="store-grid" class="grid-3"></div>
+    <!-- Step 1: Stores Directory View -->
+    <div id="stores-directory-view" class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+        <h2 style="margin:0;">🏪 متاجر المنظومات الشمسية المعتمدة</h2>
+        <button type="button" id="btn-admin-mode" class="btn btn-outline btn-sm no-print">🔐 إدارة المتاجر (للمسؤول فقط)</button>
+      </div>
+
+      <div id="admin-store-box" class="filter-bar no-print" style="display:none; border-color:var(--brand-gold);">
+        <strong>🔐 لوحة المسؤول (Admin) — إضافة متجر جديد إلى القائمة:</strong>
+        <div class="grid-3" style="margin-top:8px;">
+          <input type="text" id="admin-shop-name" placeholder="اسم المتجر الجديد" />
+          <input type="text" id="admin-shop-sub" placeholder="الوصف أو التخصص" />
+          <button type="button" id="btn-admin-save-shop" class="btn btn-gold btn-sm">+ اعتماد وإضافة المتجر</button>
+        </div>
+      </div>
+
+      <div id="stores-cards-container" class="grid-2">
+        <div class="store-hero-card" id="open-sam-store-card">
+          <div class="store-hero-logo">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="samLogoSunGrad_1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7b71d"/>
+      <stop offset="65%" stop-color="#e5c828"/>
+      <stop offset="100%" stop-color="#8bc34a"/>
+    </linearGradient>
+    <linearGradient id="samLogoArrowGrad_1" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#145a4c"/>
+      <stop offset="50%" stop-color="#2e8b57"/>
+      <stop offset="100%" stop-color="#8bc34a"/>
+    </linearGradient>
+    <linearGradient id="samLogoBowlGrad_1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#176152"/>
+      <stop offset="60%" stop-color="#38984e"/>
+      <stop offset="100%" stop-color="#7cb342"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="300" rx="28" fill="#ffffff"/>
+  <g fill="url(#samLogoSunGrad_1)">
+    <polygon points="103,104 75,92 98,118"/>
+    <polygon points="113,84 91,63 123,74"/>
+    <polygon points="131,69 120,41 144,64"/>
+    <polygon points="154,61 156,31 168,61"/>
+    <polygon points="178,63 192,36 190,68"/>
+    <polygon points="200,74 222,54 208,84"/>
+    <polygon points="216,96 245,93 219,110"/>
+    <polygon points="218,120 245,134 214,132"/>
+  </g>
+  <path d="M 108 134 A 52 52 0 1 1 206 105" fill="none" stroke="url(#samLogoSunGrad_1)" stroke-width="11" stroke-linecap="round"/>
+  <path d="M 122 156 A 48 48 0 0 0 212 135 L 180 156 L 154 138 Z" fill="url(#samLogoBowlGrad_1)"/>
+  <path d="M 96 164 Q 124 156 150 124 L 174 142 L 210 100 L 198 89 L 234 83 L 227 118 L 216 108 L 175 158 L 151 140 Q 124 166 96 164 Z" fill="url(#samLogoArrowGrad_1)"/>
+  <text x="160" y="216" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="34" fill="#0d3b46" letter-spacing="-0.5">Sam Energy</text>
+  <text x="160" y="262" text-anchor="middle" font-family="Tahoma, Arial, sans-serif" font-weight="800" font-size="33" fill="#0d3b46">سام انرجي</text>
+</svg>
+          </div>
+          <h3 style="margin:4px 0; color:var(--brand-dark); font-size:1.15rem; font-weight:900;">متجر سام انرجي</h3>
+          <div style="color:var(--brand-green); font-weight:800; font-size:0.88rem; margin-bottom:6px;">Sam Energy Store</div>
+          <p style="margin:0 0 12px; font-size:0.82rem; color:var(--muted);">ألواح شمسية • إنفرترات • بطاريات • غطاسات • كابلات</p>
+          <span class="btn btn-green btn-sm">🛒 دخول المتجر وتصفح المعدات</span>
+        </div>
+      </div>
     </div>
-    <div class="card">
-      <h2>🧾 سلة الشراء وفاتورة متجر سام انرجي</h2>
-      <div id="cart-items-box" style="margin-bottom:12px; font-size:0.9rem; color:var(--muted);">السلة فارغة حالياً.</div>
-      <div id="sam-invoice-box" class="invoice-box" style="display:none;">
-        <div class="invoice-header">
-          <div class="invoice-meta">
-            <h3>فاتورة عرض سعر / طلب شراء</h3>
-            <p><strong>متجر سام انرجي • Sam Energy</strong></p>
-            <p id="inv-date-lbl">التاريخ: --</p>
+
+    <!-- Step 2: Inside Sam Energy Store -->
+    <div id="sam-store-inside" style="display:none;">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <h2 style="margin:0;">🛒 متجر سام انرجي (Sam Energy) — المعدات والمنتجات</h2>
+          <button type="button" id="btn-back-stores" class="btn btn-outline btn-sm no-print">↩ العودة إلى متاجر المنظومات</button>
+        </div>
+
+        <!-- Category Icon Tiles: When clicked, hides other category tiles and shows products of selected category -->
+        <div class="cat-icons-grid no-print" id="store-cat-tiles">
+          <div class="cat-icon-tile" data-storecat="all" data-catlabel="📦 جميع المنتجات">
+            <span class="c-ico">📦</span>
+            <span>جميع المنتجات</span>
+          </div>
+          <div class="cat-icon-tile" data-storecat="panels" data-catlabel="☀️ الألواح الشمسية">
+            <span class="c-ico">☀️</span>
+            <span>الألواح الشمسية</span>
+          </div>
+          <div class="cat-icon-tile" data-storecat="cables" data-catlabel="🔌 الكابلات">
+            <span class="c-ico">🔌</span>
+            <span>الكابلات</span>
+          </div>
+          <div class="cat-icon-tile" data-storecat="inverters" data-catlabel="⚡ الإنفرترات">
+            <span class="c-ico">⚡</span>
+            <span>الإنفرترات</span>
+          </div>
+          <div class="cat-icon-tile" data-storecat="batteries" data-catlabel="🔋 البطاريات">
+            <span class="c-ico">🔋</span>
+            <span>البطاريات</span>
+          </div>
+          <div class="cat-icon-tile" data-storecat="pumps" data-catlabel="💧 الغطاسات">
+            <span class="c-ico">💧</span>
+            <span>الغطاسات</span>
           </div>
         </div>
-        <table class="invoice-table">
-          <thead>
-            <tr><th>#</th><th>المنتج والمقاس / السعة</th><th>الكمية</th><th>سعر الوحدة ($)</th><th>الإجمالي ($)</th></tr>
-          </thead>
-          <tbody id="invoice-tbody"></tbody>
-        </table>
-        <div class="invoice-total-bar">
-          <span>الإجمالي الكلي التقديري:</span>
-          <span id="invoice-grand-total">$0.00</span>
+
+        <!-- Focused Category Header (Shown when a category icon is clicked, hiding all other category icons) -->
+        <div id="focused-cat-bar" class="focused-cat-header no-print" style="display:none;">
+          <strong id="focused-cat-title">☀️ الألواح الشمسية</strong>
+          <button type="button" id="btn-show-all-store-cats" class="btn btn-gold btn-sm">☰ عرض جميع الأقسام</button>
+        </div>
+
+        <!-- Individual Products Grid (Shown once user picks a category icon; each card includes size/capacity selector) -->
+        <div id="store-grid" class="grid-3" style="display:none;"></div>
+      </div>
+
+      <!-- Shopping Cart & Sam Energy Branded Invoice -->
+      <div class="card">
+        <h2>🧾 سلة الشراء وفاتورة متجر سام انرجي</h2>
+        <div id="cart-items-box" style="margin-bottom:12px; font-size:0.9rem; color:var(--muted);">
+          السلة فارغة حالياً — اختر القسم ثم حدد الحجم/المقاس واضغط «+ إضافة إلى سلة الشراء».
         </div>
         <div class="actions-row no-print">
-          <button type="button" class="btn btn-print-now">🖨️ طباعة الفاتورة PDF</button>
-          <button type="button" class="btn btn-green btn-copy-last">📲 نسخ الفاتورة</button>
+          <button type="button" id="btn-show-invoice" class="btn btn-gold">🧾 إظهار الفاتورة</button>
+          <button type="button" id="btn-clear-cart" class="btn btn-outline btn-sm">🗑️ إفراغ السلة</button>
+        </div>
+
+        <!-- Branded Invoice Container -->
+        <div id="sam-invoice-box" class="invoice-box" style="display:none;">
+          <div class="invoice-header">
+            <div class="invoice-meta">
+              <h3>فاتورة عرض سعر / طلب شراء</h3>
+              <p><strong>متجر سام انرجي • Sam Energy</strong></p>
+              <p id="inv-date-lbl">التاريخ: --</p>
+              <p id="inv-no-lbl">رقم الفاتورة: #SE-1001</p>
+            </div>
+            <div class="invoice-logo">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="samLogoSunGrad_2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7b71d"/>
+      <stop offset="65%" stop-color="#e5c828"/>
+      <stop offset="100%" stop-color="#8bc34a"/>
+    </linearGradient>
+    <linearGradient id="samLogoArrowGrad_2" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#145a4c"/>
+      <stop offset="50%" stop-color="#2e8b57"/>
+      <stop offset="100%" stop-color="#8bc34a"/>
+    </linearGradient>
+    <linearGradient id="samLogoBowlGrad_2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#176152"/>
+      <stop offset="60%" stop-color="#38984e"/>
+      <stop offset="100%" stop-color="#7cb342"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="300" rx="28" fill="#ffffff"/>
+  <g fill="url(#samLogoSunGrad_2)">
+    <polygon points="103,104 75,92 98,118"/>
+    <polygon points="113,84 91,63 123,74"/>
+    <polygon points="131,69 120,41 144,64"/>
+    <polygon points="154,61 156,31 168,61"/>
+    <polygon points="178,63 192,36 190,68"/>
+    <polygon points="200,74 222,54 208,84"/>
+    <polygon points="216,96 245,93 219,110"/>
+    <polygon points="218,120 245,134 214,132"/>
+  </g>
+  <path d="M 108 134 A 52 52 0 1 1 206 105" fill="none" stroke="url(#samLogoSunGrad_2)" stroke-width="11" stroke-linecap="round"/>
+  <path d="M 122 156 A 48 48 0 0 0 212 135 L 180 156 L 154 138 Z" fill="url(#samLogoBowlGrad_2)"/>
+  <path d="M 96 164 Q 124 156 150 124 L 174 142 L 210 100 L 198 89 L 234 83 L 227 118 L 216 108 L 175 158 L 151 140 Q 124 166 96 164 Z" fill="url(#samLogoArrowGrad_2)"/>
+  <text x="160" y="216" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="34" fill="#0d3b46" letter-spacing="-0.5">Sam Energy</text>
+  <text x="160" y="262" text-anchor="middle" font-family="Tahoma, Arial, sans-serif" font-weight="800" font-size="33" fill="#0d3b46">سام انرجي</text>
+</svg>
+            </div>
+          </div>
+
+          <div style="margin-bottom:10px;">
+            <input type="text" id="inv-customer-name" class="no-print" placeholder="اسم العميل / المشروع (اختياري ليظهر في الفاتورة)" />
+          </div>
+
+          <table class="invoice-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>المنتج والمقاس / السعة</th>
+                <th>الكمية</th>
+                <th>سعر الوحدة ($)</th>
+                <th>الإجمالي ($)</th>
+                <th class="no-print">حذف</th>
+              </tr>
+            </thead>
+            <tbody id="invoice-tbody"></tbody>
+          </table>
+
+          <div class="invoice-total-bar">
+            <span>الإجمالي الكلي التقديري:</span>
+            <span id="invoice-grand-total">$0.00</span>
+          </div>
+
+          <div id="invoice-study-note" style="margin-top:10px; font-size:0.83rem; color:var(--muted); white-space:pre-wrap;"></div>
+
+          <div class="actions-row no-print" style="margin-top:14px;">
+            <button type="button" id="btn-print-invoice" class="btn">🖨️ طباعة الفاتورة PDF</button>
+            <button type="button" id="btn-copy-invoice" class="btn btn-green">📲 إرسال الفاتورة</button>
+          </div>
         </div>
       </div>
     </div>
@@ -568,21 +761,46 @@
   <!-- 6. سجل الدراسات -->
   <section id="tab-history" class="section">
     <div class="card">
-      <h2>📂 سجل الدراسات المحفوظة</h2>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+        <h2 style="margin:0;">📂 سجل الدراسات المحفوظة</h2>
+        <button type="button" id="btn-toggle-hist-filter" class="btn btn-outline btn-sm no-print">🔍 فلترة وبحث</button>
+      </div>
+
+      <div id="hist-filter-panel" class="filter-bar no-print" style="display:none;">
+        <div class="grid-3">
+          <div>
+            <label>تصفية حسب نوع الدراسة</label>
+            <select id="hist-type-filter">
+              <option value="all">جميع الدراسات</option>
+              <option value="منزلية">منظومة منزلية</option>
+              <option value="صناعية">مصانع وورش</option>
+              <option value="غطاس">غطاسات ورفع مياه</option>
+              <option value="كابلات">حاسبة كابلات</option>
+            </select>
+          </div>
+          <div>
+            <label>بحث في السجل</label>
+            <input type="text" id="hist-search" placeholder="ابحث باسم الدراسة أو التفاصيل..." />
+          </div>
+        </div>
+      </div>
+
       <div id="history-list"></div>
     </div>
   </section>
 
-  <!-- Send Study Modal -->
+
+  <!-- Send Study to Store Modal / Panel -->
   <div id="send-study-modal" class="card no-print" style="display:none; border:2px solid var(--brand-gold); background:#fcfefd;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <h2 style="margin:0;">📤 إرسال الدراسة إلى متجر لاحتساب القيمة</h2>
-      <button type="button" id="btn-close-send-modal" class="btn btn-danger btn-sm">✕ إغلاق</button>
+      <button type="button" id="btn-close-send-modal" class="btn btn-danger btn-sm" onclick="var m=document.getElementById('send-study-modal');if(m)m.style.display='none';">✕ إغلاق</button>
     </div>
     <div class="grid-2">
       <div>
-        <label>اختر المتجر المعتمد</label>
-        <select id="send-store-select"><option value="sam">☀️ متجر سام انرجي (Sam Energy Store)</option></select>
+        <label>اختر المتجر المعتمد (قائمة منسدلة فلتر للمتاجر)</label>
+        <input type="text" id="send-store-filter" placeholder="🔍 ابحث باسم المتجر..." style="margin-bottom:6px; padding:7px 10px; font-size:0.84rem;" />
+        <select id="send-store-select"></select>
       </div>
       <div>
         <label>هل المطلوب مع التركيب أو بدون تركيب؟</label>
@@ -592,10 +810,24 @@
         </select>
       </div>
     </div>
+    <div class="grid-2" style="margin-top:10px;">
+      <div>
+        <label>نوع وحجم الألواح (بحسب الدراسة)</label>
+        <select id="send-panel-choice"></select>
+      </div>
+      <div>
+        <label>نوع وحجم الإنفرتر (بحسب الدراسة)</label>
+        <select id="send-inverter-choice"></select>
+      </div>
+    </div>
+    <div style="margin-top:10px;">
+      <label>اسم العميل أو رقم التواصل (إلزامي)</label>
+      <input type="text" id="send-client-info" placeholder="مثال: م. أحمد / 77xxxxxxx" required />
+    </div>
     <div id="send-store-quote-preview" class="result-box" style="margin-top:12px;"></div>
     <div class="actions-row">
-      <button type="button" id="btn-confirm-send-store" class="btn btn-green">📲 إرسال الطلب للمتجر</button>
-      <button type="button" id="btn-load-study-to-cart" class="btn btn-gold">🛒 تحميل مكونات الدراسة إلى سلة وفاتورة المتجر</button>
+      <button type="button" id="btn-confirm-send-store" class="btn btn-green" onclick="if(window.__confirmSendSamOrder){window.__confirmSendSamOrder(event);}">📲 إرسال الطلب للمتجر</button>
+      <button type="button" id="btn-load-study-to-cart" class="btn btn-gold" onclick="if(window.__loadSamStudyToCart){window.__loadSamStudyToCart(event);}">🛒 تحميل مكونات الدراسة إلى سلة وفاتورة المتجر</button>
     </div>
   </div>
 
@@ -606,357 +838,2188 @@
 
 <script>
 (function() {
-  var stdCabs = [2.5, 4, 6, 10, 16, 25, 35, 50, 70, 95, 120, 150, 185, 240];
-  var studiesLog = [];
-  window.__samLatestStudyText = '';
-  window.__samLatestEquip = null;
+  var memoryStore = {};
+  function safeStorageGet(k, def) {
+    try {
+      var raw = localStorage.getItem(k);
+      return raw ? JSON.parse(raw) : (memoryStore[k] ? JSON.parse(memoryStore[k]) : JSON.parse(def));
+    } catch (e) {
+      return memoryStore[k] ? JSON.parse(memoryStore[k]) : JSON.parse(def);
+    }
+  }
+  function safeStorageSet(k, v) {
+    var str = JSON.stringify(v);
+    memoryStore[k] = str;
+    try { localStorage.setItem(k, str); } catch (e) {}
+  }
+  function copyToClip(txt, msg) {
+    var copied = false;
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.opacity = '0.01';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, txt.length);
+      copied = document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (e) { copied = false; }
+    if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).catch(function(){});
+    }
+    alert(msg || 'تم تجهيز ونسخ النص بنجاح!');
+  }
+
+  // Main Navigation
+  var mainMenuView = document.getElementById('main-menu-view');
+  var sectionTopbar = document.getElementById('section-topbar');
+  var currentSecLabel = document.getElementById('current-sec-label');
 
   function openSection(tabName, tabTitle) {
-    document.getElementById('main-menu-view').classList.add('hidden');
+    mainMenuView.classList.add('hidden');
     var secs = document.querySelectorAll('.section');
     for (var i = 0; i < secs.length; i++) secs[i].classList.remove('active');
     var target = document.getElementById('tab-' + tabName);
     if (target) target.classList.add('active');
-    document.getElementById('current-sec-label').textContent = tabTitle || '';
-    document.getElementById('section-topbar').classList.add('visible');
-    if (tabName === 'history') renderHistory();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    var tiles = document.querySelectorAll('.menu-tile');
+    for (var j = 0; j < tiles.length; j++) {
+      tiles[j].classList.toggle('highlighted', tiles[j].getAttribute('data-tab') === tabName);
+    }
+
+    currentSecLabel.textContent = tabTitle || '';
+    sectionTopbar.classList.add('visible');
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+
+    if (tabName === 'store') {
+      document.getElementById('stores-directory-view').style.display = 'block';
+      document.getElementById('sam-store-inside').style.display = 'none';
+      renderAdminShops();
+    }
+    if (tabName === 'history') {
+      renderHistory();
+    }
   }
 
-  function backHome() {
+  function backToMainMenu() {
     var secs = document.querySelectorAll('.section');
     for (var i = 0; i < secs.length; i++) secs[i].classList.remove('active');
-    document.getElementById('section-topbar').classList.remove('visible');
-    document.getElementById('main-menu-view').classList.remove('hidden');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    sectionTopbar.classList.remove('visible');
+    mainMenuView.classList.remove('hidden');
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
   }
+
+  window.__openSamTab = openSection;
+  window.__backSamHome = backToMainMenu;
 
   document.getElementById('menu-grid').addEventListener('click', function(e) {
     var tile = e.target;
     while (tile && tile !== this && !(tile.classList && tile.classList.contains('menu-tile'))) tile = tile.parentNode;
-    if (tile) openSection(tile.getAttribute('data-tab'), tile.getAttribute('data-title'));
-  });
-  document.getElementById('btn-back-home').addEventListener('click', backHome);
-
-  document.getElementById('home-gov-select').addEventListener('change', function() {
-    document.getElementById('home-psh').value = this.value;
+    if (tile && tile.getAttribute) {
+      openSection(tile.getAttribute('data-tab'), tile.getAttribute('data-title'));
+    }
   });
 
+  document.getElementById('btn-back-home').addEventListener('click', backToMainMenu);
+
+  // Sync governorate with PSH input
+  var govSel = document.getElementById('home-gov-select');
+  var pshInp = document.getElementById('home-psh');
+  govSel.addEventListener('change', function() { pshInp.value = govSel.value; });
+
+  var stdCables = [2.5, 4, 6, 10, 16, 25, 35, 50, 70, 95, 120, 150, 185, 240];
   function sizeCable(amps, dist, volt, metal, dropPct, isThreePhase) {
     var rho = metal === 'copper' ? 0.0175 : 0.0283;
     var factor = isThreePhase ? 1.732 : 2;
     var maxDropV = volt * (dropPct / 100);
     var exactMm2 = (factor * dist * amps * rho) / Math.max(maxDropV, 0.1);
     var selected = 240;
-    for (var i = 0; i < stdCabs.length; i++) {
-      if (stdCabs[i] >= exactMm2) { selected = stdCabs[i]; break; }
+    for (var i = 0; i < stdCables.length; i++) {
+      if (stdCables[i] >= exactMm2) { selected = stdCables[i]; break; }
     }
-    var actualDropPct = (((factor * dist * amps * rho) / selected) / volt * 100).toFixed(2);
+    var actualDropV = (factor * dist * amps * rho) / selected;
+    var actualDropPct = ((actualDropV / volt) * 100).toFixed(2);
     return { exactMm2: exactMm2.toFixed(1), selected: selected, actualDropPct: actualDropPct };
   }
 
-  function saveStudy(type, title, text) {
-    window.__samLatestStudyText = text;
-    studiesLog.unshift({ id: Date.now(), date: new Date().toLocaleString('ar-YE'), type: type, title: title, text: text });
+  function getDeviceIcon(name) {
+    var n = (name || '').toLowerCase();
+    if (n.indexOf('إنار') !== -1 || n.indexOf('انار') !== -1 || n.indexOf('لمب') !== -1 || n.indexOf('إضاء') !== -1 || n.indexOf('اضاء') !== -1 || n.indexOf('led') !== -1) return '💡';
+    if (n.indexOf('غسال') !== -1) return '🧺';
+    if (n.indexOf('ثلاج') !== -1 || n.indexOf('براد') !== -1) return '🧊';
+    if (n.indexOf('فريز') !== -1) return '❄️';
+    if (n.indexOf('مكيف') !== -1 || n.indexOf('تكييف') !== -1) return '❄️';
+    if (n.indexOf('مروح') !== -1) return '🌀';
+    if (n.indexOf('شاش') !== -1 || n.indexOf('تلفز') !== -1 || n.indexOf('ريسيفر') !== -1) return '📺';
+    if (n.indexOf('راوتر') !== -1 || n.indexOf('إنترنت') !== -1 || n.indexOf('انترنت') !== -1 || n.indexOf('هاتف') !== -1 || n.indexOf('شاحن') !== -1) return '📶';
+    if (n.indexOf('مضخ') !== -1 || n.indexOf('غطاس') !== -1 || n.indexOf('دينمو') !== -1) return '💧';
+    if (n.indexOf('كمبيوتر') !== -1 || n.indexOf('لابتوب') !== -1) return '💻';
+    if (n.indexOf('مكوا') !== -1) return '👔';
+    return '🔌';
   }
 
-  function renderHistory() {
-    var box = document.getElementById('history-list');
-    if (!studiesLog.length) {
-      box.innerHTML = '<p style="color:var(--muted);">لا توجد دراسات محفوظة بعد.</p>';
-      return;
-    }
-    box.innerHTML = studiesLog.map(function(it) {
-      return '<div class="card" style="margin-bottom:10px;"><strong>' + it.title + '</strong> <span class="tag">' + it.type + ' • ' + it.date + '</span><pre style="white-space:pre-wrap;font-family:inherit;font-size:0.86rem;">' + it.text + '</pre></div>';
-    }).join('');
-  }
-
-  var presets = [
+  var homePresets = [
     { name: 'إنارة LED منزلية (مجموعة)', icon: '💡', w: 120, day: 2, night: 6, cat: 'light' },
     { name: 'شاشة تلفزيون 43 بوصة + ريسيفر', icon: '📺', w: 110, day: 3, night: 5, cat: 'light' },
+    { name: 'راوتر إنترنت وشواحن هواتف', icon: '📶', w: 40, day: 12, night: 12, cat: 'light' },
     { name: 'ثلاجة منزلية انفرتر', icon: '🧊', w: 150, day: 10, night: 10, cat: 'cool' },
+    { name: 'فريزر متوسط', icon: '❄️', w: 200, day: 8, night: 8, cat: 'cool' },
     { name: 'مكيف انفرتر 1.5 طن', icon: '❄️', w: 1200, day: 5, night: 3, cat: 'cool' },
     { name: 'غسالة ملابس أوتوماتيك', icon: '🧺', w: 500, day: 1.5, night: 0, cat: 'heavy' },
     { name: 'مضخة ماء منزلية 1 حصان', icon: '💧', w: 750, day: 1, night: 0, cat: 'heavy' }
   ];
+  var currentPresetCat = 'all';
 
-  function populatePresets(cat) {
+  function populateHomePresets() {
     var sel = document.getElementById('home-preset-select');
     sel.innerHTML = '';
-    presets.forEach(function(p, idx) {
-      if (!cat || cat === 'all' || p.cat === cat) {
+    for (var idx = 0; idx < homePresets.length; idx++) {
+      var p = homePresets[idx];
+      if (currentPresetCat === 'all' || p.cat === currentPresetCat) {
         var opt = document.createElement('option');
         opt.value = idx;
         opt.textContent = p.icon + ' ' + p.name + ' (' + p.w + 'W)';
         sel.appendChild(opt);
       }
-    });
-  }
-
-  function addHomeRow(name, w, q, d, n, ico) {
-    var tr = document.createElement('tr');
-    tr.innerHTML =
-      '<td class="col-dev"><div class="dev-cell-box"><span class="dev-ico">' + (ico || '🔌') + '</span><input type="text" value="' + name + '" /></div></td>' +
-      '<td class="col-num"><input type="number" value="' + w + '" min="1" /></td>' +
-      '<td class="col-num"><input type="number" value="' + q + '" min="1" /></td>' +
-      '<td class="col-num"><input type="number" value="' + d + '" min="0" max="24" step="0.5" /></td>' +
-      '<td class="col-num"><input type="number" value="' + n + '" min="0" max="24" step="0.5" /></td>' +
-      '<td><button type="button" class="btn btn-danger btn-sm btn-del-row">✕</button></td>';
-    document.getElementById('home-devices-body').appendChild(tr);
-  }
-
-  function addFacRow(name, val, unit, hrs, start) {
-    var tr = document.createElement('tr');
-    tr.innerHTML =
-      '<td class="col-dev"><div class="dev-cell-box"><span class="dev-ico">⚙️</span><input type="text" value="' + name + '" /></div></td>' +
-      '<td class="col-num"><input type="number" value="' + val + '" min="0.5" step="0.5" /></td>' +
-      '<td><select><option value="HP" ' + (unit==='HP'?'selected':'') + '>حصان HP</option><option value="kW" ' + (unit==='kW'?'selected':'') + '>كيلوواط kW</option></select></td>' +
-      '<td class="col-num"><input type="number" value="' + hrs + '" min="1" max="24" /></td>' +
-      '<td><select><option value="vfd" ' + (start==='vfd'?'selected':'') + '>بادئ ناعم / VFD (1.3x)</option><option value="dol" ' + (start==='dol'?'selected':'') + '>مباشر DOL (3x)</option></select></td>' +
-      '<td><button type="button" class="btn btn-danger btn-sm btn-del-row">✕</button></td>';
-    document.getElementById('fac-body').appendChild(tr);
+    }
   }
 
   document.getElementById('home-preset-chips').addEventListener('click', function(e) {
-    var ch = e.target;
-    while (ch && ch !== this && !(ch.classList && ch.classList.contains('chip'))) ch = ch.parentNode;
-    if (!ch) return;
-    this.querySelectorAll('.chip').forEach(function(x) { x.classList.remove('active'); });
-    ch.classList.add('active');
-    populatePresets(ch.getAttribute('data-cat'));
-  });
-
-  document.getElementById('btn-add-preset').addEventListener('click', function() {
-    var p = presets[parseInt(document.getElementById('home-preset-select').value, 10)] || presets[0];
-    addHomeRow(p.name, p.w, 1, p.day, p.night, p.icon);
-  });
-  document.getElementById('btn-add-custom').addEventListener('click', function() {
+    var chip = e.target;
+    while (chip && chip !== this && !(chip.classList && chip.classList.contains('chip'))) chip = chip.parentNode;
+    if (!chip || !chip.getAttribute) return;
+    currentPresetCat = chip.getAttribute('data-cat');
+    var allChips = document.querySelectorAll('#home-preset-chips .chip');
+    for (var i = 0; i < allChips.length; i++) allChips[i].classList.remove('active');
+    chip.classList.add('active');
+    function handleAddPreset() {
+    var sel = document.getElementById('home-preset-select');
+    if (!sel || !sel.options || !sel.options.length) populateHomePresets();
+    var idx = sel ? parseInt(sel.value, 10) : 0;
+    var p = (homePresets && homePresets[idx]) ? homePresets[idx] : homePresets[0];
+    if (p) addHomeRow(p.name, p.w, 1, p.day, p.night, p.icon);
+  }
+  function handleAddCustom() {
     addHomeRow('جهاز كهربائي مخصص', 100, 1, 2, 2, '🔌');
-  });
-  document.getElementById('btn-add-fac').addEventListener('click', function() {
-    addFacRow('مخرطة / ماكينة رئيسية', 10, 'HP', 8, 'vfd');
-  });
-
-  document.addEventListener('click', function(e) {
-    if (e.target && e.target.classList && e.target.classList.contains('btn-del-row')) {
-      var tr = e.target.closest('tr');
-      if (tr && tr.parentNode) tr.parentNode.removeChild(tr);
-    }
-    if (e.target && e.target.classList && e.target.classList.contains('btn-copy-last')) {
-      alert('تم تجهيز التقرير بنجاح!');
-    }
-    if (e.target && e.target.classList && e.target.classList.contains('btn-print-now')) {
-      window.print();
-    }
-    if (e.target && e.target.classList && e.target.classList.contains('btn-open-send-study')) {
-      var m = document.getElementById('send-study-modal');
-      m.style.display = 'block';
-      updateQuotePreview();
-      m.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
+  }
+  function handleAddFac() {
+    addFactoryRow('مخرطة / ماكينة رئيسية', 10, 'HP', 8, 'vfd');
+  }
+  populateHomePresets();
+  window.__openSamSendModal = openSendStudyPanel;
+  window.__addSamPreset = handleAddPreset;
+  window.__addSamCustom = handleAddCustom;
+  window.__addSamFac = handleAddFac;
+  window.__addSamPreset = handleAddPreset;
+  window.__addSamCustom = handleAddCustom;
+  window.__addSamFac = handleAddFac;
+  window.__openSamTab = openSection;
   });
 
-  function actionBtnsHtml() {
-    return '<div class="actions-row no-print">' +
-      '<button type="button" class="btn btn-gold btn-sm btn-open-send-study">📤 إرسال الدراسة إلى متجر</button>' +
-      '<button type="button" class="btn btn-green btn-sm btn-copy-last">📋 نسخ التقرير</button>' +
-      '<button type="button" class="btn btn-outline btn-sm btn-print-now">🖨️ طباعة / PDF</button>' +
-      '</div>';
+  function addHomeRow(name, w, qty, day, night, iconOverride) {
+    var ico = iconOverride || getDeviceIcon(name);
+    var tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td class="col-dev"><div class="dev-cell-box"><span class="dev-ico">' + ico + '</span><input type="text" class="dev-name-inp" value="' + name + '" /></div></td>' +
+      '<td class="col-num"><input type="number" value="' + w + '" min="1" /></td>' +
+      '<td class="col-num"><input type="number" value="' + qty + '" min="1" /></td>' +
+      '<td class="col-num"><input type="number" value="' + day + '" min="0" max="24" step="0.5" /></td>' +
+      '<td class="col-num"><input type="number" value="' + night + '" min="0" max="24" step="0.5" /></td>' +
+      '<td><button type="button" class="btn btn-danger btn-sm btn-del-row">✕</button></td>';
+    var _hb = document.getElementById('home-devices-body'); if (_hb) _hb.appendChild(tr);
   }
 
-  function runHomeCalc() {
+  document.getElementById('home-devices-body').addEventListener('input', function(e) {
+    if (e.target && e.target.classList && e.target.classList.contains('dev-name-inp')) {
+      var icoSpan = e.target.parentNode.querySelector('.dev-ico');
+      if (icoSpan) icoSpan.textContent = getDeviceIcon(e.target.value);
+    }
+  });
+
+  document.getElementById('home-devices-body').addEventListener('click', function(e) {
+    var el = e.target;
+    while (el && el !== this) {
+      if (el.classList && el.classList.contains('btn-del-row')) {
+        var row = el.parentNode;
+        while (row && row.tagName !== 'TR') row = row.parentNode;
+        if (row && row.parentNode) row.parentNode.removeChild(row);
+        break;
+      }
+      el = el.parentNode;
+    }
+  });
+
+  function handleAddPreset() {
+    var sel = document.getElementById('home-preset-select');
+    if (!sel || !sel.options || !sel.options.length) populateHomePresets();
+    var idx = sel ? parseInt(sel.value, 10) : 0;
+    var p = (homePresets && homePresets[idx]) ? homePresets[idx] : homePresets[0];
+    if (p) addHomeRow(p.name, p.w, 1, p.day, p.night, p.icon);
+  }
+  function handleAddCustom() {
+    addHomeRow('جهاز كهربائي مخصص', 100, 1, 2, 2, '🔌');
+  }
+  window.__addSamPreset = handleAddPreset;
+  window.__addSamCustom = handleAddCustom;
+  var pBtnEl = document.getElementById('btn-add-preset');
+  if (pBtnEl) pBtnEl.addEventListener('click', handleAddPreset);
+  var cuBtnEl = document.getElementById('btn-add-custom');
+  if (cuBtnEl) cuBtnEl.addEventListener('click', handleAddCustom);
+
+  var lastStudySummary = '';
+  function saveStudy(type, title, text) {
+    lastStudySummary = text;
+    var list = safeStorageGet('sam_studies_v6', '[]');
+    list.unshift({ id: Date.now(), date: new Date().toLocaleString('ar-YE'), type: type, title: title, text: text });
+    safeStorageSet('sam_studies_v6', list.slice(0, 50));
+  }
+
+  document.getElementById('btn-calc-home').addEventListener('click', function() {
+    var pshRaw = document.getElementById('home-psh').value;
+    var batVal = document.getElementById('home-bat-type').value;
+    var voltVal = document.getElementById('home-sys-volt').value;
+    var panelVal = document.getElementById('home-panel-w').value;
+    var pvDistRaw = document.getElementById('home-dist-pv').value;
+    var batDistRaw = document.getElementById('home-dist-bat').value;
+    var metalVal = document.getElementById('home-cable-metal').value;
+    var devRows = document.querySelectorAll('#home-devices-body tr');
+    if (!pshRaw || !batVal || !voltVal || !panelVal || !pvDistRaw || !batDistRaw || !metalVal || devRows.length === 0) {
+      return alert('يرجى تعبئة جميع الحقول الإجبارية وإضافة جهاز واحد على الأقل قبل الحساب.');
+    }
     var psh = parseFloat(document.getElementById('home-psh').value) || 6.0;
     var batType = document.getElementById('home-bat-type').value;
     var voltChoice = document.getElementById('home-sys-volt').value;
-    var panelW = parseFloat(document.getElementById('home-panel-w').value) || 585;
-    var distPv = parseFloat(document.getElementById('home-dist-pv').value) || 20;
-    var distBat = parseFloat(document.getElementById('home-dist-bat').value) || 3;
+    var panelW = parseFloat(document.getElementById('home-panel-w').value);
+    var distPv = parseFloat(document.getElementById('home-dist-pv').value) || 1;
+    var distBat = parseFloat(document.getElementById('home-dist-bat').value) || 1;
     var metal = document.getElementById('home-cable-metal').value;
-    var rows = document.querySelectorAll('#home-devices-body tr');
-    if (!rows.length) return alert('يرجى إضافة جهاز واحد على الأقل.');
-
     var dayWh = 0, nightWh = 0, peakW = 0;
-    rows.forEach(function(r) {
-      var inps = r.querySelectorAll('input');
-      var w = parseFloat(inps[1].value) || 0, q = parseFloat(inps[2].value) || 0;
-      var d = parseFloat(inps[3].value) || 0, n = parseFloat(inps[4].value) || 0;
+    var rows = document.querySelectorAll('#home-devices-body tr');
+    for (var i = 0; i < rows.length; i++) {
+      var inputs = rows[i].querySelectorAll('input');
+      var w = parseFloat(inputs[1].value) || 0, q = parseFloat(inputs[2].value) || 0, d = parseFloat(inputs[3].value) || 0, n = parseFloat(inputs[4].value) || 0;
       dayWh += w * q * d; nightWh += w * q * n; peakW += w * q;
-    });
+    }
     var totalWh = dayWh + nightWh;
-    var panelsCount = Math.max(1, Math.ceil(((totalWh / Math.max(psh, 0.5)) * 1.25) / panelW));
+    var panelsCount = Math.max(1, Math.ceil(((totalWh / psh) * 1.25) / panelW));
     var actualPvW = panelsCount * panelW;
-    var invKva = Math.max(1, Math.ceil((peakW * 1.3) / 1000 * 2) / 2);
+    var invKva = Math.ceil((peakW * 1.3) / 1000 * 2) / 2;
     var sysVolt = voltChoice === 'auto' ? (invKva >= 5 ? 48 : (invKva >= 2 ? 24 : 12)) : parseInt(voltChoice, 10);
-    var isLi = batType.indexOf('lithium') === 0;
-    var dod = isLi ? 0.85 : 0.50;
-    var reqBatKwh = nightWh / (1000 * dod * 0.92);
+
+    var isLithium = batType.indexOf('lithium') === 0;
+    var dod = isLithium ? 0.85 : 0.50;
+    var reqBatKwh = (nightWh / (1000 * dod * 0.92));
     var reqBatAh = (reqBatKwh * 1000) / sysVolt;
-    var batCost = isLi ? Math.max(1, Math.ceil(reqBatKwh / 5)) * 750 : Math.max(1, Math.ceil(reqBatAh / 200)) * 215;
-    var pvCab = sizeCable(actualPvW / (sysVolt === 48 ? 120 : 60), distPv, sysVolt === 48 ? 120 : 60, metal, 2, false);
+
+    var batRecommendation = '', batCost = 0;
+    if (isLithium) {
+      var capKwh = parseFloat(batType.replace('lithium_', '').replace('kwh', '')) || 5;
+      var unitPriceL = capKwh === 2.5 ? 420 : (capKwh === 5 ? 750 : (capKwh === 10 ? 1400 : 2050));
+      var uL = Math.max(1, Math.ceil(reqBatKwh / capKwh));
+      batRecommendation = uL + ' بطارية ليثيوم × ' + capKwh + 'kWh (إجمالي ' + (uL * capKwh) + ' kWh)';
+      batCost = uL * unitPriceL;
+    } else {
+      var capAh = parseFloat(batType.replace('tubular_', '').replace('ah', '')) || 200;
+      var unitPriceT = capAh === 100 ? 125 : (capAh === 150 ? 170 : (capAh === 200 ? 215 : 265));
+      var strings = Math.max(1, Math.ceil(reqBatAh / capAh));
+      var totalBats = strings * Math.max(1, Math.round(sysVolt / 12));
+      batRecommendation = totalBats + ' بطارية ' + capAh + 'Ah 12V (' + (strings * capAh) + ' Ah عند ' + sysVolt + 'V)';
+      batCost = totalBats * unitPriceT;
+    }
+
+    var pvVolt = sysVolt === 48 ? 120 : 60;
+    var pvCab = sizeCable(actualPvW / pvVolt, distPv, pvVolt, metal, 2, false);
     var batCab = sizeCable((invKva * 1000) / sysVolt, distBat, sysVolt, metal, 1.5, false);
-    var baseCost = Math.round((panelsCount * Math.round(panelW * 0.145)) + (invKva * 95) + batCost + (distPv * 1.3) + (distBat * 7));
-    var estCost = Math.round(baseCost * 1.12);
+    var metalAr = metal === 'copper' ? 'نحاس' : 'ألمنيوم';
+    var panelUnitCost = Math.round(panelW * 0.145);
+    var estCost = Math.round(((panelsCount * panelUnitCost) + (invKva * 95) + batCost + (distPv * 1.3) + (distBat * 7)) * 1.12);
 
-    window.__samLatestEquip = { panelsCount: panelsCount, panelW: panelW, invKva: invKva, batCost: batCost, baseEquipCost: baseCost };
-    var summary = 'دراسة منظومة شمسية منزلية (Sam Energy): الألواح ' + panelsCount + ' × ' + panelW + 'W، الإنفرتر ' + invKva + ' kVA، البطاريات ' + reqBatKwh.toFixed(2) + ' kWh، الكابلات ' + pvCab.selected + '/' + batCab.selected + ' mm²، التكلفة $' + estCost;
-    saveStudy('منزلية', 'منظومة منزلية ' + sysVolt + 'V', summary);
+    var summary = 'دراسة منظومة شمسية منزلية (Sam Energy):\\n• الاستهلاك اليومي: ' + (totalWh/1000).toFixed(2) + ' kWh (ليلي: ' + (nightWh/1000).toFixed(2) + ' kWh)\\n• الألواح: ' + panelsCount + ' لوح × ' + panelW + 'W (' + (actualPvW/1000).toFixed(2) + ' kWp)\\n• الإنفرتر: ' + invKva + ' kVA | فولتية النظام: ' + sysVolt + ' فولت\\n• البطاريات: ' + batRecommendation + ' (' + reqBatKwh.toFixed(2) + ' kWh / ' + Math.round(reqBatAh) + ' Ah)\\n• كابل الألواح (' + distPv + 'م ' + metalAr + '): ' + pvCab.selected + ' mm² | كابل البطاريات (' + distBat + 'م ' + metalAr + '): ' + batCab.selected + ' mm²\\n• التكلفة التقديرية المرجعية: $' + estCost;
+    var resDiv = document.getElementById('home-result');
+    resDiv.style.display = 'block';
+    resDiv.innerHTML = '<div class="kpi-grid"><div class="kpi"><div class="lbl">الألواح (' + panelW + 'W)</div><div class="val">' + panelsCount + ' لوح</div><div class="lbl">' + (actualPvW/1000).toFixed(2) + ' kWp</div></div><div class="kpi"><div class="lbl">الإنفرتر وفولتية النظام</div><div class="val">' + invKva + ' kVA</div><div class="lbl">' + sysVolt + ' فولت</div></div><div class="kpi"><div class="lbl">البطاريات</div><div class="val">' + reqBatKwh.toFixed(2) + ' kWh</div><div class="lbl">' + Math.round(reqBatAh) + ' Ah</div></div><div class="kpi"><div class="lbl">كابلات الربط (' + metalAr + ')</div><div class="val">' + pvCab.selected + ' / ' + batCab.selected + ' mm²</div><div class="lbl">ألواح / بطاريات</div></div><div class="kpi"><div class="lbl">التكلفة التقديرية</div><div class="val">$' + estCost + '</div><div class="lbl">شامل القواعد والحماية</div></div></div><p style="margin:10px 0 0; font-size:0.9rem;"><strong>التوصية:</strong> ' + batRecommendation + '</p><div class="actions-row no-print"><button type="button" class="btn btn-gold btn-sm btn-open-send-study" onclick="event.stopPropagation(); if(window.__openSamSendModal){window.__openSamSendModal(event);}">📤 إرسال الدراسة إلى متجر</button><button type="button" class="btn btn-green btn-sm btn-copy-last">📋 نسخ التقرير</button><button type="button" class="btn btn-outline btn-sm btn-print-now">🖨️ طباعة / PDF</button></div>';
+    lastStudyEquip = {
+      type: 'منزلية',
+      panelsCount: panelsCount,
+      panelW: panelW,
+      invKva: invKva,
+      batType: batType,
+      batCost: batCost,
+      distPv: distPv,
+      distBat: distBat,
+      baseEquipCost: Math.round((panelsCount * panelUnitCost) + (invKva * 95) + batCost + (distPv * 1.3) + (distBat * 7))
+    };
+    saveStudy('منزلية', 'منظومة منزلية ' + sysVolt + 'V (' + (actualPvW/1000).toFixed(1) + ' kWp)', summary);
+  });
 
-    var res = document.getElementById('home-result');
-    res.style.display = 'block';
-    res.innerHTML = '<div class="kpi-grid">' +
-      '<div class="kpi"><div class="lbl">الألواح (' + panelW + 'W)</div><div class="val">' + panelsCount + ' لوح</div><div class="lbl">' + (actualPvW/1000).toFixed(2) + ' kWp</div></div>' +
-      '<div class="kpi"><div class="lbl">الإنفرتر والفولتية</div><div class="val">' + invKva + ' kVA</div><div class="lbl">' + sysVolt + ' فولت</div></div>' +
-      '<div class="kpi"><div class="lbl">البطاريات</div><div class="val">' + reqBatKwh.toFixed(2) + ' kWh</div><div class="lbl">' + Math.round(reqBatAh) + ' Ah</div></div>' +
-      '<div class="kpi"><div class="lbl">كابلات الربط</div><div class="val">' + pvCab.selected + ' / ' + batCab.selected + ' mm²</div><div class="lbl">ألواح / بطاريات</div></div>' +
-      '<div class="kpi"><div class="lbl">التكلفة التقديرية</div><div class="val">$' + estCost + '</div><div class="lbl">شامل القواعد والحماية</div></div>' +
-      '</div>' + actionBtnsHtml();
+  function addFactoryRow(name, val, unit, hrs, start) {
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td class="col-dev"><div class="dev-cell-box"><span class="dev-ico">⚙️</span><input type="text" value="' + name + '" /></div></td><td class="col-num"><input type="number" value="' + val + '" min="0.5" step="0.5" /></td><td><select><option value="HP" ' + (unit==='HP'?'selected':'') + '>حصان HP</option><option value="kW" ' + (unit==='kW'?'selected':'') + '>كيلوواط kW</option></select></td><td class="col-num"><input type="number" value="' + hrs + '" min="1" max="24" /></td><td><select><option value="vfd" ' + (start==='vfd'?'selected':'') + '>بادئ ناعم / VFD (1.3x)</option><option value="dol" ' + (start==='dol'?'selected':'') + '>مباشر DOL (3x)</option></select></td><td><button type="button" class="btn btn-danger btn-sm btn-del-row">✕</button></td>';
+    var _fb = document.getElementById('fac-body'); if (_fb) _fb.appendChild(tr);
   }
 
-  function runFacCalc() {
-    var phase = parseInt(document.getElementById('fac-phase').value, 10) || 3;
-    var psh = parseFloat(document.getElementById('fac-psh').value) || 6.2;
-    var panelW = parseFloat(document.getElementById('fac-panel-w').value) || 585;
-    var distLoad = parseFloat(document.getElementById('fac-dist-load').value) || 25;
-    var metal = document.getElementById('fac-metal').value;
-    var rows = document.querySelectorAll('#fac-body tr');
-    if (!rows.length) return alert('يرجى إضافة ماكينة واحدة على الأقل.');
+  document.getElementById('fac-body').addEventListener('click', function(e) {
+    var el = e.target;
+    while (el && el !== this) {
+      if (el.classList && el.classList.contains('btn-del-row')) {
+        var row = el.parentNode;
+        while (row && row.tagName !== 'TR') row = row.parentNode;
+        if (row && row.parentNode) row.parentNode.removeChild(row);
+        break;
+      }
+      el = el.parentNode;
+    }
+  });
 
+  function handleAddFac() {
+    addFactoryRow('مخرطة / ماكينة رئيسية', 10, 'HP', 8, 'vfd');
+  }
+  window.__addSamFac = handleAddFac;
+  var fBtnEl = document.getElementById('btn-add-fac');
+  if (fBtnEl) fBtnEl.addEventListener('click', handleAddFac);
+
+  document.getElementById('btn-calc-fac').addEventListener('click', function() {
+    var phaseVal = document.getElementById('fac-phase').value;
+    var pshRaw = document.getElementById('fac-psh').value;
+    var panelVal = document.getElementById('fac-panel-w').value;
+    var loadDistRaw = document.getElementById('fac-dist-load').value;
+    var metalVal = document.getElementById('fac-metal').value;
+    var mRows = document.querySelectorAll('#fac-body tr');
+    if (!phaseVal || !pshRaw || !panelVal || !loadDistRaw || !metalVal || mRows.length === 0) {
+      return alert('يرجى تعبئة جميع الحقول الإجبارية وإضافة ماكينة واحدة على الأقل قبل الحساب.');
+    }
+    var phase = parseInt(document.getElementById('fac-phase').value), psh = parseFloat(document.getElementById('fac-psh').value) || 6, panelW = parseFloat(document.getElementById('fac-panel-w').value) || 585, distLoad = parseFloat(document.getElementById('fac-dist-load').value) || 1, metal = document.getElementById('fac-metal').value;
     var totalKw = 0, totalKwh = 0, surgeKw = 0;
-    rows.forEach(function(r) {
-      var ctrls = r.querySelectorAll('input, select');
-      var raw = parseFloat(ctrls[1].value) || 0;
-      var kw = ctrls[2].value === 'HP' ? raw * 0.746 : raw;
-      var hrs = parseFloat(ctrls[3].value) || 0;
-      totalKw += kw; totalKwh += kw * hrs;
-      surgeKw = Math.max(surgeKw, kw * (ctrls[4].value === 'dol' ? 3.0 : 1.3));
-    });
-    var invKva = Math.max(1, Math.ceil(Math.max(totalKw * 1.25, surgeKw) / 0.85));
-    var panels = Math.max(1, Math.ceil((((totalKwh / Math.max(psh, 0.5)) * 1.22) * 1000) / panelW));
-    var area = Math.round(panels * 2.8);
-    var dieselSaved = Math.round(totalKwh * 0.30 * 26);
-    var loadCab = sizeCable((totalKw * 1000) / (phase === 3 ? (1.732 * 380 * 0.85) : (220 * 0.85)), distLoad, phase === 3 ? 380 : 220, metal, 3, phase === 3);
-    var baseCost = Math.round((panels * Math.round(panelW * 0.145)) + (invKva * 125) + (distLoad * 7));
-    var estCost = Math.round(baseCost * 1.12);
+    var rows = document.querySelectorAll('#fac-body tr');
+    for (var i = 0; i < rows.length; i++) {
+      var inputs = rows[i].querySelectorAll('input, select');
+      var kw = inputs[2].value === 'HP' ? (parseFloat(inputs[1].value)||0) * 0.746 : (parseFloat(inputs[1].value)||0);
+      var hrs = parseFloat(inputs[3].value) || 0;
+      totalKw += kw; totalKwh += kw * hrs; surgeKw = Math.max(surgeKw, kw * (inputs[4].value === 'dol' ? 3.0 : 1.3));
+    }
+    var invKva = Math.ceil(Math.max(totalKw * 1.25, surgeKw) / 0.85);
+    var panels = Math.ceil((((totalKwh / psh) * 1.22) * 1000) / panelW);
+    var area = Math.round(panels * 2.8), dieselSavedMonth = Math.round(totalKwh * 0.30 * 26);
+    var volt = phase === 3 ? 380 : 220;
+    var loadCab = sizeCable((totalKw * 1000) / (phase === 3 ? (1.732 * 380 * 0.85) : (220 * 0.85)), distLoad, volt, metal, 3, phase === 3);
+    var metalAr = metal === 'copper' ? 'نحاس' : 'ألمنيوم';
+    var estCost = Math.round(((panels * Math.round(panelW * 0.145)) + (invKva * 125) + (distLoad * 7)) * 1.12);
+    var summary = 'دراسة منظومة شمسية صناعية (Sam Energy):\\n• الحمل المستمر: ' + totalKw.toFixed(1) + ' kW | الإنفرتر: ' + invKva + ' kVA (' + phase + '-Phase)\\n• الألواح: ' + panels + ' لوح × ' + panelW + 'W | المساحة: ' + area + ' م² | توفير الديزل: ' + dieselSavedMonth + ' لتر/شهر\\n• كابل التغذية (' + distLoad + 'م ' + metalAr + '): ' + loadCab.selected + ' mm² | التكلفة التقديرية: $' + estCost;
+    var resDiv = document.getElementById('fac-result'); resDiv.style.display = 'block';
+    resDiv.innerHTML = '<div class="kpi-grid"><div class="kpi"><div class="lbl">الإنفرتر الصناعي</div><div class="val">' + invKva + ' kVA</div><div class="lbl">' + phase + '-Phase</div></div><div class="kpi"><div class="lbl">الألواح (' + panelW + 'W)</div><div class="val">' + panels + ' لوح</div><div class="lbl">' + area + ' م²</div></div><div class="kpi"><div class="lbl">توفير الديزل</div><div class="val">' + dieselSavedMonth + ' لتر</div><div class="lbl">شهرياً</div></div><div class="kpi"><div class="lbl">كابل التغذية (' + metalAr + ')</div><div class="val">' + loadCab.selected + ' mm²</div><div class="lbl">التكلفة: $' + estCost + '</div></div></div><div class="actions-row no-print"><button type="button" class="btn btn-gold btn-sm btn-open-send-study" onclick="event.stopPropagation(); if(window.__openSamSendModal){window.__openSamSendModal(event);}">📤 إرسال الدراسة إلى متجر</button><button type="button" class="btn btn-green btn-sm btn-copy-last">📋 نسخ التقرير</button><button type="button" class="btn btn-outline btn-sm btn-print-now">🖨️ طباعة / PDF</button></div>';
+    lastStudyEquip = {
+      type: 'صناعية',
+      panelsCount: panels,
+      panelW: panelW,
+      invKva: invKva,
+      distLoad: distLoad,
+      baseEquipCost: Math.round((panels * Math.round(panelW * 0.145)) + (invKva * 125) + (distLoad * 7))
+    };
+    saveStudy('صناعية', 'منظومة مصنع ' + invKva + ' kVA', summary);
+  });
 
-    window.__samLatestEquip = { panelsCount: panels, panelW: panelW, invKva: invKva, batCost: 0, baseEquipCost: baseCost };
-    saveStudy('صناعية', 'منظومة مصنع ' + invKva + ' kVA', 'دراسة صناعية: الإنفرتر ' + invKva + ' kVA، الألواح ' + panels + '، توفير الديزل ' + dieselSaved + ' لتر/شهر');
+    var pipeSpecsMap = {
+    '0.25': { label: 'ربع هنش — 1/4" (DN8 / 12mm)', idMm: 8 },
+    '0.5':  { label: 'نصف هنش — 1/2" (DN15 / 20mm)', idMm: 15 },
+    '0.75': { label: 'ثلاثة أرباع هنش — 3/4" (DN20 / 25mm)', idMm: 20 },
+    '1':    { label: '1 هنش (DN25 / 32mm)', idMm: 25 },
+    '1.25': { label: '1.25 هنش (DN32 / 40mm)', idMm: 32 },
+    '1.5':  { label: '1.5 هنش (DN40 / 50mm)', idMm: 40 },
+    '2':    { label: '2 هنش (DN50 / 63mm)', idMm: 50 },
+    '2.5':  { label: '2.5 هنش (DN65 / 75mm)', idMm: 65 },
+    '3':    { label: '3 هنش (DN80 / 90mm)', idMm: 80 },
+    '4':    { label: '4 هنش (DN100 / 110mm)', idMm: 100 },
+    '5':    { label: '5 هنش (DN125 / 140mm)', idMm: 125 },
+    '6':    { label: '6 هنش (DN150 / 160mm)', idMm: 150 }
+  };
 
-    var res = document.getElementById('fac-result');
-    res.style.display = 'block';
-    res.innerHTML = '<div class="kpi-grid">' +
-      '<div class="kpi"><div class="lbl">الإنفرتر الصناعي</div><div class="val">' + invKva + ' kVA</div><div class="lbl">' + phase + '-Phase</div></div>' +
-      '<div class="kpi"><div class="lbl">الألواح (' + panelW + 'W)</div><div class="val">' + panels + ' لوح</div><div class="lbl">' + area + ' م²</div></div>' +
-      '<div class="kpi"><div class="lbl">توفير الديزل</div><div class="val">' + dieselSaved + ' لتر</div><div class="lbl">شهرياً</div></div>' +
-      '<div class="kpi"><div class="lbl">كابل التغذية</div><div class="val">' + loadCab.selected + ' mm²</div><div class="lbl">التكلفة: $' + estCost + '</div></div>' +
-      '</div>' + actionBtnsHtml();
+  var pipeFilterInp = document.getElementById('pump-pipe-filter');
+  var pipeSizeSel = document.getElementById('pump-pipe-size');
+  var allPipeOptions = [];
+  for (var po = 0; po < pipeSizeSel.options.length; po++) {
+    allPipeOptions.push({ val: pipeSizeSel.options[po].value, text: pipeSizeSel.options[po].textContent });
+  }
+  pipeFilterInp.addEventListener('input', function() {
+    var q = pipeFilterInp.value.trim().toLowerCase();
+    var prevVal = pipeSizeSel.value;
+    pipeSizeSel.innerHTML = '';
+    for (var i = 0; i < allPipeOptions.length; i++) {
+      if (!q || allPipeOptions[i].text.toLowerCase().indexOf(q) !== -1) {
+        var opt = document.createElement('option');
+        opt.value = allPipeOptions[i].val;
+        opt.textContent = allPipeOptions[i].text;
+        pipeSizeSel.appendChild(opt);
+      }
+    }
+    if (pipeSizeSel.options.length > 0) {
+      pipeSizeSel.selectedIndex = 0;
+    }
+  });
+
+  function getRecommendedPipeKey(flowHr) {
+    if (flowHr <= 0.6) return '0.5';
+    if (flowHr <= 1.5) return '0.75';
+    if (flowHr <= 3.0) return '1';
+    if (flowHr <= 6.0) return '1.25';
+    if (flowHr <= 12.0) return '1.5';
+    if (flowHr <= 22.0) return '2';
+    if (flowHr <= 38.0) return '2.5';
+    if (flowHr <= 55.0) return '3';
+    if (flowHr <= 95.0) return '4';
+    if (flowHr <= 150.0) return '5';
+    return '6';
   }
 
-  function runPumpCalc() {
-    var depth = parseFloat(document.getElementById('pump-depth').value) || 120;
-    var tank = parseFloat(document.getElementById('pump-tank').value) || 10;
-    var pipeLen = parseFloat(document.getElementById('pump-pipe-len').value) || 80;
-    var flowMinL = parseFloat(document.getElementById('pump-flow-min').value) || 120;
+  document.getElementById('btn-calc-pump').addEventListener('click', function() {
+    var dRaw = document.getElementById('pump-depth').value;
+    var tRaw = document.getElementById('pump-tank').value;
+    var plRaw = document.getElementById('pump-pipe-len').value;
+    var fmRaw = document.getElementById('pump-flow-min').value;
+    var psVal = document.getElementById('pump-pipe-size').value;
+    var hrRaw = document.getElementById('pump-hours').value;
+    var pwVal = document.getElementById('pump-panel-w').value;
+    var dmRaw = document.getElementById('pump-dist-motor').value;
+    var mtVal = document.getElementById('pump-metal').value;
+    if (!dRaw || tRaw === '' || plRaw === '' || !fmRaw || !psVal || !hrRaw || !pwVal || !dmRaw || !mtVal) {
+      return alert('يرجى تعبئة جميع حقول دراسة المضخة وخط الضخ إجبارياً قبل الحساب.');
+    }
+    var depth = parseFloat(document.getElementById('pump-depth').value)||0;
+    var tank = parseFloat(document.getElementById('pump-tank').value)||0;
+    var pipeLen = parseFloat(document.getElementById('pump-pipe-len').value)||0;
+    var flowMinL = parseFloat(document.getElementById('pump-flow-min').value)||0;
     var pipeChoice = document.getElementById('pump-pipe-size').value || 'auto';
-    var hrs = parseFloat(document.getElementById('pump-hours').value) || 6;
-    var panelW = parseFloat(document.getElementById('pump-panel-w').value) || 585;
-    var distMotor = parseFloat(document.getElementById('pump-dist-motor').value) || 140;
+    var hrs = parseFloat(document.getElementById('pump-hours').value)||6;
+    var panelW = parseFloat(document.getElementById('pump-panel-w').value)||585;
+    var distMotor = parseFloat(document.getElementById('pump-dist-motor').value)||100;
     var metal = document.getElementById('pump-metal').value;
 
     var flowHr = (flowMinL * 60) / 1000;
     var flowDay = flowHr * hrs;
-    var chosenKey = pipeChoice === 'auto' ? (flowHr <= 6 ? '1.25' : (flowHr <= 15 ? '2' : (flowHr <= 35 ? '3' : '4'))) : pipeChoice;
-    var idMmMap = { '0.25':8, '0.5':15, '0.75':20, '1':25, '1.25':32, '1.5':40, '2':50, '2.5':65, '3':80, '4':100, '5':125, '6':150 };
-    var dM = (idMmMap[chosenKey] || 50) / 1000;
-    var velocity = (flowHr / 3600) / (Math.PI * Math.pow(dM / 2, 2));
-    var frictionLoss = Math.max(0.025 * ((depth + tank + pipeLen) / Math.max(dM, 0.008)) * (Math.pow(velocity, 2) / (2 * 9.81)), (pipeLen * 0.04) + ((depth + tank) * 0.02));
-    var tdh = depth + tank + frictionLoss;
+
+    var chosenKey = pipeChoice === 'auto' ? getRecommendedPipeKey(flowHr) : pipeChoice;
+    var pipeSpec = pipeSpecsMap[chosenKey] || pipeSpecsMap['2'];
+    var pipeInfo = pipeSpec.label;
+
+    var qM3s = flowHr / 3600;
+    var dM = pipeSpec.idMm / 1000;
+    var areaM2 = Math.PI * Math.pow(dM / 2, 2);
+    var velocity = areaM2 > 0 ? (qM3s / areaM2) : 1.5;
+    var totalPipePath = depth + tank + pipeLen;
+    var frictionLoss = (0.025 * (totalPipePath / Math.max(dM, 0.008)) * (Math.pow(velocity, 2) / (2 * 9.81)));
+    frictionLoss = Math.max(frictionLoss, (pipeLen * 0.04) + ((depth + tank) * 0.02));
+
+    var verticalHead = depth + tank;
+    var tdh = verticalHead + frictionLoss;
+
     var hpList = [1, 1.5, 2, 3, 4, 5.5, 7.5, 10, 15, 20, 25, 30, 40, 50, 60];
     var pumpHp = 60;
     var reqHp = ((flowHr * tdh) / (367 * 0.55)) * 1.341;
     for (var i = 0; i < hpList.length; i++) { if (hpList[i] >= reqHp) { pumpHp = hpList[i]; break; } }
     var pumpKw = (pumpHp * 0.746).toFixed(1);
-    var vfdKw = Math.ceil(parseFloat(pumpKw) * 1.25);
-    var panels = Math.max(1, Math.ceil(((parseFloat(pumpKw) * 1.4) * 1000) / panelW));
-    var motorCab = sizeCable((parseFloat(pumpKw) * 1000) / (1.732 * 380 * 0.82), distMotor, 380, metal, 3, true);
-    var baseCost = Math.round((panels * Math.round(panelW * 0.145)) + (pumpHp * 110) + (vfdKw * 65) + (distMotor * 7.5));
-    var estCost = Math.round(baseCost * 1.12);
+    var vfdKw = Math.ceil(pumpKw * 1.25);
+    var panels = Math.ceil(((pumpKw * 1.4) * 1000) / panelW);
+    var motorCab = sizeCable((pumpKw * 1000) / (1.732 * 380 * 0.82), distMotor, 380, metal, 3, true);
+    var metalAr = metal === 'copper' ? 'نحاس' : 'ألمنيوم';
+    var estCost = Math.round(((panels * Math.round(panelW * 0.145)) + (pumpHp * 110) + (vfdKw * 65) + (distMotor * 7.5)) * 1.12);
 
-    window.__samLatestEquip = { panelsCount: panels, panelW: panelW, invKva: vfdKw, batCost: 0, baseEquipCost: baseCost };
-    saveStudy('غطاس', 'غطاس ' + pumpHp + ' HP (' + flowMinL + ' لتر/د)', 'دراسة غطاس: TDH ' + tdh.toFixed(1) + ' م، خط ' + chosenKey + ' هنش، الغطاس ' + pumpHp + ' HP، الألواح ' + panels + '، الكابل ' + motorCab.selected + ' mm²');
+    var pipeNote = velocity > 2.6 ? ' (تنبيه: سرعة التدفق عالية ' + velocity.toFixed(1) + ' م/ث — يفضل تكبير خط الضخ)' : ' (سرعة تدفق مثالية ' + velocity.toFixed(1) + ' م/ث)';
 
-    var res = document.getElementById('pump-result');
-    res.style.display = 'block';
-    res.innerHTML = '<div class="kpi-grid">' +
-      '<div class="kpi"><div class="lbl">التدفق والارتفاع TDH</div><div class="val">' + tdh.toFixed(1) + ' م</div><div class="lbl">' + flowMinL + ' لتر/د (' + flowDay.toFixed(1) + ' م³/ي)</div></div>' +
-      '<div class="kpi"><div class="lbl">حجم خط الضخ</div><div class="val">' + chosenKey + ' هنش</div><div class="lbl">فواقد ' + frictionLoss.toFixed(1) + ' م</div></div>' +
-      '<div class="kpi"><div class="lbl">الغطاس والإنفرتر</div><div class="val">' + pumpHp + ' HP</div><div class="lbl">إنفرتر ' + vfdKw + ' kW</div></div>' +
-      '<div class="kpi"><div class="lbl">الألواح (' + panelW + 'W)</div><div class="val">' + panels + ' لوح</div><div class="lbl">كابل ' + motorCab.selected + ' mm²</div></div>' +
-      '<div class="kpi"><div class="lbl">التكلفة التقديرية</div><div class="val">$' + estCost + '</div><div class="lbl">شامل التركيب والحماية</div></div>' +
-      '</div>' + actionBtnsHtml();
-  }
+    lastStudyEquip = {
+      type: 'غطاس',
+      panelsCount: panels,
+      panelW: panelW,
+      pumpHp: pumpHp,
+      vfdKw: vfdKw,
+      cableLen: distMotor,
+      cableMm2: motorCab.selected,
+      baseEquipCost: Math.round((panels * Math.round(panelW * 0.145)) + (pumpHp * 110) + (vfdKw * 65) + (distMotor * 7.5))
+    };
 
-  function runCabCalc() {
-    var sys = document.getElementById('cab-system').value;
-    var volt = parseFloat(document.getElementById('cab-volt').value) || 48;
-    var val = parseFloat(document.getElementById('cab-val').value) || 0;
-    var unit = document.getElementById('cab-unit').value;
-    var dist = parseFloat(document.getElementById('cab-dist').value) || 25;
-    var metal = document.getElementById('cab-metal').value;
-    var drop = parseFloat(document.getElementById('cab-drop').value) || 2;
+    var summary = 'دراسة منظومة غطاس ورفع مياه (Sam Energy):\n• كمية الماء المطلوب رفعها: ' + flowMinL + ' لتر/دقيقة (' + flowHr.toFixed(2) + ' م³/ساعة | ' + flowDay.toFixed(1) + ' م³/يوم)\n• الارتفاع الكلي العمودي: ' + verticalHead + ' م | فواقد الاحتكاك: ' + frictionLoss.toFixed(1) + ' م | TDH الكلي: ' + tdh.toFixed(1) + ' م\n• حجم خط الضخ المختار: ' + pipeInfo + pipeNote + '\n• الغطاس: ' + pumpHp + ' HP (' + pumpKw + ' kW) | إنفرتر المضخة: ' + vfdKw + ' kW | الألواح: ' + panels + ' لوح × ' + panelW + 'W\n• كابل الغطاس (' + distMotor + 'م ' + metalAr + '): ' + motorCab.selected + ' mm² | التكلفة التقديرية: $' + estCost;
+    var resDiv = document.getElementById('pump-result'); resDiv.style.display = 'block';
+    resDiv.innerHTML =
+      '<div class="kpi-grid">' +
+        '<div class="kpi"><div class="lbl">كمية الماء بالدقيقة</div><div class="val">' + flowMinL + ' لتر/د</div><div class="lbl">' + flowHr.toFixed(2) + ' م³/ساعة</div></div>' +
+        '<div class="kpi"><div class="lbl">الارتفاع الكلي و TDH</div><div class="val">' + verticalHead + ' م</div><div class="lbl">TDH: ' + tdh.toFixed(1) + ' م</div></div>' +
+        '<div class="kpi"><div class="lbl">حجم خط الضخ</div><div class="val" style="font-size:0.9rem;">' + pipeInfo + '</div><div class="lbl">فواقد ' + frictionLoss.toFixed(1) + ' م</div></div>' +
+        '<div class="kpi"><div class="lbl">الغطاس والإنفرتر</div><div class="val">' + pumpHp + ' HP</div><div class="lbl">إنفرتر ' + vfdKw + ' kW</div></div>' +
+        '<div class="kpi"><div class="lbl">الألواح (' + panelW + 'W)</div><div class="val">' + panels + ' لوح</div><div class="lbl">' + ((panels*panelW)/1000).toFixed(1) + ' kWp</div></div>' +
+        '<div class="kpi"><div class="lbl">كابل الغطاس والتكلفة</div><div class="val">' + motorCab.selected + ' mm²</div><div class="lbl">التكلفة: $' + estCost + '</div></div>' +
+      '</div>' +
+      '<p style="margin:10px 0 0; font-size:0.86rem; color:var(--brand-dark);"><strong>حجم خط الضخ المحتسب:</strong> ' + pipeInfo + pipeNote + '</p>' +
+      '<div class="actions-row no-print"><button type="button" class="btn btn-gold btn-sm btn-open-send-study" onclick="event.stopPropagation(); if(window.__openSamSendModal){window.__openSamSendModal(event);}">📤 إرسال الدراسة إلى متجر</button><button type="button" class="btn btn-green btn-sm btn-copy-last">📋 نسخ التقرير</button><button type="button" class="btn btn-outline btn-sm btn-print-now">🖨️ طباعة / PDF</button></div>';
+    saveStudy('غطاس', 'غطاس ' + pumpHp + ' HP (' + flowMinL + ' لتر/د - خط ' + chosenKey + ' هنش)', summary);
+  });
+
+  document.getElementById('btn-calc-cab').addEventListener('click', function() {
+    var sys = document.getElementById('cab-system').value, volt = parseFloat(document.getElementById('cab-volt').value)||48, val = parseFloat(document.getElementById('cab-val').value)||0, unit = document.getElementById('cab-unit').value, dist = parseFloat(document.getElementById('cab-dist').value)||1, metal = document.getElementById('cab-metal').value, drop = parseFloat(document.getElementById('cab-drop').value)||2;
     var amps = unit === 'W' ? (sys === 'ac3' ? val / (1.732 * volt * 0.85) : val / volt) : val;
-    var res = sizeCable(amps, dist, volt, metal, drop, sys === 'ac3');
-    saveStudy('كابلات', 'كابل ' + res.selected + ' mm²', 'حساب كابل: المقطع القياسي ' + res.selected + ' mm²، هبوط الجهد الفعلي ' + res.actualDropPct + '%');
-    var box = document.getElementById('cab-result');
-    box.style.display = 'block';
-    box.innerHTML = '<div class="kpi-grid"><div class="kpi"><div class="lbl">المقطع القياسي</div><div class="val">' + res.selected + ' mm²</div><div class="lbl">دقيق: ' + res.exactMm2 + ' mm²</div></div><div class="kpi"><div class="lbl">هبوط الجهد الفعلي</div><div class="val">' + res.actualDropPct + '%</div><div class="lbl">التيار: ' + amps.toFixed(1) + ' A</div></div></div>';
-  }
-
-  function updateQuotePreview() {
-    var eq = window.__samLatestEquip || { baseEquipCost: 1500 };
-    var withInst = document.getElementById('send-install-select').value === 'with_install';
-    var fee = withInst ? Math.round(eq.baseEquipCost * 0.12) : 0;
-    var total = eq.baseEquipCost + fee;
-    document.getElementById('send-store-quote-preview').innerHTML =
-      '<div><strong>خيار التركيب:</strong> ' + (withInst ? 'مع التركيب والتشغيل (+$' + fee + ')' : 'بدون تركيب (توريد المعدات فقط)') + '</div>' +
-      '<div style="font-weight:900;color:var(--brand-green);margin-top:4px;">القيمة الإجمالية المحتسبة: $' + total + '</div>';
-  }
-
-  document.getElementById('btn-calc-home').addEventListener('click', runHomeCalc);
-  document.getElementById('btn-calc-fac').addEventListener('click', runFacCalc);
-  document.getElementById('btn-calc-pump').addEventListener('click', runPumpCalc);
-  document.getElementById('btn-calc-cab').addEventListener('click', runCabCalc);
-  document.getElementById('send-install-select').addEventListener('change', updateQuotePreview);
-  document.getElementById('btn-close-send-modal').addEventListener('click', function() {
-    document.getElementById('send-study-modal').style.display = 'none';
+    var res = sizeCable(amps, dist, volt, metal, drop, sys === 'ac3'), metalAr = metal === 'copper' ? 'نحاس' : 'ألمنيوم';
+    var summary = 'حساب مقطع كابل (' + metalAr + '):\\n• التيار: ' + amps.toFixed(1) + ' A | الجهد: ' + volt + 'V | المسافة: ' + dist + ' م\\n• المقطع القياسي: ' + res.selected + ' mm² (دقيق: ' + res.exactMm2 + ' mm²) | هبوط الجهد: ' + res.actualDropPct + '%';
+    var resDiv = document.getElementById('cab-result'); resDiv.style.display = 'block';
+    resDiv.innerHTML = '<div class="kpi-grid"><div class="kpi"><div class="lbl">المقطع القياسي</div><div class="val">' + res.selected + ' mm²</div><div class="lbl">' + metalAr + ' (دقيق: ' + res.exactMm2 + ' mm²)</div></div><div class="kpi"><div class="lbl">التيار وهبوط الجهد</div><div class="val">' + amps.toFixed(1) + ' A</div><div class="lbl">هبوط ' + res.actualDropPct + '%</div></div></div><div class="actions-row no-print"><button type="button" class="btn btn-green btn-sm btn-copy-last">📋 نسخ النتيجة</button></div>';
+    saveStudy('كابلات', 'كابل ' + res.selected + ' mm² ' + metalAr + ' (' + dist + 'م)', summary);
   });
-  document.getElementById('btn-confirm-send-store').addEventListener('click', function() {
-    alert('تم تجهيز الطلب وإرساله إلى متجر سام انرجي.');
-  });
-  document.getElementById('btn-load-study-to-cart').addEventListener('click', function() {
-    var eq = window.__samLatestEquip || { panelsCount: 4, panelW: 585, invKva: 5, batCost: 750 };
-    document.getElementById('send-study-modal').style.display = 'none';
-    openSection('store', '🏪 متاجر المنظومات الشمسية');
-    var pPrice = Math.round(eq.panelW * 0.145);
-    var iPrice = Math.round(eq.invKva * 95);
-    var rows = [
-      '<tr><td>1</td><td>ألواح شمسية (' + eq.panelW + 'W)</td><td>' + eq.panelsCount + '</td><td>$' + pPrice + '</td><td>$' + (eq.panelsCount * pPrice) + '</td></tr>',
-      '<tr><td>2</td><td>إنفرتر (' + eq.invKva + ' kVA)</td><td>1</td><td>$' + iPrice + '</td><td>$' + iPrice + '</td></tr>'
-    ];
-    var grand = (eq.panelsCount * pPrice) + iPrice;
-    if (eq.batCost) {
-      rows.push('<tr><td>3</td><td>منظومة بطاريات</td><td>1</td><td>$' + eq.batCost + '</td><td>$' + eq.batCost + '</td></tr>');
-      grand += eq.batCost;
+
+  document.addEventListener('click', function(e) {
+    var el = e.target, isCopy = false, isPrint = false;
+    while (el && el !== document.body) {
+      if (el.classList && el.classList.contains('btn-copy-last')) { isCopy = true; break; }
+      if (el.classList && el.classList.contains('btn-print-now')) { isPrint = true; break; }
+      el = el.parentNode;
     }
-    document.getElementById('invoice-tbody').innerHTML = rows.join('');
+    if (isCopy) copyToClip(lastStudySummary, 'تم نسخ التقرير الفني بنجاح!');
+    if (isPrint) window.print();
+  });
+
+  // ==========================================
+  // STORES & SAM ENERGY STORE (Single-Category Focus + All Sizes & Capacities)
+  // ==========================================
+  var isAdminUnlocked = false;
+  document.getElementById('btn-admin-mode').addEventListener('click', function() {
+    if (isAdminUnlocked) {
+      var box = document.getElementById('admin-store-box');
+      box.style.display = box.style.display === 'none' ? 'block' : 'none';
+      return;
+    }
+    var pin = prompt('خاص بالمسؤول الرئيسي (Admin) فقط — أدخل رمز الإدارة لإضافة متاجر (الرمز الافتراضي: 2026):');
+    if (pin === '2026') {
+      isAdminUnlocked = true;
+      document.getElementById('admin-store-box').style.display = 'block';
+      alert('تم تفعيل وضع المسؤول الرئيسي بنجاح.');
+    } else if (pin !== null) {
+      alert('عذراً، إضافة المتاجر محصورة على المسؤول الرئيسي (Admin) فقط.');
+    }
+  });
+
+  function renderAdminShops() {
+    var container = document.getElementById('stores-cards-container');
+    var extraCards = container.querySelectorAll('.extra-admin-store');
+    for (var k = 0; k < extraCards.length; k++) extraCards[k].remove();
+    var adminStores = safeStorageGet('sam_admin_stores_v6', '[]');
+    for (var i = 0; i < adminStores.length; i++) {
+      var st = adminStores[i];
+      var div = document.createElement('div');
+      div.className = 'store-hero-card extra-admin-store';
+      div.innerHTML = '<div style="font-size:2.6rem; margin-bottom:8px;">🏪</div><h3 style="margin:4px 0; color:var(--brand-dark); font-size:1.1rem; font-weight:900;">' + st.name + '</h3><p style="margin:0 0 12px; font-size:0.82rem; color:var(--muted);">' + st.sub + '</p><span class="btn btn-outline btn-sm">متجر معتمد</span>';
+      container.appendChild(div);
+    }
+  }
+
+  document.getElementById('btn-admin-save-shop').addEventListener('click', function() {
+    if (!isAdminUnlocked) return alert('غير مصرح بإضافة متاجر إلا للمسؤول الرئيسي.');
+    var name = document.getElementById('admin-shop-name').value.trim();
+    var sub = document.getElementById('admin-shop-sub').value.trim() || 'منظومات الطاقة الشمسية';
+    if (!name) return alert('يرجى إدخال اسم المتجر');
+    var list = safeStorageGet('sam_admin_stores_v6', '[]');
+    list.push({ name: name, sub: sub });
+    safeStorageSet('sam_admin_stores_v6', list);
+    document.getElementById('admin-shop-name').value = '';
+    document.getElementById('admin-shop-sub').value = '';
+    renderAdminShops();
+    alert('تم إضافة المتجر بنجاح من قبل المسؤول.');
+  });
+
+  function resetStoreCategoryPicker() {
+    document.getElementById('store-cat-tiles').style.display = 'grid';
+    document.getElementById('focused-cat-bar').style.display = 'none';
+    document.getElementById('store-grid').style.display = 'none';
+    var allTiles = document.querySelectorAll('#store-cat-tiles .cat-icon-tile');
+    for (var i = 0; i < allTiles.length; i++) allTiles[i].classList.remove('active');
+  }
+
+  // Open Sam Energy Store
+  document.getElementById('open-sam-store-card').addEventListener('click', function() {
+    document.getElementById('stores-directory-view').style.display = 'none';
+    document.getElementById('sam-store-inside').style.display = 'block';
+    currentSecLabel.textContent = '🛒 متجر سام انرجي (Sam Energy)';
+    resetStoreCategoryPicker();
+    renderCart();
+  });
+
+  document.getElementById('btn-back-stores').addEventListener('click', function() {
+    document.getElementById('sam-store-inside').style.display = 'none';
+    document.getElementById('stores-directory-view').style.display = 'block';
+    currentSecLabel.textContent = '🏪 متاجر المنظومات الشمسية';
+  });
+
+  // Products catalog with ALL sizes & capacities for each product
+  var samProducts = [
+    {
+      id: 'p_jinko', cat: 'panels', catName: 'الألواح الشمسية', icon: '☀️',
+      name: 'ألواح Jinko Solar Tiger Neo',
+      desc: 'لوح أحادي ثنائي الوجه عالي الكفاءة — اختر القدرة:',
+      variants: [
+        { label: '450 واط (450W)', price: 68 },
+        { label: '550 واط (550W)', price: 80 },
+        { label: '585 واط (585W)', price: 85 },
+        { label: '610 واط (610W)', price: 90 },
+        { label: '700 واط (700W)', price: 105 }
+      ]
+    },
+    {
+      id: 'p_longi', cat: 'panels', catName: 'الألواح الشمسية', icon: '☀️',
+      name: 'ألواح Longi Hi-MO 6',
+      desc: 'أداء متفوق في درجات الحرارة المرتفعة — اختر القدرة:',
+      variants: [
+        { label: '450 واط (450W)', price: 68 },
+        { label: '550 واط (550W)', price: 80 },
+        { label: '580 واط (580W)', price: 85 },
+        { label: '600 واط (600W)', price: 88 },
+        { label: '650 واط (650W)', price: 96 }
+      ]
+    },
+    {
+      id: 'p_ja', cat: 'panels', catName: 'الألواح الشمسية', icon: '☀️',
+      name: 'ألواح JA Solar DeepBlue',
+      desc: 'اعتمادية عالية للمنازل والمشاريع — اختر القدرة:',
+      variants: [
+        { label: '330 واط (330W)', price: 52 },
+        { label: '550 واط (550W)', price: 80 },
+        { label: '600 واط (600W)', price: 88 }
+      ]
+    },
+    {
+      id: 'c_dc', cat: 'cables', catName: 'الكابلات', icon: '🔌',
+      name: 'كابل طاقة شمسية DC نحاس (بالمتر)',
+      desc: 'نحاس مطلي بالقصدير مقاوم للأشعة UV — اختر المقاس:',
+      variants: [
+        { label: 'مقطع 4 mm² (بالمتر)', price: 0.95 },
+        { label: 'مقطع 6 mm² (بالمتر)', price: 1.30 },
+        { label: 'مقطع 10 mm² (بالمتر)', price: 2.10 },
+        { label: 'مقطع 16 mm² (بالمتر)', price: 3.20 }
+      ]
+    },
+    {
+      id: 'c_cu', cat: 'cables', catName: 'الكابلات', icon: '🔌',
+      name: 'كابل نحاس مرن للبطاريات والقدرة (بالمتر)',
+      desc: 'كابلات الرياض / السويدي نحاس نقي — اختر المقاس:',
+      variants: [
+        { label: 'مقطع 16 mm² (بالمتر)', price: 3.40 },
+        { label: 'مقطع 25 mm² (بالمتر)', price: 5.10 },
+        { label: 'مقطع 35 mm² (بالمتر)', price: 7.00 },
+        { label: 'مقطع 50 mm² (بالمتر)', price: 9.80 },
+        { label: 'مقطع 70 mm² (بالمتر)', price: 13.50 },
+        { label: 'مقطع 95 mm² (بالمتر)', price: 18.00 },
+        { label: 'مقطع 120 mm² (بالمتر)', price: 22.50 }
+      ]
+    },
+    {
+      id: 'c_sub', cat: 'cables', catName: 'الكابلات', icon: '🔌',
+      name: 'كابل غطاس نحاس 3 خطوط (بالمتر)',
+      desc: 'معزول للعمل تحت الماء في الآبار — اختر المقاس:',
+      variants: [
+        { label: '3×6 mm² (بالمتر)', price: 3.80 },
+        { label: '3×10 mm² (بالمتر)', price: 5.60 },
+        { label: '3×16 mm² (بالمتر)', price: 7.50 },
+        { label: '3×25 mm² (بالمتر)', price: 11.20 },
+        { label: '3×35 mm² (بالمتر)', price: 15.50 },
+        { label: '3×50 mm² (بالمتر)', price: 21.00 }
+      ]
+    },
+    {
+      id: 'c_al', cat: 'cables', catName: 'الكابلات', icon: '🔌',
+      name: 'كابل ألمنيوم للمسافات الطويلة (بالمتر)',
+      desc: 'كابلات جدة / الرياض ألمنيوم — اختر المقاس:',
+      variants: [
+        { label: 'مقطع 25 mm² (بالمتر)', price: 1.80 },
+        { label: 'مقطع 35 mm² (بالمتر)', price: 2.40 },
+        { label: 'مقطع 50 mm² (بالمتر)', price: 3.30 },
+        { label: 'مقطع 70 mm² (بالمتر)', price: 4.50 },
+        { label: 'مقطع 95 mm² (بالمتر)', price: 6.00 },
+        { label: 'مقطع 120 mm² (بالمتر)', price: 7.50 },
+        { label: 'مقطع 150 mm² (بالمتر)', price: 9.20 }
+      ]
+    },
+    {
+      id: 'i_growatt', cat: 'inverters', catName: 'الإنفرترات', icon: '⚡',
+      name: 'إنفرتر هجين Growatt SPF',
+      desc: 'إنفرتر ذكي يدعم العمل مع وبدون بطاريات — اختر القدرة:',
+      variants: [
+        { label: '3.5 kVA (24V)', price: 340 },
+        { label: '5 kVA (48V)', price: 420 },
+        { label: '6 kVA (48V)', price: 490 },
+        { label: '8 kVA (48V)', price: 720 },
+        { label: '10 kVA (48V)', price: 890 }
+      ]
+    },
+    {
+      id: 'i_deye', cat: 'inverters', catName: 'الإنفرترات', icon: '⚡',
+      name: 'إنفرتر Deye Hybrid (1P & 3P)',
+      desc: 'إنفرتر احترافي للمنازل والمصانع — اختر القدرة:',
+      variants: [
+        { label: '5 kW (1-Phase)', price: 780 },
+        { label: '8 kW (1-Phase)', price: 1150 },
+        { label: '12 kW (3-Phase)', price: 1650 },
+        { label: '20 kW (3-Phase)', price: 2450 },
+        { label: '30 kW (3-Phase)', price: 3300 },
+        { label: '50 kW (3-Phase)', price: 4900 }
+      ]
+    },
+    {
+      id: 'i_vfd', cat: 'inverters', catName: 'الإنفرترات', icon: '⚡',
+      name: 'إنفرتر مضخات وغطاسات INVT / Veichi VFD',
+      desc: 'مخصص لتشغيل الغطاسات الثلاثية الطور — اختر القدرة:',
+      variants: [
+        { label: '4 kW (5.5 HP)', price: 280 },
+        { label: '7.5 kW (10 HP)', price: 420 },
+        { label: '11 kW (15 HP)', price: 560 },
+        { label: '15 kW (20 HP)', price: 720 },
+        { label: '22 kW (30 HP)', price: 980 },
+        { label: '37 kW (50 HP)', price: 1480 }
+      ]
+    },
+    {
+      id: 'b_li', cat: 'batteries', catName: 'البطاريات', icon: '🔋',
+      name: 'بطارية ليثيوم Felicity / Pylontech LiFePO4',
+      desc: '6000 دورة شحن مع نظام حماية BMS — اختر السعة:',
+      variants: [
+        { label: '2.5 kWh (24V 100Ah)', price: 420 },
+        { label: '5 kWh (48V 100Ah)', price: 750 },
+        { label: '10 kWh (48V 200Ah)', price: 1400 },
+        { label: '15 kWh (48V 300Ah)', price: 2050 }
+      ]
+    },
+    {
+      id: 'b_tub', cat: 'batteries', catName: 'البطاريات', icon: '🔋',
+      name: 'بطارية أنبوبية / جل Rocket / Exide (12V)',
+      desc: 'تفريغ عميق للأنظمة التقليدية — اختر السعة:',
+      variants: [
+        { label: '100 Ah (12V)', price: 125 },
+        { label: '150 Ah (12V)', price: 170 },
+        { label: '200 Ah (12V)', price: 215 },
+        { label: '250 Ah (12V)', price: 265 }
+      ]
+    },
+    {
+      id: 'm_ped', cat: 'pumps', catName: 'الغطاسات', icon: '💧',
+      name: 'غطاس إيطالي Pedrollo / Grundfos',
+      desc: 'ستانلس ستيل مقاوم للصدأ للآبار — اختر القدرة:',
+      variants: [
+        { label: '3 HP (2.2 kW)', price: 390 },
+        { label: '5.5 HP (4 kW)', price: 620 },
+        { label: '7.5 HP (5.5 kW)', price: 840 },
+        { label: '10 HP (7.5 kW)', price: 1100 },
+        { label: '15 HP (11 kW)', price: 1620 },
+        { label: '20 HP (15 kW)', price: 2150 },
+        { label: '30 HP (22 kW)', price: 3150 },
+        { label: '40 HP (30 kW)', price: 4100 }
+      ]
+    }
+  ];
+
+  var storeCat = 'all';
+  var cart = {}; // key: "pid__vIdx" -> { pid, vIdx, qty }
+
+  function renderStore() {
+    var grid = document.getElementById('store-grid');
+    grid.innerHTML = '';
+    for (var i = 0; i < samProducts.length; i++) {
+      var p = samProducts[i];
+      if (storeCat === 'all' || p.cat === storeCat) {
+        var optsHtml = '';
+        for (var v = 0; v < p.variants.length; v++) {
+          optsHtml += '<option value="' + v + '">' + p.variants[v].label + ' — $' + p.variants[v].price + '</option>';
+        }
+        var totalForProd = 0;
+        for (var ck in cart) {
+          if (cart[ck].pid === p.id) totalForProd += cart[ck].qty;
+        }
+        var div = document.createElement('div');
+        div.className = 'product-card' + (totalForProd > 0 ? ' selected' : '');
+        div.innerHTML =
+          '<div>' +
+            '<div class="prod-ico-badge">' + p.icon + '</div>' +
+            '<span class="tag">' + p.catName + '</span>' +
+            '<h4 style="margin:6px 0; color:var(--brand-dark); font-size:0.96rem;">' + p.name + '</h4>' +
+            '<p style="margin:0 0 6px; font-size:0.8rem; color:var(--muted);">' + p.desc + '</p>' +
+            '<div class="size-picker-box">' +
+              '<label>اختر الحجم / السعة المناسبة:</label>' +
+              '<select class="prod-variant-sel" data-pid="' + p.id + '">' + optsHtml + '</select>' +
+            '</div>' +
+          '</div>' +
+          '<button type="button" class="btn ' + (totalForProd > 0 ? 'btn-green' : 'btn-outline') + ' btn-sm btn-add-cart" data-pid="' + p.id + '">' +
+            (totalForProd > 0 ? ('✓ في السلة (' + totalForProd + ') — إضافة هذا الحجم') : '+ إضافة إلى سلة الشراء') +
+          '</button>';
+        grid.appendChild(div);
+      }
+    }
+  }
+
+  // Clicking a product category icon hides the other category icons and shows the selected category products
+  document.getElementById('store-cat-tiles').addEventListener('click', function(e) {
+    var tile = e.target;
+    while (tile && tile !== this && !(tile.classList && tile.classList.contains('cat-icon-tile'))) tile = tile.parentNode;
+    if (!tile || !tile.getAttribute) return;
+    storeCat = tile.getAttribute('data-storecat');
+    var catLabel = tile.getAttribute('data-catlabel') || '';
+
+    document.getElementById('store-cat-tiles').style.display = 'none';
+    document.getElementById('focused-cat-title').textContent = catLabel;
+    document.getElementById('focused-cat-bar').style.display = 'flex';
+    document.getElementById('store-grid').style.display = 'grid';
+
+    renderStore();
+  });
+
+  document.getElementById('btn-show-all-store-cats').addEventListener('click', function() {
+    resetStoreCategoryPicker();
+  });
+
+  document.getElementById('store-grid').addEventListener('click', function(e) {
+    var btn = e.target;
+    while (btn && btn !== this && !(btn.classList && btn.classList.contains('btn-add-cart'))) btn = btn.parentNode;
+    if (!btn || !btn.getAttribute) return;
+    var pid = btn.getAttribute('data-pid');
+    var card = btn.closest ? btn.closest('.product-card') : btn.parentNode;
+    var sel = card ? card.querySelector('.prod-variant-sel') : null;
+    var vIdx = sel ? parseInt(sel.value, 10) : 0;
+    var key = pid + '__' + vIdx;
+    if (!cart[key]) cart[key] = { pid: pid, vIdx: vIdx, qty: 0 };
+    cart[key].qty += 1;
+    renderStore();
+    if (sel) {
+      // Restore selected option after re-render
+      var newSel = document.querySelector('.prod-variant-sel[data-pid="' + pid + '"]');
+      if (newSel) newSel.value = String(vIdx);
+    }
+    renderCart();
+  });
+
+  function renderCart() {
+    var box = document.getElementById('cart-items-box');
+    var keys = Object.keys(cart);
+    if (!keys.length) {
+      box.innerHTML = 'السلة فارغة حالياً — اختر القسم ثم حدد الحجم/المقاس واضغط «+ إضافة إلى سلة الشراء».';
+      document.getElementById('sam-invoice-box').style.display = 'none';
+      return;
+    }
+    var html = '<div style="display:flex; flex-direction:column; gap:6px;">';
+    var total = 0;
+    for (var i = 0; i < keys.length; i++) {
+      var item = cart[keys[i]];
+      var prod = samProducts.find(function(x) { return x.id === item.pid; });
+      if (!prod) continue;
+      var variant = prod.variants[item.vIdx] || prod.variants[0];
+      var sub = item.qty * variant.price;
+      total += sub;
+      html += '<div style="display:flex; justify-content:space-between; align-items:center; background:#f8fbfa; padding:8px 12px; border-radius:8px; border:1px solid #d5e5e0; flex-wrap:wrap; gap:6px;">' +
+        '<span>' + prod.icon + ' <strong>' + prod.name + '</strong> — <span style="color:var(--brand-green); font-weight:700;">' + variant.label + '</span> × ' + item.qty + '</span>' +
+        '<span style="font-weight:800; color:var(--brand-dark);">$' + sub.toFixed(2) + '</span>' +
+      '</div>';
+    }
+    html += '</div><div style="margin-top:8px; font-weight:800; color:var(--brand-green);">الإجمالي المبدئي للسلة: $' + total.toFixed(2) + '</div>';
+    box.innerHTML = html;
+    if (document.getElementById('sam-invoice-box').style.display === 'block') {
+      renderInvoiceTable();
+    }
+  }
+
+  function renderInvoiceTable() {
+    var tbody = document.getElementById('invoice-tbody');
+    tbody.innerHTML = '';
+    var keys = Object.keys(cart);
+    var grand = 0;
+    for (var i = 0; i < keys.length; i++) {
+      var key = keys[i];
+      var item = cart[key];
+      var prod = samProducts.find(function(x) { return x.id === item.pid; });
+      if (!prod) continue;
+      var variant = prod.variants[item.vIdx] || prod.variants[0];
+      var lineTotal = item.qty * variant.price;
+      grand += lineTotal;
+      var tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td>' + (i + 1) + '</td>' +
+        '<td style="text-align:right; font-weight:700;">' + prod.icon + ' ' + prod.name + '<br><span style="font-size:0.8rem; color:var(--brand-green);">المقاس / السعة: ' + variant.label + '</span></td>' +
+        '<td><input type="number" class="inv-qty-inp" data-ckey="' + key + '" value="' + item.qty + '" min="1" style="width:65px; text-align:center; padding:5px;" /></td>' +
+        '<td>$' + variant.price.toFixed(2) + '</td>' +
+        '<td style="font-weight:800;">$' + lineTotal.toFixed(2) + '</td>' +
+        '<td class="no-print"><button type="button" class="btn btn-danger btn-sm inv-del-btn" data-ckey="' + key + '">✕</button></td>';
+      tbody.appendChild(tr);
+    }
     document.getElementById('invoice-grand-total').textContent = '$' + grand.toFixed(2);
     document.getElementById('inv-date-lbl').textContent = 'التاريخ: ' + new Date().toLocaleDateString('ar-YE');
-    document.getElementById('sam-invoice-box').style.display = 'block';
+    var noteEl = document.getElementById('invoice-study-note');
+    noteEl.textContent = lastStudySummary ? ('مرفق مرجعي من آخر دراسة هندسية:\n' + lastStudySummary) : '';
+  }
+
+  document.getElementById('invoice-tbody').addEventListener('input', function(e) {
+    if (e.target && e.target.classList && e.target.classList.contains('inv-qty-inp')) {
+      var key = e.target.getAttribute('data-ckey');
+      var val = parseInt(e.target.value, 10);
+      if (val >= 1 && cart[key]) {
+        cart[key].qty = val;
+        renderStore();
+        renderCart();
+      }
+    }
   });
 
-  populatePresets('all');
-  addHomeRow('إنارة LED منزلية (مجموعة)', 120, 1, 2, 6, '💡');
-  addFacRow('مخرطة / ماكينة رئيسية', 10, 'HP', 8, 'vfd');
+  document.getElementById('invoice-tbody').addEventListener('click', function(e) {
+    var btn = e.target;
+    while (btn && btn !== this && !(btn.classList && btn.classList.contains('inv-del-btn'))) btn = btn.parentNode;
+    if (btn && btn.getAttribute) {
+      var key = btn.getAttribute('data-ckey');
+      delete cart[key];
+      renderStore();
+      renderCart();
+    }
+  });
+
+  document.getElementById('btn-show-invoice').addEventListener('click', function() {
+    var invBox = document.getElementById('sam-invoice-box');
+    var showBtn = document.getElementById('btn-show-invoice');
+    if (invBox.style.display === 'block') {
+      invBox.style.display = 'none';
+      showBtn.textContent = '🧾 إظهار الفاتورة';
+      return;
+    }
+    if (!Object.keys(cart).length) return alert('يرجى إضافة منتج واحد على الأقل إلى سلة الشراء أولاً.');
+    invBox.style.display = 'block';
+    showBtn.textContent = '🙈 إخفاء الفاتورة';
+    renderInvoiceTable();
+    invBox.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  document.getElementById('btn-clear-cart').addEventListener('click', function() {
+    cart = {};
+    document.getElementById('btn-show-invoice').textContent = '🧾 إظهار الفاتورة';
+    renderStore();
+    renderCart();
+  });
+
+  document.getElementById('btn-print-invoice').addEventListener('click', function() {
+    window.print();
+  });
+
+
+  document.getElementById('btn-copy-invoice').addEventListener('click', function() {
+    var keys = Object.keys(cart);
+    if (!keys.length) return alert('السلة فارغة.');
+    var cust = document.getElementById('inv-customer-name').value.trim();
+    var lines = ['فاتورة طلب شراء - متجر سام انرجي (Sam Energy)'];
+    if (cust) lines.push('العميل / المشروع: ' + cust);
+    lines.push('التاريخ: ' + new Date().toLocaleDateString('ar-YE'));
+    lines.push('------------------------');
+    var grand = 0;
+    for (var i = 0; i < keys.length; i++) {
+      var item = cart[keys[i]];
+      var prod = samProducts.find(function(x) { return x.id === item.pid; });
+      if (!prod) continue;
+      var variant = prod.variants[item.vIdx] || prod.variants[0];
+      var sub = item.qty * variant.price;
+      grand += sub;
+      lines.push((i + 1) + '. ' + prod.name + ' (' + variant.label + ') | الكمية: ' + item.qty + ' | الإجمالي: $' + sub.toFixed(2));
+    }
+    lines.push('------------------------');
+    lines.push('الإجمالي الكلي التقديري: $' + grand.toFixed(2));
+    if (lastStudySummary) lines.push('\n' + lastStudySummary);
+    copyToClip(lines.join('\n'), 'تم نسخ الفاتورة بنجاح! يمكنك لصقها وإرسالها عبر واتساب.');
+  });
+
+  // ==========================================
+  // STUDIES HISTORY
+  // ==========================================
+  document.getElementById('btn-toggle-hist-filter').addEventListener('click', function() {
+    var panel = document.getElementById('hist-filter-panel');
+    panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+  });
+
+  function renderHistory() {
+    var typeF = document.getElementById('hist-type-filter').value;
+    var q = document.getElementById('hist-search').value.trim().toLowerCase();
+    var container = document.getElementById('history-list');
+    var list = safeStorageGet('sam_studies_v6', '[]');
+    container.innerHTML = '';
+    if (!list.length) {
+      container.innerHTML = '<p style="color:var(--muted); text-align:center; padding:16px;">لا توجد دراسات محفوظة حتى الآن. قم بإجراء أي دراسة من الحاسبات وستظهر هنا تلقائياً.</p>';
+      return;
+    }
+    var count = 0;
+    for (var i = 0; i < list.length; i++) {
+      var item = list[i];
+      if ((typeF === 'all' || item.type === typeF) && (!q || item.title.toLowerCase().indexOf(q) !== -1 || item.text.toLowerCase().indexOf(q) !== -1)) {
+        count++;
+        var div = document.createElement('div');
+        div.className = 'card';
+        div.style.marginBottom = '12px';
+        div.innerHTML =
+          '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">' +
+            '<strong>' + item.title + '</strong>' +
+            '<span class="tag">' + item.type + ' • ' + item.date + '</span>' +
+          '</div>' +
+          '<pre style="white-space:pre-wrap; font-family:inherit; background:#f8fafc; padding:10px; border-radius:8px; margin:8px 0; font-size:0.86rem;">' + item.text + '</pre>' +
+          '<div class="actions-row no-print">' +
+            '<button type="button" class="btn btn-green btn-sm btn-hist-copy" data-hid="' + item.id + '">📲 إعادة نسخ وإرسال</button>' +
+            '<button type="button" class="btn btn-outline btn-sm btn-hist-print" data-hid="' + item.id + '">🖨️ إعادة طباعة / PDF</button>' +
+          '</div>';
+        container.appendChild(div);
+      }
+    }
+    if (!count) container.innerHTML = '<p style="color:var(--muted);">لا توجد دراسات مطابقة للفلتر المحدد.</p>';
+  }
+
+  document.getElementById('hist-type-filter').addEventListener('change', renderHistory);
+  document.getElementById('hist-search').addEventListener('input', renderHistory);
+  document.getElementById('history-list').addEventListener('click', function(e) {
+    var el = e.target, copyBtn = null, printBtn = null;
+    while (el && el !== this) {
+      if (el.classList && el.classList.contains('btn-hist-copy')) { copyBtn = el; break; }
+      if (el.classList && el.classList.contains('btn-hist-print')) { printBtn = el; break; }
+      el = el.parentNode;
+    }
+    var list = safeStorageGet('sam_studies_v6', '[]');
+    if (copyBtn) {
+      var id = Number(copyBtn.getAttribute('data-hid'));
+      for (var i = 0; i < list.length; i++) { if (list[i].id === id) { copyToClip(list[i].text, 'تم نسخ الدراسة بنجاح!'); break; } }
+    }
+    if (printBtn) {
+      var id2 = Number(printBtn.getAttribute('data-hid'));
+      for (var j = 0; j < list.length; j++) {
+        if (list[j].id === id2) {
+          var w = window.open('', '_blank');
+          if (w) {
+            w.document.write('<html dir="rtl"><head><title>' + list[j].title + '</title></head><body style="font-family:Arial;padding:24px;"><h2>' + list[j].title + '</h2><p>' + list[j].date + '</p><hr><pre style="font-family:Arial;font-size:15px;">' + list[j].text + '</pre><script>window.print();<\/script></body></html>');
+            w.document.close();
+          }
+          break;
+        }
+      }
+    }
+  });
+
+  var lastStudyEquip = null;
+
+  function getAllStoresForDropdown() {
+    var list = [{ val: 'sam', label: '☀️ متجر سام انرجي (Sam Energy Store) — المعتمد', mult: 1.0 }];
+    var adminStores = safeStorageGet('sam_admin_stores_v6', '[]');
+    for (var i = 0; i < adminStores.length; i++) {
+      list.push({ val: 'admin_' + i, label: '🏪 ' + adminStores[i].name + ' (' + adminStores[i].sub + ')', mult: 1.0 });
+    }
+    return list;
+  }
+
+  function populateSendStoreDropdown() {
+    var sel = document.getElementById('send-store-select');
+    var filterEl = document.getElementById('send-store-filter');
+    if (!sel) return;
+    var q = (filterEl && filterEl.value ? filterEl.value : '').trim().toLowerCase();
+    sel.innerHTML = '';
+    var stores = getAllStoresForDropdown();
+    for (var i = 0; i < stores.length; i++) {
+      if (!q || stores[i].label.toLowerCase().indexOf(q) !== -1) {
+        var opt = document.createElement('option');
+        opt.value = stores[i].val;
+        opt.textContent = stores[i].label;
+        sel.appendChild(opt);
+      }
+    }
+  }
+
+  function populateStudyProductChoices() {
+    var pSel = document.getElementById('send-panel-choice');
+    var iSel = document.getElementById('send-inverter-choice');
+    if (!pSel || !iSel) return;
+    pSel.innerHTML = '';
+    iSel.innerHTML = '';
+    var pW = (lastStudyEquip && lastStudyEquip.panelW) ? lastStudyEquip.panelW : 585;
+    var pCnt = (lastStudyEquip && lastStudyEquip.panelsCount) ? lastStudyEquip.panelsCount : 1;
+    var panelOptions = [
+      { v: 'Jinko Tiger Neo ' + pW + 'W (' + pCnt + ' لوح)', t: 'Jinko Tiger Neo — حجم ' + pW + ' واط (الكمية: ' + pCnt + ' لوح)' },
+      { v: 'Longi Hi-MO 6 ' + pW + 'W (' + pCnt + ' لوح)', t: 'Longi Hi-MO 6 — حجم ' + pW + ' واط (الكمية: ' + pCnt + ' لوح)' },
+      { v: 'JA Solar ' + pW + 'W (' + pCnt + ' لوح)', t: 'JA Solar — حجم ' + pW + ' واط (الكمية: ' + pCnt + ' لوح)' }
+    ];
+    for (var a = 0; a < panelOptions.length; a++) {
+      var o1 = document.createElement('option');
+      o1.value = panelOptions[a].v;
+      o1.textContent = panelOptions[a].t;
+      pSel.appendChild(o1);
+    }
+
+    if (lastStudyEquip && lastStudyEquip.type === 'غطاس') {
+      var vfdK = lastStudyEquip.vfdKw || 7.5;
+      var pHp = lastStudyEquip.pumpHp || 10;
+      var invPumpOpts = [
+        { v: 'INVT Solar Pump VFD ' + vfdK + 'kW (لغطاس ' + pHp + 'HP)', t: 'INVT VFD — قدرة ' + vfdK + ' kW (مناسب لغطاس ' + pHp + ' HP)' },
+        { v: 'Veichi Solar Pump Drive ' + vfdK + 'kW', t: 'Veichi VFD — قدرة ' + vfdK + ' kW' }
+      ];
+      for (var b = 0; b < invPumpOpts.length; b++) {
+        var o2 = document.createElement('option');
+        o2.value = invPumpOpts[b].v;
+        o2.textContent = invPumpOpts[b].t;
+        iSel.appendChild(o2);
+      }
+    } else {
+      var invK = (lastStudyEquip && lastStudyEquip.invKva) ? lastStudyEquip.invKva : 5;
+      var invGenOpts = [
+        { v: 'Growatt SPF ' + invK + 'kVA Hybrid', t: 'Growatt SPF — قدرة ' + invK + ' kVA' },
+        { v: 'Deye Hybrid ' + invK + 'kW', t: 'Deye Hybrid — قدرة ' + invK + ' kW' }
+      ];
+      for (var c = 0; c < invGenOpts.length; c++) {
+        var o3 = document.createElement('option');
+        o3.value = invGenOpts[c].v;
+        o3.textContent = invGenOpts[c].t;
+        iSel.appendChild(o3);
+      }
+    }
+  }
+
+  function updateSendStoreQuotePreview() {
+    var prev = document.getElementById('send-store-quote-preview');
+    var storeSel = document.getElementById('send-store-select');
+    var installSel = document.getElementById('send-install-select');
+    if (!prev || !storeSel || !installSel) return;
+    var storeLabel = storeSel.options[storeSel.selectedIndex] ? storeSel.options[storeSel.selectedIndex].textContent : 'متجر سام انرجي';
+    var withInstall = installSel.value === 'with_install';
+    var baseCost = lastStudyEquip ? lastStudyEquip.baseEquipCost : 0;
+    var installFee = withInstall ? Math.round(baseCost * 0.12) : 0;
+    var finalTotal = baseCost + installFee;
+
+    prev.innerHTML =
+      '<div><strong>المتجر المختار:</strong> ' + storeLabel + '</div>' +
+      '<div style="margin-top:4px;"><strong>خيار التركيب:</strong> ' + (withInstall ? '🛠️ مع التركيب والتشغيل (+$' + installFee + ')' : '📦 بدون تركيب (توريد المعدات فقط)') + '</div>' +
+      (baseCost > 0 ? (
+        '<div style="margin-top:8px; padding:8px 12px; background:#fff; border-radius:8px; border:1px solid #cfe2dc;">' +
+          '<div>قيمة المعدات لدى المتجر: <strong>$' + baseCost + '</strong></div>' +
+          (withInstall ? '<div>تكلفة التركيب والحماية والقواعد (12%): <strong>$' + installFee + '</strong></div>' : '') +
+          '<div style="font-size:1.05rem; color:var(--brand-green); font-weight:900; margin-top:4px;">القيمة الإجمالية المحتسبة: $' + finalTotal + '</div>' +
+        '</div>'
+      ) : '');
+  }
+
+  function openSendStudyPanel(ev) {
+    if (ev && ev.stopPropagation) ev.stopPropagation();
+    if (!lastStudySummary) {
+      alert('يرجى إجراء الحساب أولاً ليتم تجهيز الدراسة لإرسالها إلى المتجر.');
+      return;
+    }
+    var filterEl = document.getElementById('send-store-filter');
+    if (filterEl) filterEl.value = '';
+    populateSendStoreDropdown();
+    populateStudyProductChoices();
+    updateSendStoreQuotePreview();
+    var modal = document.getElementById('send-study-modal');
+    if (modal) {
+      modal.style.display = 'block';
+      setTimeout(function() {
+        modal.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 40);
+    }
+  }
+
+  window.__openSamSendModal = openSendStudyPanel;
+  window.__openSamTab = openSection;
+
+  var sendModalEl = document.getElementById('send-study-modal');
+  if (sendModalEl) {
+    sendModalEl.addEventListener('click', function(e) {
+      e.stopPropagation();
+    });
+  }
+
+  document.getElementById('btn-close-send-modal').addEventListener('click', function(e) {
+    e.stopPropagation();
+    document.getElementById('send-study-modal').style.display = 'none';
+  });
+  document.getElementById('send-store-filter').addEventListener('input', function() {
+    populateSendStoreDropdown();
+    updateSendStoreQuotePreview();
+  });
+  document.getElementById('send-store-select').addEventListener('change', updateSendStoreQuotePreview);
+  document.getElementById('send-install-select').addEventListener('change', updateSendStoreQuotePreview);
+  document.getElementById('send-panel-choice').addEventListener('change', updateSendStoreQuotePreview);
+  document.getElementById('send-inverter-choice').addEventListener('change', updateSendStoreQuotePreview);
+
+  function confirmSendSamOrder(e) {
+    e.stopPropagation();
+    var storeSel = document.getElementById('send-store-select');
+    var storeLabel = storeSel && storeSel.options[storeSel.selectedIndex] ? storeSel.options[storeSel.selectedIndex].textContent : 'متجر سام انرجي';
+    var withInstall = document.getElementById('send-install-select').value === 'with_install';
+    var chosenPanel = (document.getElementById('send-panel-choice').value || 'حسب الدراسة');
+    var chosenInv = (document.getElementById('send-inverter-choice').value || 'حسب الدراسة');
+    var clientInp = document.getElementById('send-client-info');
+    var clientInfo = (clientInp && clientInp.value.trim()) ? clientInp.value.trim() : 'غير محدد';
+    var baseCost = lastStudyEquip ? lastStudyEquip.baseEquipCost : 0;
+    var finalTotal = withInstall ? Math.round(baseCost * 1.12) : baseCost;
+
+    var msgLines = [
+      'طلب احتساب قيمة وتنفيذ دراسة منظومة شمسية',
+      'المتجر المرسل إليه: ' + storeLabel,
+      'هل المطلوب مع التركيب؟: ' + (withInstall ? 'نعم — مع التركيب والتشغيل' : 'لا — بدون تركيب (توريد معدات فقط)'),
+      'الألواح المختارة: ' + chosenPanel,
+      'الإنفرتر المختار: ' + chosenInv,
+      'بيانات العميل: ' + clientInfo
+    ];
+    if (finalTotal > 0) msgLines.push('القيمة التقديرية المحتسبة: $' + finalTotal);
+    msgLines.push('------------------------');
+    msgLines.push(lastStudySummary || '');
+
+    var fullText = msgLines.join('\n');
+    var prevBox = document.getElementById('send-store-quote-preview');
+    if (prevBox) {
+      prevBox.innerHTML =
+        '<div style="color:var(--brand-green); font-weight:800; margin-bottom:6px;">✓ تم تجهيز نص الطلب للمتجر بنجاح:</div>' +
+        '<textarea id="final-store-order-text" rows="7" style="width:100%; font-size:0.84rem; padding:8px; border-radius:8px; border:1px solid #cbd5e1; background:#fff;">' + fullText + '</textarea>';
+    }
+    copyToClip(fullText, 'تم تجهيز ونسخ الطلب للمتجر (' + storeLabel + ') بنجاح.');
+  });
+
+  function loadSamStudyToCart(e) {
+    e.stopPropagation();
+    if (!lastStudyEquip) {
+      alert('لا توجد مكونات دراسة لتحميلها.');
+      return;
+    }
+    cart = {};
+    if (lastStudyEquip.panelsCount) {
+      var pObj = samProducts.find(function(x) { return x.id === 'p_jinko'; });
+      var vIdx = 2;
+      if (pObj) {
+        for (var i = 0; i < pObj.variants.length; i++) {
+          if (pObj.variants[i].label.indexOf(String(lastStudyEquip.panelW)) !== -1) { vIdx = i; break; }
+        }
+        cart['p_jinko__' + vIdx] = { pid: 'p_jinko', vIdx: vIdx, qty: lastStudyEquip.panelsCount };
+      }
+    }
+    if (lastStudyEquip.type === 'غطاس' && lastStudyEquip.pumpHp) {
+      var mObj = samProducts.find(function(x) { return x.id === 'm_ped'; });
+      var mIdx = 0;
+      if (mObj) {
+        for (var j = 0; j < mObj.variants.length; j++) {
+          if (mObj.variants[j].label.indexOf(lastStudyEquip.pumpHp + ' HP') !== -1) { mIdx = j; break; }
+        }
+        cart['m_ped__' + mIdx] = { pid: 'm_ped', vIdx: mIdx, qty: 1 };
+      }
+    }
+    document.getElementById('send-study-modal').style.display = 'none';
+    openSection('store', '🏪 متاجر المنظومات الشمسية');
+    document.getElementById('stores-directory-view').style.display = 'none';
+    document.getElementById('sam-store-inside').style.display = 'block';
+    currentSecLabel.textContent = '🛒 متجر سام انرجي (Sam Energy)';
+    resetStoreCategoryPicker();
+    renderCart();
+    document.getElementById('sam-invoice-box').style.display = 'block';
+    renderInvoiceTable();
+  }
+  window.__confirmSendSamOrder = confirmSendSamOrder;
+  window.__loadSamStudyToCart = loadSamStudyToCart;
+  var cEl = document.getElementById('btn-confirm-send-store');
+  if (cEl) cEl.addEventListener('click', confirmSendSamOrder);
+  var lEl = document.getElementById('btn-load-study-to-cart');
+  if (lEl) lEl.addEventListener('click', loadSamStudyToCart);
+
+  // Initialize default rows
+  function handleAddPreset() {
+    var sel = document.getElementById('home-preset-select');
+    if (!sel || !sel.options || !sel.options.length) populateHomePresets();
+    var idx = sel ? parseInt(sel.value, 10) : 0;
+    var p = (homePresets && homePresets[idx]) ? homePresets[idx] : homePresets[0];
+    if (p) addHomeRow(p.name, p.w, 1, p.day, p.night, p.icon);
+  }
+  function handleAddCustom() {
+    addHomeRow('جهاز كهربائي مخصص', 100, 1, 2, 2, '🔌');
+  }
+  function handleAddFac() {
+    addFactoryRow('مخرطة / ماكينة رئيسية', 10, 'HP', 8, 'vfd');
+  }
+  populateHomePresets();
+  window.__openSamSendModal = openSendStudyPanel;
+  window.__addSamPreset = handleAddPreset;
+  window.__addSamCustom = handleAddCustom;
+  window.__addSamFac = handleAddFac;
+  window.__addSamPreset = handleAddPreset;
+  window.__addSamCustom = handleAddCustom;
+  window.__addSamFac = handleAddFac;
+  window.__openSamTab = openSection;
+
+})();
+</script>
+
+<script>
+(function() {
+  var lastNavTime = 0;
+  function forceOpenTab(tabName, tabTitle) {
+    var now = Date.now();
+    if (now - lastNavTime < 250) return;
+    lastNavTime = now;
+    try {
+      if (typeof window.__openSamTab === 'function') {
+        window.__openSamTab(tabName, tabTitle);
+      }
+    } catch (e) {}
+    var menuEl = document.getElementById('main-menu-view');
+    if (menuEl) {
+      menuEl.classList.add('hidden');
+      menuEl.style.display = 'none';
+    }
+    var secs = document.querySelectorAll('.section');
+    for (var i = 0; i < secs.length; i++) {
+      secs[i].classList.remove('active');
+      secs[i].style.display = 'none';
+    }
+    var target = document.getElementById('tab-' + tabName);
+    if (target) {
+      target.classList.add('active');
+      target.style.display = 'block';
+    }
+    var bar = document.getElementById('section-topbar');
+    if (bar) {
+      bar.classList.add('visible');
+      bar.style.display = 'block';
+    }
+    var lbl = document.getElementById('current-sec-label');
+    if (lbl && tabTitle) lbl.textContent = tabTitle;
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  function forceBackHome() {
+    var now = Date.now();
+    if (now - lastNavTime < 250) return;
+    lastNavTime = now;
+    try {
+      if (typeof window.__backSamHome === 'function') {
+        window.__backSamHome();
+      }
+    } catch (e) {}
+    var secs = document.querySelectorAll('.section');
+    for (var i = 0; i < secs.length; i++) {
+      secs[i].classList.remove('active');
+      secs[i].style.display = 'none';
+    }
+    var bar = document.getElementById('section-topbar');
+    if (bar) {
+      bar.classList.remove('visible');
+      bar.style.display = 'none';
+    }
+    var menuEl = document.getElementById('main-menu-view');
+    if (menuEl) {
+      menuEl.classList.remove('hidden');
+      menuEl.style.display = 'block';
+    }
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  window.samGoTab = forceOpenTab;
+  window.samGoHome = forceBackHome;
+
+  var tiles = document.querySelectorAll('.menu-tile');
+  for (var t = 0; t < tiles.length; t++) {
+    (function(el) {
+      var tab = el.getAttribute('data-tab');
+      var title = el.getAttribute('data-title');
+      var handler = function(ev) {
+        if (ev) {
+          try { ev.preventDefault(); } catch (e) {}
+          try { ev.stopPropagation(); } catch (e) {}
+        }
+        forceOpenTab(tab, title);
+      };
+      el.addEventListener('click', handler, false);
+      el.addEventListener('touchend', handler, { passive: false });
+    })(tiles[t]);
+  }
+
+  var backBtn = document.getElementById('btn-back-home');
+  if (backBtn) {
+    var backHandler = function(ev) {
+      if (ev) {
+        try { ev.preventDefault(); } catch (e) {}
+        try { ev.stopPropagation(); } catch (e) {}
+      }
+      forceBackHome();
+    };
+    backBtn.addEventListener('click', backHandler, false);
+    backBtn.addEventListener('touchend', backHandler, { passive: false });
+  }
+})();
+</script>
+
+<script>
+(function() {
+  var presets = [
+    { name: 'إنارة LED منزلية (مجموعة)', icon: '💡', w: 120, day: 2, night: 6 },
+    { name: 'شاشة تلفزيون 43 بوصة + ريسيفر', icon: '📺', w: 110, day: 3, night: 5 },
+    { name: 'راوتر إنترنت وشواحن هواتف', icon: '📶', w: 40, day: 12, night: 12 },
+    { name: 'ثلاجة منزلية انفرتر', icon: '🧊', w: 150, day: 10, night: 10 },
+    { name: 'فريزر متوسط', icon: '❄️', w: 200, day: 8, night: 8 },
+    { name: 'مكيف انفرتر 1.5 طن', icon: '❄️', w: 1200, day: 5, night: 3 },
+    { name: 'غسالة ملابس أوتوماتيك', icon: '🧺', w: 500, day: 1.5, night: 0 },
+    { name: 'مضخة ماء منزلية 1 حصان', icon: '💧', w: 750, day: 1, night: 0 }
+  ];
+
+  function detectIcon(name) {
+    var n = (name || '').toLowerCase();
+    if (n.indexOf('إنار') !== -1 || n.indexOf('انار') !== -1 || n.indexOf('لمب') !== -1 || n.indexOf('إضاء') !== -1 || n.indexOf('اضاء') !== -1 || n.indexOf('led') !== -1) return '💡';
+    if (n.indexOf('غسال') !== -1) return '🧺';
+    if (n.indexOf('ثلاج') !== -1 || n.indexOf('براد') !== -1) return '🧊';
+    if (n.indexOf('فريز') !== -1) return '❄️';
+    if (n.indexOf('مكيف') !== -1 || n.indexOf('تكييف') !== -1) return '❄️';
+    if (n.indexOf('مروح') !== -1) return '🌀';
+    if (n.indexOf('شاش') !== -1 || n.indexOf('تلفز') !== -1 || n.indexOf('ريسيفر') !== -1) return '📺';
+    if (n.indexOf('راوتر') !== -1 || n.indexOf('إنترنت') !== -1 || n.indexOf('انترنت') !== -1 || n.indexOf('هاتف') !== -1 || n.indexOf('شاحن') !== -1) return '📶';
+    if (n.indexOf('مضخ') !== -1 || n.indexOf('غطاس') !== -1 || n.indexOf('دينمو') !== -1) return '💧';
+    if (n.indexOf('كمبيوتر') !== -1 || n.indexOf('لابتوب') !== -1) return '💻';
+    if (n.indexOf('مكوا') !== -1) return '👔';
+    return '🔌';
+  }
+
+  function insertHomeDeviceRow(name, w, qty, day, night, icon) {
+    var tbody = document.getElementById('home-devices-body');
+    if (!tbody) return;
+    var tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td class="col-dev"><div class="dev-cell-box"><span class="dev-ico">' + (icon || detectIcon(name)) + '</span><input type="text" class="dev-name-inp" value="' + name + '" /></div></td>' +
+      '<td class="col-num"><input type="number" value="' + w + '" min="1" /></td>' +
+      '<td class="col-num"><input type="number" value="' + qty + '" min="1" /></td>' +
+      '<td class="col-num"><input type="number" value="' + day + '" min="0" max="24" step="0.5" /></td>' +
+      '<td class="col-num"><input type="number" value="' + night + '" min="0" max="24" step="0.5" /></td>' +
+      '<td><button type="button" class="btn btn-danger btn-sm btn-del-row">✕</button></td>';
+    tbody.appendChild(tr);
+  }
+
+  function insertFactoryMachineRow(name, val, unit, hrs, start) {
+    var tbody = document.getElementById('fac-body');
+    if (!tbody) return;
+    var tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td class="col-dev"><div class="dev-cell-box"><span class="dev-ico">⚙️</span><input type="text" value="' + (name || 'مخرطة / ماكينة رئيسية') + '" /></div></td>' +
+      '<td class="col-num"><input type="number" value="' + (val || 10) + '" min="0.5" step="0.5" /></td>' +
+      '<td><select><option value="HP" ' + (unit==='HP'?'selected':'') + '>حصان HP</option><option value="kW" ' + (unit==='kW'?'selected':'') + '>كيلوواط kW</option></select></td>' +
+      '<td class="col-num"><input type="number" value="' + (hrs || 8) + '" min="1" max="24" /></td>' +
+      '<td><select><option value="vfd" ' + (start==='vfd'?'selected':'') + '>بادئ ناعم / VFD (1.3x)</option><option value="dol" ' + (start==='dol'?'selected':'') + '>مباشر DOL (3x)</option></select></td>' +
+      '<td><button type="button" class="btn btn-danger btn-sm btn-del-row">✕</button></td>';
+    tbody.appendChild(tr);
+  }
+
+  document.addEventListener('click', function(e) {
+    var t = e.target;
+    while (t && t !== document.body) {
+      if (t.id === 'btn-add-preset') {
+        if (typeof window.__addSamPreset === 'function') {
+          window.__addSamPreset();
+        } else {
+          var sel = document.getElementById('home-preset-select');
+          var idx = sel ? parseInt(sel.value, 10) : 0;
+          var p = presets[idx] || presets[0];
+          insertHomeDeviceRow(p.name, p.w, 1, p.day, p.night, p.icon);
+        }
+        return;
+      }
+      if (t.id === 'btn-add-custom') {
+        if (typeof window.__addSamCustom === 'function') {
+          window.__addSamCustom();
+        } else {
+          insertHomeDeviceRow('جهاز كهربائي مخصص', 100, 1, 2, 2, '🔌');
+        }
+        return;
+      }
+      if (t.id === 'btn-add-fac') {
+        if (typeof window.__addSamFac === 'function') {
+          window.__addSamFac();
+        } else {
+          insertFactoryMachineRow('مخرطة / ماكينة رئيسية', 10, 'HP', 8, 'vfd');
+        }
+        return;
+      }
+      if (t.classList && t.classList.contains('btn-del-row')) {
+        var row = t;
+        while (row && row.tagName !== 'TR') row = row.parentNode;
+        if (row && row.parentNode) row.parentNode.removeChild(row);
+        return;
+      }
+      t = t.parentNode;
+    }
+  });
+})();
+</script>
+
+<script>
+(function() {
+  var stdCabSizes = [2.5, 4, 6, 10, 16, 25, 35, 50, 70, 95, 120, 150, 185, 240];
+  window.__samLatestStudyText = window.__samLatestStudyText || '';
+
+  function copyReportText(txt) {
+    if (!txt) return;
+    var ok = false;
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.opacity = '0.01';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, txt.length);
+      ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (e) { ok = false; }
+    if (!ok && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).catch(function(){});
+    }
+    alert('تم نسخ التقرير بنجاح!');
+  }
+
+  function calcCableMm2(amps, dist, volt, metal, dropPct, is3Ph) {
+    var rho = metal === 'copper' ? 0.0175 : 0.0283;
+    var fac = is3Ph ? 1.732 : 2;
+    var maxDropV = volt * (dropPct / 100);
+    var exact = (fac * dist * amps * rho) / Math.max(maxDropV, 0.1);
+    var sel = 240;
+    for (var i = 0; i < stdCabSizes.length; i++) {
+      if (stdCabSizes[i] >= exact) { sel = stdCabSizes[i]; break; }
+    }
+    var actV = (fac * dist * amps * rho) / sel;
+    return { selected: sel, exactMm2: exact.toFixed(1), actualDropPct: ((actV / volt) * 100).toFixed(2) };
+  }
+
+  function runHomeCalc() {
+    var pshEl = document.getElementById('home-psh');
+    var batEl = document.getElementById('home-bat-type');
+    var voltEl = document.getElementById('home-sys-volt');
+    var panEl = document.getElementById('home-panel-w');
+    var pvDistEl = document.getElementById('home-dist-pv');
+    var batDistEl = document.getElementById('home-dist-bat');
+    var metalEl = document.getElementById('home-cable-metal');
+    var rows = document.querySelectorAll('#home-devices-body tr');
+
+    var psh = parseFloat(pshEl && pshEl.value) || 6.0;
+    var batType = (batEl && batEl.value) || 'lithium_5kwh';
+    var voltChoice = (voltEl && voltEl.value) || 'auto';
+    var panelW = parseFloat(panEl && panEl.value) || 585;
+    var distPv = parseFloat(pvDistEl && pvDistEl.value) || 20;
+    var distBat = parseFloat(batDistEl && batDistEl.value) || 3;
+    var metal = (metalEl && metalEl.value) || 'copper';
+
+    if (!rows || rows.length === 0) {
+      alert('يرجى إضافة جهاز واحد على الأقل إلى قائمة الأجهزة المنزلية قبل الحساب.');
+      return;
+    }
+
+    var dayWh = 0, nightWh = 0, peakW = 0;
+    for (var i = 0; i < rows.length; i++) {
+      var inps = rows[i].querySelectorAll('input');
+      var w = parseFloat(inps[1] && inps[1].value) || 0;
+      var q = parseFloat(inps[2] && inps[2].value) || 0;
+      var d = parseFloat(inps[3] && inps[3].value) || 0;
+      var n = parseFloat(inps[4] && inps[4].value) || 0;
+      dayWh += w * q * d;
+      nightWh += w * q * n;
+      peakW += w * q;
+    }
+
+    var totalWh = dayWh + nightWh;
+    var panelsCount = Math.max(1, Math.ceil(((totalWh / Math.max(psh, 0.5)) * 1.25) / Math.max(panelW, 50)));
+    var actualPvW = panelsCount * panelW;
+    var invKva = Math.max(1, Math.ceil((peakW * 1.3) / 1000 * 2) / 2);
+    var sysVolt = voltChoice === 'auto' ? (invKva >= 5 ? 48 : (invKva >= 2 ? 24 : 12)) : (parseInt(voltChoice, 10) || 48);
+
+    var isLithium = batType.indexOf('lithium') === 0;
+    var dod = isLithium ? 0.85 : 0.50;
+    var reqBatKwh = (nightWh / (1000 * dod * 0.92));
+    var reqBatAh = (reqBatKwh * 1000) / sysVolt;
+
+    var batRec = '', batCost = 0;
+    if (isLithium) {
+      var capKwh = parseFloat(batType.replace('lithium_', '').replace('kwh', '')) || 5;
+      var uPriceL = capKwh === 2.5 ? 420 : (capKwh === 5 ? 750 : (capKwh === 10 ? 1400 : 2050));
+      var uL = Math.max(1, Math.ceil(reqBatKwh / capKwh));
+      batRec = uL + ' بطارية ليثيوم × ' + capKwh + 'kWh (إجمالي ' + (uL * capKwh) + ' kWh)';
+      batCost = uL * uPriceL;
+    } else {
+      var capAh = parseFloat(batType.replace('tubular_', '').replace('ah', '')) || 200;
+      var uPriceT = capAh === 100 ? 125 : (capAh === 150 ? 170 : (capAh === 200 ? 215 : 265));
+      var strings = Math.max(1, Math.ceil(reqBatAh / capAh));
+      var totalBats = strings * Math.max(1, Math.round(sysVolt / 12));
+      batRec = totalBats + ' بطارية ' + capAh + 'Ah 12V (' + (strings * capAh) + ' Ah عند ' + sysVolt + 'V)';
+      batCost = totalBats * uPriceT;
+    }
+
+    var pvVolt = sysVolt === 48 ? 120 : 60;
+    var pvCab = calcCableMm2(actualPvW / pvVolt, distPv, pvVolt, metal, 2, false);
+    var batCab = calcCableMm2((invKva * 1000) / sysVolt, distBat, sysVolt, metal, 1.5, false);
+    var metalAr = metal === 'copper' ? 'نحاس' : 'ألمنيوم';
+    var panelUnitCost = Math.round(panelW * 0.145);
+    var estCost = Math.round(((panelsCount * panelUnitCost) + (invKva * 95) + batCost + (distPv * 1.3) + (distBat * 7)) * 1.12);
+
+    var reportText =
+      'دراسة منظومة شمسية منزلية (Sam Energy):\n' +
+      '• الاستهلاك اليومي: ' + (totalWh / 1000).toFixed(2) + ' kWh (ليلي: ' + (nightWh / 1000).toFixed(2) + ' kWh)\n' +
+      '• الألواح: ' + panelsCount + ' لوح × ' + panelW + 'W (' + (actualPvW / 1000).toFixed(2) + ' kWp)\n' +
+      '• الإنفرتر: ' + invKva + ' kVA | فولتية النظام: ' + sysVolt + ' فولت\n' +
+      '• البطاريات: ' + batRec + ' (' + reqBatKwh.toFixed(2) + ' kWh / ' + Math.round(reqBatAh) + ' Ah)\n' +
+      '• كابل الألواح (' + distPv + 'م ' + metalAr + '): ' + pvCab.selected + ' mm² | كابل البطاريات (' + distBat + 'م ' + metalAr + '): ' + batCab.selected + ' mm²\n' +
+      '• التكلفة التقديرية المرجعية: $' + estCost;
+
+    window.__samLatestStudyText = reportText;
+    window.__samLatestEquip = {
+      type: 'منزلية',
+      panelsCount: panelsCount,
+      panelW: panelW,
+      invKva: invKva,
+      batCost: batCost,
+      baseEquipCost: Math.round((panelsCount * panelUnitCost) + (invKva * 95) + batCost + (distPv * 1.3) + (distBat * 7))
+    };
+
+    var resDiv = document.getElementById('home-result');
+    if (resDiv) {
+      resDiv.style.display = 'block';
+      resDiv.innerHTML =
+        '<div class="kpi-grid">' +
+          '<div class="kpi"><div class="lbl">الألواح (' + panelW + 'W)</div><div class="val">' + panelsCount + ' لوح</div><div class="lbl">' + (actualPvW / 1000).toFixed(2) + ' kWp</div></div>' +
+          '<div class="kpi"><div class="lbl">الإنفرتر وفولتية النظام</div><div class="val">' + invKva + ' kVA</div><div class="lbl">' + sysVolt + ' فولت</div></div>' +
+          '<div class="kpi"><div class="lbl">البطاريات</div><div class="val">' + reqBatKwh.toFixed(2) + ' kWh</div><div class="lbl">' + Math.round(reqBatAh) + ' Ah</div></div>' +
+          '<div class="kpi"><div class="lbl">كابلات الربط (' + metalAr + ')</div><div class="val">' + pvCab.selected + ' / ' + batCab.selected + ' mm²</div><div class="lbl">ألواح / بطاريات</div></div>' +
+          '<div class="kpi"><div class="lbl">التكلفة التقديرية</div><div class="val">$' + estCost + '</div><div class="lbl">شامل القواعد والحماية</div></div>' +
+        '</div>' +
+        '<p style="margin:10px 0 0; font-size:0.9rem;"><strong>التوصية:</strong> ' + batRec + ' — <strong>الاستهلاك اليومي:</strong> ' + (totalWh / 1000).toFixed(2) + ' kWh</p>' +
+        '<div class="actions-row no-print">' +
+          '<button type="button" class="btn btn-gold btn-sm sam-act-send-store">📤 إرسال الدراسة إلى متجر</button>' +
+          '<button type="button" class="btn btn-green btn-sm sam-act-copy">📋 نسخ التقرير</button>' +
+          '<button type="button" class="btn btn-outline btn-sm sam-act-print">🖨️ طباعة / PDF</button>' +
+        '</div>';
+      resDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+
+  function runFacCalc() {
+    var phase = parseInt((document.getElementById('fac-phase') && document.getElementById('fac-phase').value) || '3', 10);
+    var psh = parseFloat((document.getElementById('fac-psh') && document.getElementById('fac-psh').value) || '6.2') || 6.2;
+    var panelW = parseFloat((document.getElementById('fac-panel-w') && document.getElementById('fac-panel-w').value) || '585') || 585;
+    var distLoad = parseFloat((document.getElementById('fac-dist-load') && document.getElementById('fac-dist-load').value) || '25') || 25;
+    var metal = (document.getElementById('fac-metal') && document.getElementById('fac-metal').value) || 'copper';
+    var rows = document.querySelectorAll('#fac-body tr');
+    if (!rows || rows.length === 0) {
+      alert('يرجى إضافة ماكينة واحدة على الأقل قبل الحساب.');
+      return;
+    }
+    var totalKw = 0, totalKwh = 0, surgeKw = 0;
+    for (var i = 0; i < rows.length; i++) {
+      var controls = rows[i].querySelectorAll('input, select');
+      var rawVal = parseFloat(controls[1] && controls[1].value) || 0;
+      var unit = (controls[2] && controls[2].value) || 'HP';
+      var kw = unit === 'HP' ? rawVal * 0.746 : rawVal;
+      var hrs = parseFloat(controls[3] && controls[3].value) || 0;
+      var startMode = (controls[4] && controls[4].value) || 'vfd';
+      totalKw += kw;
+      totalKwh += kw * hrs;
+      surgeKw = Math.max(surgeKw, kw * (startMode === 'dol' ? 3.0 : 1.3));
+    }
+    var invKva = Math.max(1, Math.ceil(Math.max(totalKw * 1.25, surgeKw) / 0.85));
+    var panels = Math.max(1, Math.ceil((((totalKwh / Math.max(psh, 0.5)) * 1.22) * 1000) / Math.max(panelW, 50)));
+    var area = Math.round(panels * 2.8);
+    var dieselSavedMonth = Math.round(totalKwh * 0.30 * 26);
+    var volt = phase === 3 ? 380 : 220;
+    var loadCab = calcCableMm2((totalKw * 1000) / (phase === 3 ? (1.732 * 380 * 0.85) : (220 * 0.85)), distLoad, volt, metal, 3, phase === 3);
+    var metalAr = metal === 'copper' ? 'نحاس' : 'ألمنيوم';
+    var estCost = Math.round(((panels * Math.round(panelW * 0.145)) + (invKva * 125) + (distLoad * 7)) * 1.12);
+
+    var reportText =
+      'دراسة منظومة شمسية صناعية (Sam Energy):\n' +
+      '• الحمل المستمر: ' + totalKw.toFixed(1) + ' kW | الإنفرتر: ' + invKva + ' kVA (' + phase + '-Phase)\n' +
+      '• الألواح: ' + panels + ' لوح × ' + panelW + 'W | المساحة: ' + area + ' م² | توفير الديزل: ' + dieselSavedMonth + ' لتر/شهر\n' +
+      '• كابل التغذية (' + distLoad + 'م ' + metalAr + '): ' + loadCab.selected + ' mm² | التكلفة التقديرية: $' + estCost;
+
+    window.__samLatestStudyText = reportText;
+    window.__samLatestEquip = {
+      type: 'صناعية',
+      panelsCount: panels,
+      panelW: panelW,
+      invKva: invKva,
+      baseEquipCost: Math.round((panels * Math.round(panelW * 0.145)) + (invKva * 125) + (distLoad * 7))
+    };
+
+    var resDiv = document.getElementById('fac-result');
+    if (resDiv) {
+      resDiv.style.display = 'block';
+      resDiv.innerHTML =
+        '<div class="kpi-grid">' +
+          '<div class="kpi"><div class="lbl">الإنفرتر الصناعي</div><div class="val">' + invKva + ' kVA</div><div class="lbl">' + phase + '-Phase</div></div>' +
+          '<div class="kpi"><div class="lbl">الألواح (' + panelW + 'W)</div><div class="val">' + panels + ' لوح</div><div class="lbl">' + area + ' م²</div></div>' +
+          '<div class="kpi"><div class="lbl">توفير الديزل</div><div class="val">' + dieselSavedMonth + ' لتر</div><div class="lbl">شهرياً</div></div>' +
+          '<div class="kpi"><div class="lbl">كابل التغذية (' + metalAr + ')</div><div class="val">' + loadCab.selected + ' mm²</div><div class="lbl">التكلفة: $' + estCost + '</div></div>' +
+        '</div>' +
+        '<div class="actions-row no-print">' +
+          '<button type="button" class="btn btn-gold btn-sm sam-act-send-store">📤 إرسال الدراسة إلى متجر</button>' +
+          '<button type="button" class="btn btn-green btn-sm sam-act-copy">📋 نسخ التقرير</button>' +
+          '<button type="button" class="btn btn-outline btn-sm sam-act-print">🖨️ طباعة / PDF</button>' +
+        '</div>';
+      resDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+
+  window.__calcSamHome = runHomeCalc;
+  window.__calcSamFac = runFacCalc;
+
+  document.addEventListener('click', function(e) {
+    var el = e.target;
+    while (el && el !== document.body) {
+      if (el.id === 'btn-calc-home') {
+        runHomeCalc();
+        return;
+      }
+      if (el.id === 'btn-calc-fac') {
+        runFacCalc();
+        return;
+      }
+      if (el.classList && el.classList.contains('sam-act-copy')) {
+        copyReportText(window.__samLatestStudyText || '');
+        return;
+      }
+      if (el.classList && el.classList.contains('sam-act-print')) {
+        window.print();
+        return;
+      }
+      if (el.classList && el.classList.contains('sam-act-send-store')) {
+        var modal = document.getElementById('send-study-modal');
+        if (modal) {
+          modal.style.display = 'block';
+          modal.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        return;
+      }
+      el = el.parentNode;
+    }
+  });
+})();
+</script>
+
+<script>
+(function() {
+  var storeProductsList = [
+    { name: 'ألواح Jinko Solar Tiger Neo', icon: '☀️', variants: [
+      { label: '450 واط (450W)', price: 68 },
+      { label: '550 واط (550W)', price: 80 },
+      { label: '585 واط (585W)', price: 85 },
+      { label: '610 واط (610W)', price: 90 },
+      { label: '700 واط (700W)', price: 105 }
+    ]},
+    { name: 'إنفرتر هجين Growatt SPF', icon: '⚡', variants: [
+      { label: '3.5 kVA (24V)', price: 340 },
+      { label: '5 kVA (48V)', price: 420 },
+      { label: '6 kVA (48V)', price: 490 },
+      { label: '8 kVA (48V)', price: 720 },
+      { label: '10 kVA (48V)', price: 890 }
+    ]},
+    { name: 'بطارية ليثيوم Felicity / Pylontech LiFePO4', icon: '🔋', variants: [
+      { label: '2.5 kWh (24V 100Ah)', price: 420 },
+      { label: '5 kWh (48V 100Ah)', price: 750 },
+      { label: '10 kWh (48V 200Ah)', price: 1400 },
+      { label: '15 kWh (48V 300Ah)', price: 2050 }
+    ]}
+  ];
+
+  function getEquip() {
+    if (window.__samLatestEquip) return window.__samLatestEquip;
+    var pEl = document.getElementById('home-panel-w');
+    var pw = parseFloat(pEl && pEl.value) || 585;
+    return {
+      type: 'منزلية',
+      panelsCount: 4,
+      panelW: pw,
+      invKva: 5,
+      batCost: 750,
+      baseEquipCost: (4 * Math.round(pw * 0.145)) + 475 + 750
+    };
+  }
+
+  function ensureModalOptions() {
+    var eq = getEquip();
+    var stSel = document.getElementById('send-store-select');
+    var filterEl = document.getElementById('send-store-filter');
+    var q = (filterEl && filterEl.value ? filterEl.value : '').trim().toLowerCase();
+    var allStores = [{ v: 'sam', t: '☀️ متجر سام انرجي (Sam Energy Store) — المعتمد' }];
+    try {
+      var rawAdmin = localStorage.getItem('sam_admin_stores_v6');
+      if (rawAdmin) {
+        var adm = JSON.parse(rawAdmin);
+        for (var a = 0; a < adm.length; a++) {
+          allStores.push({ v: 'adm_' + a, t: '🏪 ' + adm[a].name + ' (' + adm[a].sub + ')' });
+        }
+      }
+    } catch (e) {}
+
+    if (stSel) {
+      var prevSt = stSel.value;
+      stSel.innerHTML = '';
+      for (var i = 0; i < allStores.length; i++) {
+        if (!q || allStores[i].t.toLowerCase().indexOf(q) !== -1) {
+          var o = document.createElement('option');
+          o.value = allStores[i].v;
+          o.textContent = allStores[i].t;
+          stSel.appendChild(o);
+        }
+      }
+      if (prevSt) stSel.value = prevSt;
+      if (!stSel.value && stSel.options.length) stSel.selectedIndex = 0;
+    }
+
+    var pSel = document.getElementById('send-panel-choice');
+    if (pSel) {
+      var prevP = pSel.value;
+      pSel.innerHTML = '';
+      var pOpts = [
+        'Jinko Tiger Neo ' + eq.panelW + 'W (' + eq.panelsCount + ' لوح)',
+        'Longi Hi-MO 6 ' + eq.panelW + 'W (' + eq.panelsCount + ' لوح)',
+        'JA Solar ' + eq.panelW + 'W (' + eq.panelsCount + ' لوح)'
+      ];
+      for (var j = 0; j < pOpts.length; j++) {
+        var op = document.createElement('option');
+        op.value = pOpts[j];
+        op.textContent = pOpts[j];
+        pSel.appendChild(op);
+      }
+      if (prevP) pSel.value = prevP;
+      if (!pSel.value && pSel.options.length) pSel.selectedIndex = 0;
+    }
+
+    var iSel = document.getElementById('send-inverter-choice');
+    if (iSel) {
+      var prevI = iSel.value;
+      iSel.innerHTML = '';
+      var iOpts = [
+        'Growatt SPF ' + eq.invKva + 'kVA Hybrid',
+        'Deye Hybrid ' + eq.invKva + 'kW'
+      ];
+      for (var k = 0; k < iOpts.length; k++) {
+        var oi = document.createElement('option');
+        oi.value = iOpts[k];
+        oi.textContent = iOpts[k];
+        iSel.appendChild(oi);
+      }
+      if (prevI) iSel.value = prevI;
+      if (!iSel.value && iSel.options.length) iSel.selectedIndex = 0;
+    }
+  }
+
+  function refreshModalPreview() {
+    ensureModalOptions();
+    var eq = getEquip();
+    var prev = document.getElementById('send-store-quote-preview');
+    var stSel = document.getElementById('send-store-select');
+    var instSel = document.getElementById('send-install-select');
+    if (!prev) return;
+    var storeLabel = (stSel && stSel.options[stSel.selectedIndex]) ? stSel.options[stSel.selectedIndex].textContent : '☀️ متجر سام انرجي (Sam Energy Store) — المعتمد';
+    var withInstall = !instSel || instSel.value === 'with_install';
+    var baseCost = eq.baseEquipCost || 0;
+    var installFee = withInstall ? Math.round(baseCost * 0.12) : 0;
+    var totalCost = baseCost + installFee;
+
+    prev.innerHTML =
+      '<div><strong>المتجر المختار:</strong> ' + storeLabel + '</div>' +
+      '<div style="margin-top:4px;"><strong>خيار التركيب:</strong> ' + (withInstall ? '🛠️ مع التركيب والتشغيل الكامل (+12% تركيب وحماية — +$' + installFee + ')' : '📦 بدون تركيب (توريد المعدات فقط)') + '</div>' +
+      '<div style="margin-top:8px; padding:8px 12px; background:#fff; border-radius:8px; border:1px solid #cfe2dc;">' +
+        '<div>قيمة المعدات لدى المتجر: <strong>$' + baseCost + '</strong></div>' +
+        (withInstall ? '<div>تكلفة التركيب والحماية والقواعد (12%): <strong>$' + installFee + '</strong></div>' : '') +
+        '<div style="font-size:1.05rem; color:var(--brand-green); font-weight:900; margin-top:4px;">القيمة الإجمالية المحتسبة: $' + totalCost + '</div>' +
+      '</div>';
+  }
+
+  function submitOrderToStore() {
+    ensureModalOptions();
+    var eq = getEquip();
+    var stSel = document.getElementById('send-store-select');
+    var instSel = document.getElementById('send-install-select');
+    var pSel = document.getElementById('send-panel-choice');
+    var iSel = document.getElementById('send-inverter-choice');
+    var cInp = document.getElementById('send-client-info');
+
+    var storeLabel = (stSel && stSel.options[stSel.selectedIndex]) ? stSel.options[stSel.selectedIndex].textContent : 'متجر سام انرجي';
+    var withInstall = !instSel || instSel.value === 'with_install';
+    var baseCost = eq.baseEquipCost || 0;
+    var totalCost = withInstall ? Math.round(baseCost * 1.12) : baseCost;
+    var clientVal = (cInp && cInp.value.trim()) ? cInp.value.trim() : 'غير محدد';
+
+    var text =
+      'طلب احتساب قيمة وتنفيذ دراسة منظومة شمسية\n' +
+      'المتجر: ' + storeLabel + '\n' +
+      'خيار التركيب: ' + (withInstall ? 'مع التركيب والتشغيل الكامل (+12%)' : 'بدون تركيب (توريد المعدات فقط)') + '\n' +
+      'الألواح: ' + ((pSel && pSel.value) || 'حسب الدراسة') + '\n' +
+      'الإنفرتر: ' + ((iSel && iSel.value) || 'حسب الدراسة') + '\n' +
+      'العميل / التواصل: ' + clientVal + '\n' +
+      'القيمة الإجمالية المحتسبة: $' + totalCost + '\n' +
+      '------------------------\n' +
+      (window.__samLatestStudyText || '');
+
+    var prev = document.getElementById('send-store-quote-preview');
+    if (prev) {
+      prev.innerHTML =
+        '<div style="color:var(--brand-green); font-weight:800; margin-bottom:6px;">✓ تم تجهيز نص الطلب للمتجر بنجاح:</div>' +
+        '<textarea rows="6" style="width:100%; font-size:0.84rem; padding:8px; border-radius:8px; border:1px solid #cbd5e1; background:#fff;">' + text + '</textarea>';
+    }
+
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (e) {}
+
+    alert('تم تجهيز الطلب للمتجر (' + storeLabel + ') بنجاح.');
+  }
+
+  function loadStudyIntoInvoiceCart() {
+    var eq = getEquip();
+    var pUnitCost = Math.max(50, Math.round((eq.panelW || 585) * 0.145));
+    var iUnitCost = Math.max(250, Math.round((eq.invKva || 5) * 95));
+    var bCost = eq.batCost || 750;
+
+    var items = [
+      { name: 'ألواح شمسية (' + (eq.panelW || 585) + 'W)', qty: (eq.panelsCount || 4), price: pUnitCost },
+      { name: 'إنفرتر (' + (eq.invKva || 5) + ' kVA)', qty: 1, price: iUnitCost },
+      { name: 'منظومة بطاريات', qty: 1, price: bCost }
+    ];
+
+    var modal = document.getElementById('send-study-modal');
+    if (modal) modal.style.display = 'none';
+
+    if (typeof window.samGoTab === 'function') {
+      window.samGoTab('store', '🛒 متجر سام انرجي (Sam Energy)');
+    }
+
+    var dirView = document.getElementById('stores-directory-view');
+    var insideStore = document.getElementById('sam-store-inside');
+    if (dirView) dirView.style.display = 'none';
+    if (insideStore) insideStore.style.display = 'block';
+
+    var invBox = document.getElementById('sam-invoice-box');
+    var tbody = document.getElementById('invoice-tbody');
+    var grandEl = document.getElementById('invoice-grand-total');
+    var dateEl = document.getElementById('inv-date-lbl');
+    var cartBox = document.getElementById('cart-items-box');
+
+    if (tbody) {
+      tbody.innerHTML = '';
+      var grand = 0;
+      for (var i = 0; i < items.length; i++) {
+        var sub = items[i].qty * items[i].price;
+        grand += sub;
+        var tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td>' + (i + 1) + '</td>' +
+          '<td style="text-align:right; font-weight:700;">' + items[i].name + '</td>' +
+          '<td>' + items[i].qty + '</td>' +
+          '<td>$' + items[i].price.toFixed(2) + '</td>' +
+          '<td style="font-weight:800;">$' + sub.toFixed(2) + '</td>' +
+          '<td class="no-print"><button type="button" class="btn btn-danger btn-sm btn-del-row">✕</button></td>';
+        tbody.appendChild(tr);
+      }
+      if (grandEl) grandEl.textContent = '$' + grand.toFixed(2);
+      if (dateEl) dateEl.textContent = 'التاريخ: ' + new Date().toLocaleDateString('ar-YE');
+      if (cartBox) {
+        cartBox.innerHTML = '<div style="font-weight:800; color:var(--brand-green);">تم تحميل ' + items.length + ' بنود من الدراسة إلى السلة والفاتورة (الإجمالي: $' + grand.toFixed(2) + ').</div>';
+      }
+    }
+
+    if (invBox) {
+      invBox.style.display = 'block';
+      invBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  // Wire up modal opening whenever .sam-act-send-store or .btn-open-send-study is clicked
+  document.addEventListener('click', function(e) {
+    var el = e.target;
+    while (el && el !== document.body) {
+      if ((el.classList && (el.classList.contains('sam-act-send-store') || el.classList.contains('btn-open-send-study')))) {
+        var modal = document.getElementById('send-study-modal');
+        if (modal) {
+          modal.style.display = 'block';
+          refreshModalPreview();
+          modal.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        return;
+      }
+      if (el.id === 'btn-confirm-send-store') {
+        submitOrderToStore();
+        return;
+      }
+      if (el.id === 'btn-load-study-to-cart') {
+        loadStudyIntoInvoiceCart();
+        return;
+      }
+      el = el.parentNode;
+    }
+  });
+
+  document.addEventListener('change', function(e) {
+    if (!e || !e.target) return;
+    var id = e.target.id;
+    if (id === 'send-install-select' || id === 'send-store-select' || id === 'send-panel-choice' || id === 'send-inverter-choice') {
+      refreshModalPreview();
+    }
+  });
+
+  document.addEventListener('input', function(e) {
+    if (e && e.target && e.target.id === 'send-store-filter') {
+      refreshModalPreview();
+    }
+  });
+})();
+</script>
+
+<script>
+(function() {
+  var stdCabs = [2.5, 4, 6, 10, 16, 25, 35, 50, 70, 95, 120, 150, 185, 240];
+  function calcCab(amps, dist, volt, metal, dropPct, is3Ph) {
+    var rho = metal === 'copper' ? 0.0175 : 0.0283;
+    var fac = is3Ph ? 1.732 : 2;
+    var maxDropV = volt * (dropPct / 100);
+    var exact = (fac * dist * amps * rho) / Math.max(maxDropV, 0.1);
+    var sel = 240;
+    for (var i = 0; i < stdCabs.length; i++) {
+      if (stdCabs[i] >= exact) { sel = stdCabs[i]; break; }
+    }
+    var actV = (fac * dist * amps * rho) / sel;
+    return { selected: sel, exactMm2: exact.toFixed(1), actualDropPct: ((actV / volt) * 100).toFixed(2) };
+  }
+
+  var pipeMap = {
+    '0.25': { label: 'ربع هنش — 1/4" (DN8 / 12mm)', idMm: 8 },
+    '0.5':  { label: 'نصف هنش — 1/2" (DN15 / 20mm)', idMm: 15 },
+    '0.75': { label: 'ثلاثة أرباع هنش — 3/4" (DN20 / 25mm)', idMm: 20 },
+    '1':    { label: '1 هنش (DN25 / 32mm)', idMm: 25 },
+    '1.25': { label: '1.25 هنش (DN32 / 40mm)', idMm: 32 },
+    '1.5':  { label: '1.5 هنش (DN40 / 50mm)', idMm: 40 },
+    '2':    { label: '2 هنش (DN50 / 63mm)', idMm: 50 },
+    '2.5':  { label: '2.5 هنش (DN65 / 75mm)', idMm: 65 },
+    '3':    { label: '3 هنش (DN80 / 90mm)', idMm: 80 },
+    '4':    { label: '4 هنش (DN100 / 110mm)', idMm: 100 },
+    '5':    { label: '5 هنش (DN125 / 140mm)', idMm: 125 },
+    '6':    { label: '6 هنش (DN150 / 160mm)', idMm: 150 }
+  };
+
+  function recPipe(flowHr) {
+    if (flowHr <= 0.6) return '0.5';
+    if (flowHr <= 1.5) return '0.75';
+    if (flowHr <= 3.0) return '1';
+    if (flowHr <= 6.0) return '1.25';
+    if (flowHr <= 12.0) return '1.5';
+    if (flowHr <= 22.0) return '2';
+    if (flowHr <= 38.0) return '2.5';
+    if (flowHr <= 55.0) return '3';
+    if (flowHr <= 95.0) return '4';
+    if (flowHr <= 150.0) return '5';
+    return '6';
+  }
+
+  function runPumpCalc() {
+    var dEl = document.getElementById('pump-depth');
+    var tEl = document.getElementById('pump-tank');
+    var plEl = document.getElementById('pump-pipe-len');
+    var fmEl = document.getElementById('pump-flow-min');
+    var psEl = document.getElementById('pump-pipe-size');
+    var hrEl = document.getElementById('pump-hours');
+    var pwEl = document.getElementById('pump-panel-w');
+    var dmEl = document.getElementById('pump-dist-motor');
+    var mtEl = document.getElementById('pump-metal');
+
+    var depth = parseFloat(dEl && dEl.value) || 120;
+    var tank = parseFloat(tEl && tEl.value) || 0;
+    var pipeLen = parseFloat(plEl && plEl.value) || 0;
+    var flowMinL = parseFloat(fmEl && fmEl.value) || 60;
+    var pipeChoice = (psEl && psEl.value) || 'auto';
+    var hrs = parseFloat(hrEl && hrEl.value) || 6;
+    var panelW = parseFloat(pwEl && pwEl.value) || 585;
+    var distMotor = parseFloat(dmEl && dmEl.value) || 100;
+    var metal = (mtEl && mtEl.value) || 'copper';
+
+    var flowHr = (flowMinL * 60) / 1000;
+    var flowDay = flowHr * hrs;
+
+    var chosenKey = pipeChoice === 'auto' ? recPipe(flowHr) : pipeChoice;
+    var spec = pipeMap[chosenKey] || pipeMap['2'];
+    var pipeInfo = spec.label;
+
+    var qM3s = flowHr / 3600;
+    var dM = spec.idMm / 1000;
+    var areaM2 = Math.PI * Math.pow(dM / 2, 2);
+    var velocity = areaM2 > 0 ? (qM3s / areaM2) : 1.5;
+    var totalPipePath = depth + tank + pipeLen;
+    var frictionLoss = (0.025 * (totalPipePath / Math.max(dM, 0.008)) * (Math.pow(velocity, 2) / (2 * 9.81)));
+    frictionLoss = Math.max(frictionLoss, (pipeLen * 0.04) + ((depth + tank) * 0.02));
+
+    var verticalHead = depth + tank;
+    var tdh = verticalHead + frictionLoss;
+
+    var hpList = [1, 1.5, 2, 3, 4, 5.5, 7.5, 10, 15, 20, 25, 30, 40, 50, 60];
+    var pumpHp = 60;
+    var reqHp = ((flowHr * tdh) / (367 * 0.55)) * 1.341;
+    for (var i = 0; i < hpList.length; i++) {
+      if (hpList[i] >= reqHp) { pumpHp = hpList[i]; break; }
+    }
+    var pumpKw = (pumpHp * 0.746).toFixed(1);
+    var vfdKw = Math.ceil(parseFloat(pumpKw) * 1.25);
+    var panels = Math.max(1, Math.ceil(((parseFloat(pumpKw) * 1.4) * 1000) / Math.max(panelW, 50)));
+    var motorCab = calcCab((parseFloat(pumpKw) * 1000) / (1.732 * 380 * 0.82), distMotor, 380, metal, 3, true);
+    var metalAr = metal === 'copper' ? 'نحاس' : 'ألمنيوم';
+    var baseCost = Math.round((panels * Math.round(panelW * 0.145)) + (pumpHp * 110) + (vfdKw * 65) + (distMotor * 7.5));
+    var estCost = Math.round(baseCost * 1.12);
+    var pipeNote = velocity > 2.6 ? ' (تنبيه: سرعة التدفق عالية ' + velocity.toFixed(1) + ' م/ث — يفضل تكبير خط الضخ)' : ' (سرعة تدفق مثالية ' + velocity.toFixed(1) + ' م/ث)';
+
+    var reportText =
+      'دراسة منظومة غطاس ورفع مياه (Sam Energy):\n' +
+      '• كمية الماء المطلوب رفعها: ' + flowMinL + ' لتر/دقيقة (' + flowHr.toFixed(2) + ' م³/ساعة | ' + flowDay.toFixed(1) + ' م³/يوم)\n' +
+      '• الارتفاع الكلي العمودي: ' + verticalHead + ' م | فواقد الاحتكاك: ' + frictionLoss.toFixed(1) + ' م | TDH الكلي: ' + tdh.toFixed(1) + ' م\n' +
+      '• حجم خط الضخ المختار: ' + pipeInfo + pipeNote + '\n' +
+      '• الغطاس: ' + pumpHp + ' HP (' + pumpKw + ' kW) | إنفرتر المضخة: ' + vfdKw + ' kW | الألواح: ' + panels + ' لوح × ' + panelW + 'W\n' +
+      '• كابل الغطاس (' + distMotor + 'م ' + metalAr + '): ' + motorCab.selected + ' mm² | التكلفة التقديرية: $' + estCost;
+
+    window.__samLatestStudyText = reportText;
+    window.__samLatestEquip = {
+      type: 'غطاس',
+      panelsCount: panels,
+      panelW: panelW,
+      pumpHp: pumpHp,
+      vfdKw: vfdKw,
+      batCost: 0,
+      baseEquipCost: baseCost
+    };
+
+    var resDiv = document.getElementById('pump-result');
+    if (resDiv) {
+      resDiv.style.display = 'block';
+      resDiv.innerHTML =
+        '<div class="kpi-grid">' +
+          '<div class="kpi"><div class="lbl">كمية الماء بالدقيقة</div><div class="val">' + flowMinL + ' لتر/د</div><div class="lbl">' + flowHr.toFixed(2) + ' م³/ساعة</div></div>' +
+          '<div class="kpi"><div class="lbl">الارتفاع الكلي و TDH</div><div class="val">' + verticalHead + ' م</div><div class="lbl">TDH: ' + tdh.toFixed(1) + ' م</div></div>' +
+          '<div class="kpi"><div class="lbl">حجم خط الضخ</div><div class="val" style="font-size:0.9rem;">' + pipeInfo + '</div><div class="lbl">فواقد ' + frictionLoss.toFixed(1) + ' م</div></div>' +
+          '<div class="kpi"><div class="lbl">الغطاس والإنفرتر</div><div class="val">' + pumpHp + ' HP</div><div class="lbl">إنفرتر ' + vfdKw + ' kW</div></div>' +
+          '<div class="kpi"><div class="lbl">الألواح (' + panelW + 'W)</div><div class="val">' + panels + ' لوح</div><div class="lbl">' + ((panels * panelW) / 1000).toFixed(1) + ' kWp</div></div>' +
+          '<div class="kpi"><div class="lbl">كابل الغطاس والتكلفة</div><div class="val">' + motorCab.selected + ' mm²</div><div class="lbl">التكلفة: $' + estCost + '</div></div>' +
+        '</div>' +
+        '<p style="margin:10px 0 0; font-size:0.86rem; color:var(--brand-dark);"><strong>حجم خط الضخ المحتسب:</strong> ' + pipeInfo + pipeNote + '</p>' +
+        '<div class="actions-row no-print">' +
+          '<button type="button" class="btn btn-gold btn-sm sam-act-send-store">📤 إرسال الدراسة إلى متجر</button>' +
+          '<button type="button" class="btn btn-green btn-sm sam-act-copy">📋 نسخ التقرير</button>' +
+          '<button type="button" class="btn btn-outline btn-sm sam-act-print">🖨️ طباعة / PDF</button>' +
+        '</div>';
+      resDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+
+  window.__calcSamPump = runPumpCalc;
+  var pBtn = document.getElementById('btn-calc-pump');
+  if (pBtn) {
+    pBtn.setAttribute('onclick', 'if(window.__calcSamPump){window.__calcSamPump();}');
+    pBtn.addEventListener('click', function(ev) {
+      if (ev) { try { ev.preventDefault(); } catch (e) {} }
+      runPumpCalc();
+    });
+  }
 })();
 </script>
 </body>
-</html>
