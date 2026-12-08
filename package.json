@@ -1,7 +1,8 @@
 {
   "name": "sam-energy-solar-calculator",
   "version": "8.27.0",
-  "description": "حاسبه المنظومة الشمسية سام انرجي - Sam Energy Solar Calculator",
+  "description": "حاسبه المنظومة الشمسية سام انرجي - Sam Energy",
+  "main": "index.js",
   "scripts": {
     "init-android": "npx cap add android",
     "sync": "npx cap sync android",
