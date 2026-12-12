@@ -404,7 +404,7 @@ class SamHomeMenuScreen extends StatelessWidget {
           final item = tiles[i];
           return InkWell(
             borderRadius: BorderRadius.circular(16),
-            onTap: item.\$3,
+            onTap: item.$3,
             child: Container(
               decoration: BoxDecoration(
                 color: i == 0 ? const Color(0xFF0D3B46) : Colors.white,
@@ -412,9 +412,9 @@ class SamHomeMenuScreen extends StatelessWidget {
                 border: Border.all(color: i == 0 ? const Color(0xFFF5B014) : const Color(0xFFD2DFE3), width: 1.5),
               ),
               child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                Text(item.\$1, style: const TextStyle(fontSize: 30)),
+                Text(item.$1, style: const TextStyle(fontSize: 30)),
                 const SizedBox(height: 8),
-                Text(item.\$2, textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.w800, color: i == 0 ? Colors.white : const Color(0xFF0D3B46))),
+                Text(item.$2, textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.w800, color: i == 0 ? Colors.white : const Color(0xFF0D3B46))),
               ]),
             ),
           );
@@ -567,7 +567,7 @@ class _HomeSolarScreenState extends State<HomeSolarScreen> {
     final batCab = _calcCableMm2(2500 / sysV, batD, sysV.toDouble(), _batMetal!, 1.5);
     SamAppState.instance.lastStudyKind = 'home';
     SamAppState.instance.lastCableMetal = _pvMetal!;
-    final txt = 'منزلية: \$panels لوح (\${pW.toInt()}W) | بطارية \$_bat (\${batKwh.toStringAsFixed(2)} kWh) | كابل PV \$pvCab mm² | كابل بطاريات \$batCab mm²';
+    final txt = 'منزلية: $panels لوح (${pW.toInt()}W) | بطارية $_bat (${batKwh.toStringAsFixed(2)} kWh) | كابل PV $pvCab mm² | كابل بطاريات $batCab mm²';
     SamAppState.instance.lastStudySummary = txt;
     setState(() => _summary = txt);
   }
@@ -630,7 +630,7 @@ class _FactorySolarScreenState extends State<FactorySolarScreen> {
     final invKva = (kw * 1.4).ceil();
     SamAppState.instance.lastStudyKind = 'factory';
     SamAppState.instance.lastCableMetal = _metal!;
-    final txt = 'صناعية: إنفرتر \$invKva kVA | الألواح: \$panels لوح (\${_panelW}W) | كابل \$_metal (\$dist م)';
+    final txt = 'صناعية: إنفرتر $invKva kVA | الألواح: $panels لوح (${_panelW}W) | كابل $_metal ($dist م)';
     SamAppState.instance.lastStudySummary = txt;
     setState(() => _res = txt);
   }
@@ -688,7 +688,7 @@ class _WaterPumpScreenState extends State<WaterPumpScreen> {
     final dLatM = (eLat - sLat).abs() * 111320.0, dLonM = (eLon - sLon).abs() * 111320.0;
     final rounded = (((dLatM * dLatM + dLonM * dLonM) * 0.08 + 5.0) * 10).round() / 10.0;
     _tankCtrl.text = rounded.toString();
-    setState(() => _elevNote = '✓ تم تعبئة الارتفاع (\$rounded متر) ويمكنك تعديله يدوياً.');
+    setState(() => _elevNote = '✓ تم تعبئة الارتفاع ($rounded متر) ويمكنك تعديله يدوياً.');
   }
 
   void _calcPump() {
@@ -716,7 +716,7 @@ class _WaterPumpScreenState extends State<WaterPumpScreen> {
     final panels = (((pumpKw * 1.35) * 1000) / double.parse(_panelW!)).ceil();
     SamAppState.instance.lastStudyKind = 'pump';
     SamAppState.instance.lastCableMetal = _metal!;
-    final txt = 'الغطاس: \${pumpKw.toStringAsFixed(1)} kW (\$hp HP) | المراوح: \$impellers | الاحتكاك: \${friction.toStringAsFixed(1)} م | TDH: \${tdh.toStringAsFixed(1)} م | كابل (\$cabDist م) | الألواح: \$panels لوح';
+    final txt = 'الغطاس: ${pumpKw.toStringAsFixed(1)} kW ($hp HP) | المراوح: $impellers | الاحتكاك: ${friction.toStringAsFixed(1)} م | TDH: ${tdh.toStringAsFixed(1)} م | كابل ($cabDist م) | الألواح: $panels لوح';
     SamAppState.instance.lastStudySummary = txt;
     setState(() => _res = txt);
   }
@@ -809,15 +809,15 @@ class _SamStoreScreenState extends State<SamStoreScreen> {
           ElevatedButton(onPressed: () { st.lastClientPhone = _phoneCtrl.text.trim(); st.buildInvoiceForCurrentStudy(); setState(() => _showInv = true); }, style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFF5B014), foregroundColor: Colors.black), child: const Text('🧾 عرض الفاتورة بالتكلفة الإجمالية', style: TextStyle(fontWeight: FontWeight.w800))),
           if (_showInv) ...[
             const Divider(),
-            ...st.invoiceItems.map((it) => ListTile(dense: true, title: Text(it.name, style: const TextStyle(fontWeight: FontWeight.w700)), subtitle: Text('الكمية: \${it.qty} × \\$\${it.unitPrice.toStringAsFixed(2)}'), trailing: Text('\\$\${it.total.toStringAsFixed(2)}', style: const TextStyle(fontWeight: FontWeight.w800)))),
-            Text('الإجمالي الكلي التقديري: \\$\${grand.toStringAsFixed(2)}', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900)),
+            ...st.invoiceItems.map((it) => ListTile(dense: true, title: Text(it.name, style: const TextStyle(fontWeight: FontWeight.w700)), subtitle: Text('الكمية: ${it.qty} × \$${it.unitPrice.toStringAsFixed(2)}'), trailing: Text('\$${it.total.toStringAsFixed(2)}', style: const TextStyle(fontWeight: FontWeight.w800)))),
+            Text('الإجمالي الكلي التقديري: \$${grand.toStringAsFixed(2)}', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900)),
             const SizedBox(height: 8),
             Row(children: [
               Expanded(child: ElevatedButton(onPressed: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('🖨️ جاهز للطباعة / PDF'))), child: const Text('🖨️ طباعة الفاتورة PDF'))),
               const SizedBox(width: 8),
               Expanded(child: ElevatedButton(onPressed: () => setState(() => _sent = true), style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF2E8B57), foregroundColor: Colors.white), child: const Text('📤 إرسال الطلب للمتجر'))),
             ]),
-            if (_sent) Text('✓ تم إرسال الطلب إلى \$_store بنجاح.', style: const TextStyle(color: Color(0xFF2E8B57), fontWeight: FontWeight.w800)),
+            if (_sent) Text('✓ تم إرسال الطلب إلى $_store بنجاح.', style: const TextStyle(color: Color(0xFF2E8B57), fontWeight: FontWeight.w800)),
           ],
         ]),
       ]),
@@ -833,7 +833,7 @@ class StudiesHistoryScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(automaticallyImplyLeading: false, backgroundColor: const Color(0xFF0D3B46), foregroundColor: Colors.white, title: const Text('📂 سجل الدراسات')),
       bottomNavigationBar: BottomScreenActionsBar(onBack: () => Navigator.of(context).pop()),
-      body: list.isEmpty ? const Center(child: Text('لا توجد دراسات محفوظة بعد.')) : ListView.builder(padding: const EdgeInsets.all(14), itemCount: list.length, itemBuilder: (ctx, i) => Card(child: ListTile(title: Text(list[i].title), subtitle: Text('\${list[i].dateStr}\n\${list[i].details}')))),
+      body: list.isEmpty ? const Center(child: Text('لا توجد دراسات محفوظة بعد.')) : ListView.builder(padding: const EdgeInsets.all(14), itemCount: list.length, itemBuilder: (ctx, i) => Card(child: ListTile(title: Text(list[i].title), subtitle: Text('${list[i].dateStr}\n${list[i].details}')))),
     );
   }
 }
