@@ -17,7 +17,7 @@ class SamEnergyApp extends StatelessWidget {
           primary: const Color(0xFF0D3B46),
           secondary: const Color(0xFF2E8B57),
         ),
-        scaffoldBackgroundColor: const Color(0xFFEEF3F5),
+        scaffoldBackgroundColor: const Color(0xFFF3F6F7),
       ),
       builder: (context, child) => Directionality(
         textDirection: TextDirection.rtl,
@@ -39,6 +39,13 @@ class InvoiceLineItem {
   final double unitPrice;
   InvoiceLineItem({required this.name, required this.qty, required this.unitPrice});
   double get total => qty * unitPrice;
+}
+
+class StoreInfo {
+  final String name;
+  final String icon;
+  final double multiplier;
+  const StoreInfo({required this.name, required this.icon, required this.multiplier});
 }
 
 class SamAppState {
@@ -65,16 +72,23 @@ class SamAppState {
   String activeAccount = 'guest';
   String activeRole = 'user';
 
-  static const Map<String, double> storeMultipliers = {
-    'متجر سام انرجي (Sam Energy)': 1.00,
-    'متجر البكري للطاقة الشمسية': 1.03,
-    'متجر الحجاجي للطاقة الشمسية': 0.98,
-    'متجر المقبلي للطاقة الشمسية': 1.02,
-    'الراعبي للطاقة الشمسية (Al-Raebi For Solar Energy)': 1.04,
-    'ملك الطاقة - حمود جرمان وأخوانة (GEN GARMAN)': 1.01,
-    'مؤسسة الحمزي التجارية': 0.99,
-    'أكتس لأنظمة الطاقة وحلولها (ACTES)': 1.05,
-  };
+  static const List<StoreInfo> stores = [
+    StoreInfo(name: 'متجر سام انرجي (Sam Energy)', icon: '☀️', multiplier: 1.00),
+    StoreInfo(name: 'متجر البكري للطاقة الشمسية', icon: '🔆', multiplier: 1.03),
+    StoreInfo(name: 'متجر الحجاجي للطاقة الشمسية', icon: '⚡', multiplier: 0.98),
+    StoreInfo(name: 'متجر المقبلي للطاقة الشمسية', icon: '🔋', multiplier: 1.02),
+    StoreInfo(name: 'الراعبي للطاقة الشمسية (Al-Raebi For Solar Energy)', icon: '🌞', multiplier: 1.04),
+    StoreInfo(name: 'ملك الطاقة - حمود جرمان وأخوانة (GEN GARMAN)', icon: '👑', multiplier: 1.01),
+    StoreInfo(name: 'مؤسسة الحمزي التجارية', icon: '🏢', multiplier: 0.99),
+    StoreInfo(name: 'أكتس لأنظمة الطاقة وحلولها (ACTES)', icon: '🛠️', multiplier: 1.05),
+  ];
+
+  static double multiplierFor(String storeName) {
+    for (final s in stores) {
+      if (s.name == storeName) return s.multiplier;
+    }
+    return 1.00;
+  }
 
   void addStudy(String type, String title, String details) {
     final now = DateTime.now();
@@ -83,7 +97,7 @@ class SamAppState {
   }
 
   void buildInvoiceForCurrentStudy() {
-    final mult = storeMultipliers[lastStoreName] ?? 1.0;
+    final mult = multiplierFor(lastStoreName);
     invoiceItems.clear();
     if (lastStudyKind == 'pump') {
       invoiceItems.addAll([
@@ -382,13 +396,14 @@ class SamHomeMenuScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tiles = [
-      ('🏠', 'المنظومة المنزلية', () => _go(context, const HomeSolarScreen())),
-      ('🏭', 'المصانع والورش', () => _go(context, const FactorySolarScreen())),
-      ('💧', 'الغطاسات ورفع المياه', () => _go(context, const WaterPumpScreen())),
-      ('🏪', 'متاجر المنظومات الشمسية', () => _go(context, const SamStoreScreen())),
-      ('📂', 'سجل الدراسات', () => _go(context, const StudiesHistoryScreen())),
-      ('📘', 'تعليمات', () => _go(context, const SamInstructionsScreen())),
+      ('🏠', 'المنظومة المنزلية', 'حساب الألواح، الإنفرتر، البطاريات، والتكلفة', true, () => _go(context, const HomeSolarScreen())),
+      ('🏭', 'المصانع والورش', 'حساب الأحمال (kW / HP) والإنفرتر الصناعي', false, () => _go(context, const FactorySolarScreen())),
+      ('💧', 'الغطاسات ورفع المياه', 'حساب التدفق، الارتفاع (TDH)، قدرة الغطاس، والمراوح', false, () => _go(context, const WaterPumpScreen())),
+      ('🏪', 'متاجر المنظومات الشمسية', 'تصفح المتاجر المعتمدة وعرض الفاتورة', false, () => _go(context, const SamStoreScreen())),
+      ('📂', 'سجل الدراسات', 'حفظ الدراسات والبحث والفلترة والطباعة', false, () => _go(context, const StudiesHistoryScreen())),
+      ('📘', 'تعليمات', 'مكونات النظام الشمسي ومنظومة التاريض (الصواعق)', false, () => _go(context, const SamInstructionsScreen())),
     ];
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: const Color(0xFF0D3B46),
@@ -396,29 +411,66 @@ class SamHomeMenuScreen extends StatelessWidget {
         title: const Text('Sam Energy • V8.54 Test', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15.5)),
         actions: [TextButton(onPressed: () => Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => const SamAuthGateScreen())), child: const Text('تغيير الحساب', style: TextStyle(color: Color(0xFFF5B014), fontWeight: FontWeight.w800)))],
       ),
-      body: GridView.builder(
+      body: ListView(
         padding: const EdgeInsets.all(14),
-        itemCount: tiles.length,
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2, mainAxisSpacing: 12, crossAxisSpacing: 12, childAspectRatio: 1.15),
-        itemBuilder: (ctx, i) {
-          final item = tiles[i];
-          return InkWell(
-            borderRadius: BorderRadius.circular(16),
-            onTap: item.$3,
-            child: Container(
-              decoration: BoxDecoration(
-                color: i == 0 ? const Color(0xFF0D3B46) : Colors.white,
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: i == 0 ? const Color(0xFFF5B014) : const Color(0xFFD2DFE3), width: 1.5),
-              ),
-              child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                Text(item.$1, style: const TextStyle(fontSize: 30)),
-                const SizedBox(height: 8),
-                Text(item.$2, textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.w800, color: i == 0 ? Colors.white : const Color(0xFF0D3B46))),
-              ]),
+        children: [
+          Container(
+            padding: const EdgeInsets.all(16),
+            margin: const EdgeInsets.only(bottom: 14),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(18),
+              border: Border.all(color: const Color(0xFFD2DFE3)),
             ),
-          );
-        },
+            child: const Column(
+              children: [
+                Text('حاسبه المنظومة الشمسية سام انرجي', textAlign: TextAlign.center, style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: Color(0xFF0D3B46))),
+                SizedBox(height: 4),
+                Text('Sam Energy • سام انرجي', textAlign: TextAlign.center, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: Color(0xFF2E8B57))),
+                SizedBox(height: 6),
+                Text('المنظومات الشمسية • الغطاسات ورفع المياه • متاجر المنظومات الشمسية', textAlign: TextAlign.center, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: Color(0xFF475569))),
+              ],
+            ),
+          ),
+          GridView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: tiles.length,
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2, mainAxisSpacing: 12, crossAxisSpacing: 12, childAspectRatio: 1.05),
+            itemBuilder: (ctx, i) {
+              final item = tiles[i];
+              final isPrimary = item.$4;
+              return InkWell(
+                borderRadius: BorderRadius.circular(16),
+                onTap: item.$5,
+                child: Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: isPrimary ? const Color(0xFF0D3B46) : Colors.white,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: isPrimary ? const Color(0xFFF5B014) : const Color(0xFFD2DFE3), width: 1.6),
+                  ),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(item.$1, style: const TextStyle(fontSize: 30)),
+                      const SizedBox(height: 8),
+                      Text(item.$2, textAlign: TextAlign.center, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w900, color: isPrimary ? Colors.white : const Color(0xFF0D3B46))),
+                      const SizedBox(height: 4),
+                      Text(item.$3, textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w600, color: isPrimary ? const Color(0xFFE2E8F0) : const Color(0xFF64748B))),
+                    ],
+                  ),
+                ),
+              );
+            },
+          ),
+          const SizedBox(height: 14),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(14), border: Border.all(color: const Color(0xFFD2DFE3))),
+            child: const Text('حاسبه المنظومة الشمسية سام انرجي • Sam Energy — جميع الحقوق محفوظة © 2026', textAlign: TextAlign.center, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Color(0xFF475569))),
+          ),
+        ],
       ),
     );
   }
@@ -476,7 +528,7 @@ void showQuoteOrGuestPrompt(BuildContext context, VoidCallback onAllowedOpenQuot
               const SizedBox(height: 10),
               TextField(controller: phoneCtrl, keyboardType: TextInputType.phone, decoration: _inputDeco('رقم هاتف التواصل *')),
               const SizedBox(height: 10),
-              InstantCloseDropdownField(label: 'اختر المتجر', hintText: '-- اختر المتجر --', value: chosenStore, items: SamAppState.storeMultipliers.keys.map((s) => DropdownMenuItem(value: s, child: Text(s))).toList(), onChanged: (v) => setSheet(() => chosenStore = v ?? chosenStore)),
+              InstantCloseDropdownField(label: 'اختر المتجر', hintText: '-- اختر المتجر --', value: chosenStore, items: SamAppState.stores.map((s) => DropdownMenuItem(value: s.name, child: Text('${s.icon} ${s.name}'))).toList(), onChanged: (v) => setSheet(() => chosenStore = v ?? chosenStore)),
               const SizedBox(height: 10),
               _sectionCard(title: 'ماركة المنظومة', children: [
                 InstantCloseDropdownField(label: kind == 'home' ? 'ماركة الألواح' : 'ماركة الألواح الشمسية', hintText: '-- اختر الماركة --', value: panelBrand, items: const [DropdownMenuItem(value: 'تارينا', child: Text('تارينا')), DropdownMenuItem(value: 'جينكو', child: Text('جينكو')), DropdownMenuItem(value: 'جي اي', child: Text('جي اي'))], onChanged: (v) => setSheet(() => panelBrand = v ?? panelBrand)),
@@ -801,8 +853,47 @@ class _SamStoreScreenState extends State<SamStoreScreen> {
       appBar: AppBar(automaticallyImplyLeading: false, backgroundColor: const Color(0xFF0D3B46), foregroundColor: Colors.white, title: const Text('🏪 متاجر المنظومات الشمسية')),
       bottomNavigationBar: BottomScreenActionsBar(onBack: () => Navigator.of(context).pop()),
       body: ListView(padding: const EdgeInsets.all(14), children: [
+        _sectionCard(
+          title: 'اختر المتجر عبر الشبكة',
+          children: [
+            GridView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: SamAppState.stores.length,
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2, mainAxisSpacing: 10, crossAxisSpacing: 10, childAspectRatio: 1.25),
+              itemBuilder: (ctx, idx) {
+                final s = SamAppState.stores[idx];
+                final selected = s.name == _store;
+                return InkWell(
+                  borderRadius: BorderRadius.circular(14),
+                  onTap: () => setState(() {
+                    _store = s.name;
+                    st.lastStoreName = _store;
+                    st.buildInvoiceForCurrentStudy();
+                  }),
+                  child: Container(
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: selected ? const Color(0xFFEAF7F0) : const Color(0xFFFAFBFD),
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(color: selected ? const Color(0xFF2E8B57) : const Color(0xFFD2DFE3), width: selected ? 2.0 : 1.2),
+                    ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(s.icon, style: const TextStyle(fontSize: 26)),
+                        const SizedBox(height: 6),
+                        Text(s.name, textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: selected ? const Color(0xFF0D3B46) : const Color(0xFF1E293B))),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+          ],
+        ),
         _sectionCard(title: 'الفاتورة والمتجر', children: [
-          InstantCloseDropdownField(label: 'المتجر المختار', hintText: '-- اختر المتجر --', value: _store, items: SamAppState.storeMultipliers.keys.map((k) => DropdownMenuItem(value: k, child: Text(k))).toList(), onChanged: (v) => setState(() { _store = v ?? _store; st.lastStoreName = _store; st.buildInvoiceForCurrentStudy(); })),
+          InstantCloseDropdownField(label: 'المتجر المختار', hintText: '-- اختر المتجر --', value: _store, items: SamAppState.stores.map((k) => DropdownMenuItem(value: k.name, child: Text('${k.icon} ${k.name}'))).toList(), onChanged: (v) => setState(() { _store = v ?? _store; st.lastStoreName = _store; st.buildInvoiceForCurrentStudy(); })),
           const SizedBox(height: 8),
           TextField(controller: _phoneCtrl, keyboardType: TextInputType.phone, decoration: _inputDeco('رقم هاتف التواصل *')),
           const SizedBox(height: 10),
