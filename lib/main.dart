@@ -19,7 +19,6 @@ class SamEnergyApp extends StatelessWidget {
           secondary: const Color(0xFF2E8B57),
         ),
         scaffoldBackgroundColor: const Color(0xFFEEF3F5),
-        fontFamily: 'Roboto',
       ),
       builder: (context, child) => Directionality(
         textDirection: TextDirection.rtl,
@@ -32,14 +31,24 @@ class SamEnergyApp extends StatelessWidget {
 
 class SavedStudyRecord {
   final String id, type, title, details, dateStr;
-  SavedStudyRecord({required this.id, required this.type, required this.title, required this.details, required this.dateStr});
+  SavedStudyRecord({
+    required this.id,
+    required this.type,
+    required this.title,
+    required this.details,
+    required this.dateStr,
+  });
 }
 
 class InvoiceLineItem {
   final String name;
   final int qty;
   final double unitPrice;
-  InvoiceLineItem({required this.name, required this.qty, required this.unitPrice});
+  InvoiceLineItem({
+    required this.name,
+    required this.qty,
+    required this.unitPrice,
+  });
   double get total => qty * unitPrice;
 }
 
@@ -49,7 +58,13 @@ class StoreInfo {
   final String icon;
   final Color accentColor;
   final double multiplier;
-  const StoreInfo({required this.name, required this.city, required this.icon, required this.accentColor, required this.multiplier});
+  const StoreInfo({
+    required this.name,
+    required this.city,
+    required this.icon,
+    required this.accentColor,
+    required this.multiplier,
+  });
 }
 
 class SamAppState {
@@ -68,7 +83,6 @@ class SamAppState {
   String lastStudySummary = '';
   String lastNote = '';
 
-  // Actual calculated quantities & specs from last study
   int calcPanelsCount = 4;
   int calcPanelWatts = 585;
   int calcInverterKva = 5;
@@ -110,8 +124,19 @@ class SamAppState {
 
   void addStudy(String type, String title, String details) {
     final now = DateTime.now();
-    final dStr = '${now.year}/${now.month.toString().padLeft(2, '0')}/${now.day.toString().padLeft(2, '0')} ${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}';
-    studies.insert(0, SavedStudyRecord(id: now.microsecondsSinceEpoch.toString(), type: type, title: title, details: details, dateStr: dStr));
+    final dStr =
+        '${now.year}/${now.month.toString().padLeft(2, '0')}/${now.day.toString().padLeft(2, '0')} '
+        '${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}';
+    studies.insert(
+      0,
+      SavedStudyRecord(
+        id: now.microsecondsSinceEpoch.toString(),
+        type: type,
+        title: title,
+        details: details,
+        dateStr: dStr,
+      ),
+    );
   }
 
   void buildInvoiceForCurrentStudy() {
@@ -148,7 +173,9 @@ class SamAppState {
       ]);
     }
     if (lastWithGrounding) {
-      invoiceItems.add(InvoiceLineItem(name: 'منظومة التاريض ( الصواعق ) الكاملة', qty: 1, unitPrice: (140.0 * mult * 100).round() / 100));
+      invoiceItems.add(
+        InvoiceLineItem(name: 'منظومة التاريض ( الصواعق ) الكاملة', qty: 1, unitPrice: (140.0 * mult * 100).round() / 100),
+      );
     }
   }
 }
@@ -185,7 +212,16 @@ class InstantCloseDropdownField extends StatelessWidget {
   final List<DropdownMenuItem<String>> items;
   final ValueChanged<String?> onChanged;
   final bool isRequired, hasError;
-  const InstantCloseDropdownField({super.key, required this.label, required this.hintText, required this.value, required this.items, required this.onChanged, this.isRequired = true, this.hasError = false});
+  const InstantCloseDropdownField({
+    super.key,
+    required this.label,
+    required this.hintText,
+    required this.value,
+    required this.items,
+    required this.onChanged,
+    this.isRequired = true,
+    this.hasError = false,
+  });
 
   void _openPickerSheet(BuildContext context) {
     showModalBottomSheet<String>(
@@ -202,10 +238,13 @@ class InstantCloseDropdownField extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                  Text(label, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: Color(0xFF0D3B46))),
-                  IconButton(onPressed: () => Navigator.of(sheetCtx).pop(), icon: const Icon(Icons.close)),
-                ]),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(label, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: Color(0xFF0D3B46))),
+                    IconButton(onPressed: () => Navigator.of(sheetCtx).pop(), icon: const Icon(Icons.close)),
+                  ],
+                ),
                 const Divider(),
                 ConstrainedBox(
                   constraints: BoxConstraints(maxHeight: MediaQuery.of(sheetCtx).size.height * 0.55),
@@ -219,7 +258,10 @@ class InstantCloseDropdownField extends StatelessWidget {
                       return ListTile(
                         selected: isSelected,
                         selectedTileColor: const Color(0xFFEAF7F0),
-                        title: DefaultTextStyle.merge(style: TextStyle(fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600, color: const Color(0xFF132A31), fontSize: 14.5), child: item.child),
+                        title: DefaultTextStyle.merge(
+                          style: TextStyle(fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600, color: const Color(0xFF132A31), fontSize: 14.5),
+                          child: item.child,
+                        ),
                         trailing: isSelected ? const Icon(Icons.check_circle, color: Color(0xFF2E8B57)) : null,
                         onTap: () => Navigator.of(sheetCtx).pop(item.value),
                       );
@@ -231,7 +273,9 @@ class InstantCloseDropdownField extends StatelessWidget {
           ),
         ),
       ),
-    ).then((selectedVal) { if (selectedVal != null) onChanged(selectedVal); });
+    ).then((selectedVal) {
+      if (selectedVal != null) onChanged(selectedVal);
+    });
   }
 
   @override
@@ -245,30 +289,54 @@ class InstantCloseDropdownField extends StatelessWidget {
         }
       }
     }
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Row(children: [
-        Flexible(child: Text(label, style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: Color(0xFF0D3B46)))),
-        if (isRequired) const Text(' *', style: TextStyle(color: Colors.red, fontWeight: FontWeight.w900)),
-      ]),
-      const SizedBox(height: 6),
-      InkWell(
-        borderRadius: BorderRadius.circular(11),
-        onTap: () => _openPickerSheet(context),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-          decoration: BoxDecoration(
-            color: hasError ? const Color(0x24DC2626) : Colors.white,
-            borderRadius: BorderRadius.circular(11),
-            border: Border.all(color: hasError ? Colors.red : (value == null && isRequired ? const Color(0xFFCBD5E1) : const Color(0xFF2E8B57)), width: hasError ? 1.8 : 1.5),
-          ),
-          child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-            Expanded(child: Text(displayText, style: TextStyle(fontSize: 13.5, fontWeight: value == null ? FontWeight.w500 : FontWeight.w700, color: value == null ? const Color(0xFF64748B) : const Color(0xFF132A31)))),
-            const Icon(Icons.arrow_drop_down, color: Color(0xFF0D3B46)),
-          ]),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Flexible(child: Text(label, style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: Color(0xFF0D3B46)))),
+            if (isRequired) const Text(' *', style: TextStyle(color: Colors.red, fontWeight: FontWeight.w900)),
+          ],
         ),
-      ),
-      if (hasError) const Padding(padding: EdgeInsets.only(top: 4), child: Text('تعبئة الحقل مطلوب', style: TextStyle(color: Colors.red, fontSize: 12, fontWeight: FontWeight.w800))),
-    ]);
+        const SizedBox(height: 6),
+        InkWell(
+          borderRadius: BorderRadius.circular(11),
+          onTap: () => _openPickerSheet(context),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+            decoration: BoxDecoration(
+              color: hasError ? const Color(0x24DC2626) : Colors.white,
+              borderRadius: BorderRadius.circular(11),
+              border: Border.all(
+                color: hasError ? Colors.red : (value == null && isRequired ? const Color(0xFFCBD5E1) : const Color(0xFF2E8B57)),
+                width: hasError ? 1.8 : 1.5,
+              ),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Expanded(
+                  child: Text(
+                    displayText,
+                    style: TextStyle(
+                      fontSize: 13.5,
+                      fontWeight: value == null ? FontWeight.w500 : FontWeight.w700,
+                      color: value == null ? const Color(0xFF64748B) : const Color(0xFF132A31),
+                    ),
+                  ),
+                ),
+                const Icon(Icons.arrow_drop_down, color: Color(0xFF0D3B46)),
+              ],
+            ),
+          ),
+        ),
+        if (hasError)
+          const Padding(
+            padding: EdgeInsets.only(top: 4),
+            child: Text('تعبئة الحقل مطلوب', style: TextStyle(color: Colors.red, fontSize: 12, fontWeight: FontWeight.w800)),
+          ),
+      ],
+    );
   }
 }
 
@@ -283,13 +351,42 @@ class BottomScreenActionsBar extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
       decoration: BoxDecoration(color: Colors.white, border: Border(top: BorderSide(color: Colors.grey.shade300))),
-      child: SafeArea(top: false, child: Row(children: [
-        Expanded(child: OutlinedButton.icon(onPressed: onBack, icon: const Icon(Icons.arrow_forward), label: const Text('رجوع', style: TextStyle(fontWeight: FontWeight.w800)), style: OutlinedButton.styleFrom(foregroundColor: const Color(0xFF0D3B46), side: const BorderSide(color: Color(0xFF0D3B46), width: 1.5), padding: const EdgeInsets.symmetric(vertical: 12), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(11))))),
-        if (onSaveStudy != null) ...[
-          const SizedBox(width: 10),
-          Expanded(child: ElevatedButton.icon(onPressed: onSaveStudy, icon: const Icon(Icons.save), label: Text(saveLabel, style: const TextStyle(fontWeight: FontWeight.w800)), style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF2E8B57), foregroundColor: Colors.white, padding: const EdgeInsets.symmetric(vertical: 12), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(11))))),
-        ],
-      ])),
+      child: SafeArea(
+        top: false,
+        child: Row(
+          children: [
+            Expanded(
+              child: OutlinedButton.icon(
+                onPressed: onBack,
+                icon: const Icon(Icons.arrow_forward),
+                label: const Text('رجوع', style: TextStyle(fontWeight: FontWeight.w800)),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: const Color(0xFF0D3B46),
+                  side: const BorderSide(color: Color(0xFF0D3B46), width: 1.5),
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(11)),
+                ),
+              ),
+            ),
+            if (onSaveStudy != null) ...[
+              const SizedBox(width: 10),
+              Expanded(
+                child: ElevatedButton.icon(
+                  onPressed: onSaveStudy,
+                  icon: const Icon(Icons.save),
+                  label: Text(saveLabel, style: const TextStyle(fontWeight: FontWeight.w800)),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFF2E8B57),
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(11)),
+                  ),
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
     );
   }
 }
@@ -323,30 +420,34 @@ class _SamAuthGateScreenState extends State<SamAuthGateScreen> {
         textDirection: TextDirection.rtl,
         child: Padding(
           padding: EdgeInsets.fromLTRB(16, 16, 16, MediaQuery.of(ctx).viewInsets.bottom + 20),
-          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            const Text('انشاء حساب جديد', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: Color(0xFF0D3B46))),
-            const SizedBox(height: 10),
-            TextField(controller: fnCtrl, decoration: _inputDeco('الاسم الاول *')),
-            const SizedBox(height: 8),
-            TextField(controller: lnCtrl, decoration: _inputDeco('اللقب *')),
-            const SizedBox(height: 8),
-            TextField(controller: emCtrl, keyboardType: TextInputType.emailAddress, decoration: _inputDeco('الايميل *')),
-            const SizedBox(height: 8),
-            TextField(controller: phCtrl, keyboardType: TextInputType.phone, decoration: _inputDeco('رقم الهاتف *')),
-            const SizedBox(height: 12),
-            ElevatedButton(
-              onPressed: () {
-                if (fnCtrl.text.trim().isEmpty || lnCtrl.text.trim().isEmpty || !emCtrl.text.contains('@') || phCtrl.text.trim().isEmpty) {
-                  ScaffoldMessenger.of(ctx).showSnackBar(const SnackBar(content: Text('يرجى تعبئة الاسم الاول واللقب والايميل ورقم الهاتف.')));
-                  return;
-                }
-                Navigator.of(ctx).pop();
-                _enterMenu(guest: false, account: emCtrl.text.trim());
-              },
-              style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF2E8B57), foregroundColor: Colors.white),
-              child: const Text('✓ تأكيد إنشاء الحساب', style: TextStyle(fontWeight: FontWeight.w800)),
-            ),
-          ]),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Text('انشاء حساب جديد', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: Color(0xFF0D3B46))),
+              const SizedBox(height: 10),
+              TextField(controller: fnCtrl, decoration: _inputDeco('الاسم الاول *')),
+              const SizedBox(height: 8),
+              TextField(controller: lnCtrl, decoration: _inputDeco('اللقب *')),
+              const SizedBox(height: 8),
+              TextField(controller: emCtrl, keyboardType: TextInputType.emailAddress, decoration: _inputDeco('الايميل *')),
+              const SizedBox(height: 8),
+              TextField(controller: phCtrl, keyboardType: TextInputType.phone, decoration: _inputDeco('رقم الهاتف *')),
+              const SizedBox(height: 12),
+              ElevatedButton(
+                onPressed: () {
+                  if (fnCtrl.text.trim().isEmpty || lnCtrl.text.trim().isEmpty || !emCtrl.text.contains('@') || phCtrl.text.trim().isEmpty) {
+                    ScaffoldMessenger.of(ctx).showSnackBar(const SnackBar(content: Text('يرجى تعبئة الاسم الاول واللقب والايميل ورقم الهاتف.')));
+                    return;
+                  }
+                  Navigator.of(ctx).pop();
+                  _enterMenu(guest: false, account: emCtrl.text.trim());
+                },
+                style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF2E8B57), foregroundColor: Colors.white),
+                child: const Text('✓ تأكيد إنشاء الحساب', style: TextStyle(fontWeight: FontWeight.w800)),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -364,39 +465,43 @@ class _SamAuthGateScreenState extends State<SamAuthGateScreen> {
           textDirection: TextDirection.rtl,
           child: Padding(
             padding: EdgeInsets.fromLTRB(16, 16, 16, MediaQuery.of(sCtx).viewInsets.bottom + 20),
-            child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              const Text('إعادة كلمة السر عبر OTP', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: Color(0xFF0D3B46))),
-              const SizedBox(height: 10),
-              TextField(controller: mailCtrl, decoration: _inputDeco('البريد الإلكتروني *')),
-              const SizedBox(height: 8),
-              ElevatedButton(
-                onPressed: () {
-                  if (!mailCtrl.text.contains('@')) return;
-                  generatedOtp = (100000 + (DateTime.now().millisecondsSinceEpoch % 900000)).toString();
-                  setSheet(() => sent = true);
-                  ScaffoldMessenger.of(sCtx).showSnackBar(SnackBar(content: Text('تم إرسال OTP: $generatedOtp')));
-                },
-                style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF0D3B46), foregroundColor: Colors.white),
-                child: const Text('إرسال رمز OTP إلى الإيميل'),
-              ),
-              if (sent) ...[
-                const SizedBox(height: 8),
-                TextField(controller: codeCtrl, decoration: _inputDeco('أدخل رمز OTP')),
-                const SizedBox(height: 8),
-                TextField(controller: newPwdCtrl, obscureText: true, decoration: _inputDeco('كلمة السر الجديدة')),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const Text('إعادة كلمة السر عبر OTP', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: Color(0xFF0D3B46))),
                 const SizedBox(height: 10),
+                TextField(controller: mailCtrl, decoration: _inputDeco('البريد الإلكتروني *')),
+                const SizedBox(height: 8),
                 ElevatedButton(
                   onPressed: () {
-                    if (codeCtrl.text.trim() != generatedOtp || newPwdCtrl.text.length < 4) return;
-                    _passCtrl.text = newPwdCtrl.text;
-                    Navigator.of(sCtx).pop();
-                    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('✓ تم تحديث كلمة السر.')));
+                    if (!mailCtrl.text.contains('@')) return;
+                    generatedOtp = (100000 + (DateTime.now().millisecondsSinceEpoch % 900000)).toString();
+                    setSheet(() => sent = true);
+                    ScaffoldMessenger.of(sCtx).showSnackBar(SnackBar(content: Text('تم إرسال OTP: $generatedOtp')));
                   },
-                  style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF2E8B57), foregroundColor: Colors.white),
-                  child: const Text('تأكيد OTP وتحديث كلمة السر'),
+                  style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF0D3B46), foregroundColor: Colors.white),
+                  child: const Text('إرسال رمز OTP إلى الإيميل'),
                 ),
+                if (sent) ...[
+                  const SizedBox(height: 8),
+                  TextField(controller: codeCtrl, decoration: _inputDeco('أدخل رمز OTP')),
+                  const SizedBox(height: 8),
+                  TextField(controller: newPwdCtrl, obscureText: true, decoration: _inputDeco('كلمة السر الجديدة')),
+                  const SizedBox(height: 10),
+                  ElevatedButton(
+                    onPressed: () {
+                      if (codeCtrl.text.trim() != generatedOtp || newPwdCtrl.text.length < 4) return;
+                      _passCtrl.text = newPwdCtrl.text;
+                      Navigator.of(sCtx).pop();
+                      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('✓ تم تحديث كلمة السر.')));
+                    },
+                    style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF2E8B57), foregroundColor: Colors.white),
+                    child: const Text('تأكيد OTP وتحديث كلمة السر'),
+                  ),
+                ],
               ],
-            ]),
+            ),
           ),
         ),
       ),
@@ -406,55 +511,81 @@ class _SamAuthGateScreenState extends State<SamAuthGateScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(backgroundColor: const Color(0xFF0D3B46), foregroundColor: Colors.white, centerTitle: true, title: const Text('تسجيل الدخول — Sam Energy V8.54 Test', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15))),
-      body: ListView(padding: const EdgeInsets.all(16), children: [
-        Container(
-          padding: const EdgeInsets.all(16),
-          margin: const EdgeInsets.only(bottom: 14),
-          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18), border: Border.all(color: const Color(0xFFD2DFE3))),
-          child: const Row(
+      appBar: AppBar(
+        backgroundColor: const Color(0xFF0D3B46),
+        foregroundColor: Colors.white,
+        centerTitle: true,
+        title: const Text('تسجيل الدخول — Sam Energy V8.54 Test', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Container(
+            padding: const EdgeInsets.all(16),
+            margin: const EdgeInsets.only(bottom: 14),
+            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18), border: Border.all(color: const Color(0xFFD2DFE3))),
+            child: const Row(
+              children: [
+                SamBrandLogo(size: 56),
+                SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('حاسبه المنظومة الشمسية سام انرجي', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: Color(0xFF0D3B46))),
+                      SizedBox(height: 3),
+                      Text('Sam Energy • V8.54 Test', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: Color(0xFF2E8B57))),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          _sectionCard(
+            title: 'بيانات الدخول',
             children: [
-              SamBrandLogo(size: 56),
-              SizedBox(width: 12),
-              Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('حاسبه المنظومة الشمسية سام انرجي', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: Color(0xFF0D3B46))),
-                SizedBox(height: 3),
-                Text('Sam Energy • V8.54 Test', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: Color(0xFF2E8B57))),
-              ])),
+              TextField(controller: _accCtrl, decoration: _inputDeco('البريد الإلكتروني / رمز المستخدم')),
+              const SizedBox(height: 10),
+              Row(
+                children: [
+                  Expanded(child: TextField(controller: _passCtrl, obscureText: _obscure, decoration: _inputDeco('كلمة السر'))),
+                  IconButton(onPressed: () => setState(() => _obscure = !_obscure), icon: Icon(_obscure ? Icons.visibility : Icons.visibility_off)),
+                ],
+              ),
+              Align(alignment: Alignment.centerRight, child: TextButton(onPressed: _openOtpSheet, child: const Text('نسيت كلمة السر ؟', style: TextStyle(fontWeight: FontWeight.w800)))),
+              if (_err != null) Text(_err!, style: const TextStyle(color: Colors.red, fontWeight: FontWeight.w700)),
+              ElevatedButton(
+                onPressed: () {
+                  if (_accCtrl.text.trim().isEmpty || _passCtrl.text.isEmpty) {
+                    setState(() => _err = 'يرجى إدخال البريد الإلكتروني وكلمة السر.');
+                    return;
+                  }
+                  _enterMenu(guest: false, account: _accCtrl.text.trim());
+                },
+                style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF0D3B46), foregroundColor: Colors.white, padding: const EdgeInsets.symmetric(vertical: 12)),
+                child: const Text('تسجيل الدخول', style: TextStyle(fontWeight: FontWeight.w800)),
+              ),
+              const SizedBox(height: 8),
+              ElevatedButton(
+                onPressed: () => _enterMenu(guest: true, account: 'guest'),
+                style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF2E8B57), foregroundColor: Colors.white, padding: const EdgeInsets.symmetric(vertical: 12)),
+                child: const Text('دخول ك زائر', style: TextStyle(fontWeight: FontWeight.w800)),
+              ),
+              const SizedBox(height: 8),
+              OutlinedButton(
+                onPressed: _openRegisterSheet,
+                style: OutlinedButton.styleFrom(foregroundColor: const Color(0xFF0D3B46), padding: const EdgeInsets.symmetric(vertical: 10)),
+                child: const Column(
+                  children: [
+                    Text('انشاء حساب', style: TextStyle(fontWeight: FontWeight.w800)),
+                    Text('لا املك حساب', style: TextStyle(fontSize: 11, color: Colors.black54)),
+                  ],
+                ),
+              ),
             ],
           ),
-        ),
-        _sectionCard(title: 'بيانات الدخول', children: [
-          TextField(controller: _accCtrl, decoration: _inputDeco('البريد الإلكتروني / رمز المستخدم')),
-          const SizedBox(height: 10),
-          Row(children: [
-            Expanded(child: TextField(controller: _passCtrl, obscureText: _obscure, decoration: _inputDeco('كلمة السر'))),
-            IconButton(onPressed: () => setState(() => _obscure = !_obscure), icon: Icon(_obscure ? Icons.visibility : Icons.visibility_off)),
-          ]),
-          Align(alignment: Alignment.centerRight, child: TextButton(onPressed: _openOtpSheet, child: const Text('نسيت كلمة السر ؟', style: TextStyle(fontWeight: FontWeight.w800)))),
-          if (_err != null) Text(_err!, style: const TextStyle(color: Colors.red, fontWeight: FontWeight.w700)),
-          ElevatedButton(
-            onPressed: () {
-              if (_accCtrl.text.trim().isEmpty || _passCtrl.text.isEmpty) { setState(() => _err = 'يرجى إدخال البريد الإلكتروني وكلمة السر.'); return; }
-              _enterMenu(guest: false, account: _accCtrl.text.trim());
-            },
-            style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF0D3B46), foregroundColor: Colors.white, padding: const EdgeInsets.symmetric(vertical: 12)),
-            child: const Text('تسجيل الدخول', style: TextStyle(fontWeight: FontWeight.w800)),
-          ),
-          const SizedBox(height: 8),
-          ElevatedButton(
-            onPressed: () => _enterMenu(guest: true, account: 'guest'),
-            style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF2E8B57), foregroundColor: Colors.white, padding: const EdgeInsets.symmetric(vertical: 12)),
-            child: const Text('دخول ك زائر', style: TextStyle(fontWeight: FontWeight.w800)),
-          ),
-          const SizedBox(height: 8),
-          OutlinedButton(
-            onPressed: _openRegisterSheet,
-            style: OutlinedButton.styleFrom(foregroundColor: const Color(0xFF0D3B46), padding: const EdgeInsets.symmetric(vertical: 10)),
-            child: const Column(children: [Text('انشاء حساب', style: TextStyle(fontWeight: FontWeight.w800)), Text('لا املك حساب', style: TextStyle(fontSize: 11, color: Colors.black54))]),
-          ),
-        ]),
-      ]),
+        ],
+      ),
     );
   }
 }
@@ -465,7 +596,6 @@ class SamHomeMenuScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Web-style main menu cards WITHOUT cable calculator icon
     final tiles = [
       ('🏠', 'المنظومة المنزلية', 'إضافة الأدوات وحساب الألواح والإنفرتر والبطاريات', true, () => _go(context, const HomeSolarScreen())),
       ('🏭', 'المصانع والورش', 'إضافة المعدات وحساب الأحمال (HP / kW) والإنفرتر الصناعي', false, () => _go(context, const FactorySolarScreen())),
@@ -613,59 +743,147 @@ void showQuoteOrGuestPrompt(BuildContext context, VoidCallback onAllowedOpenQuot
         child: Padding(
           padding: EdgeInsets.fromLTRB(16, 16, 16, MediaQuery.of(sCtx).viewInsets.bottom + 20),
           child: SingleChildScrollView(
-            child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              const Text('فاتورة عرض السعر', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: Color(0xFF0D3B46))),
-              const SizedBox(height: 10),
-              TextField(controller: phoneCtrl, keyboardType: TextInputType.phone, decoration: _inputDeco('رقم هاتف التواصل *')),
-              const SizedBox(height: 10),
-              InstantCloseDropdownField(label: 'اختر المتجر', hintText: '-- اختر المتجر --', value: chosenStore, items: SamAppState.stores.map((s) => DropdownMenuItem(value: s.name, child: Text('${s.icon} ${s.name}'))).toList(), onChanged: (v) => setSheet(() => chosenStore = v ?? chosenStore)),
-              const SizedBox(height: 10),
-              _sectionCard(title: 'ماركة المنظومة', children: [
-                InstantCloseDropdownField(label: kind == 'home' ? 'ماركة الألواح' : 'ماركة الألواح الشمسية', hintText: '-- اختر الماركة --', value: panelBrand, items: const [DropdownMenuItem(value: 'تارينا', child: Text('تارينا')), DropdownMenuItem(value: 'جينكو', child: Text('جينكو')), DropdownMenuItem(value: 'جي اي', child: Text('جي اي'))], onChanged: (v) => setSheet(() => panelBrand = v ?? panelBrand)),
-                if (kind == 'home') ...[
-                  const SizedBox(height: 8),
-                  InstantCloseDropdownField(label: 'ماركة البطارية', hintText: '-- اختر الماركة --', value: batBrand, items: const [DropdownMenuItem(value: 'ليثيوم', child: Text('ليثيوم')), DropdownMenuItem(value: 'جيل', child: Text('جيل')), DropdownMenuItem(value: 'اسيت', child: Text('اسيت'))], onChanged: (v) => setSheet(() => batBrand = v ?? batBrand)),
-                ],
-                const SizedBox(height: 8),
-                InstantCloseDropdownField(label: 'ماركة الانفرتر', hintText: '-- اختر الماركة --', value: invBrand, items: invChoices.map((b) => DropdownMenuItem(value: b, child: Text(b))).toList(), onChanged: (v) => setSheet(() => invBrand = v ?? invBrand)),
-                if (kind == 'pump') ...[
-                  const SizedBox(height: 8),
-                  InstantCloseDropdownField(label: 'ماركة الغطاس', hintText: '-- اختر الماركة --', value: pumpBrand, items: const [DropdownMenuItem(value: 'اسباني', child: Text('اسباني')), DropdownMenuItem(value: 'تركي', child: Text('تركي')), DropdownMenuItem(value: 'هندي', child: Text('هندي')), DropdownMenuItem(value: 'صيني', child: Text('صيني'))], onChanged: (v) => setSheet(() => pumpBrand = v ?? pumpBrand)),
-                  const SizedBox(height: 8),
-                  InstantCloseDropdownField(label: 'ماركة المراوح', hintText: '-- اختر الماركة --', value: impBrand, items: const [DropdownMenuItem(value: 'اسباني', child: Text('اسباني')), DropdownMenuItem(value: 'تركي', child: Text('تركي')), DropdownMenuItem(value: 'هندي', child: Text('هندي')), DropdownMenuItem(value: 'صيني', child: Text('صيني'))], onChanged: (v) => setSheet(() => impBrand = v ?? impBrand)),
-                ],
-                const SizedBox(height: 8),
-                InstantCloseDropdownField(label: 'ماركة الاسلاك', hintText: '-- اختر الماركة --', value: cableBrand, items: cableChoices.map((c) => DropdownMenuItem(value: c, child: Text(c))).toList(), onChanged: (v) => setSheet(() => cableBrand = v ?? cableBrand)),
-              ]),
-              InstantCloseDropdownField(label: 'خيار التركيب', hintText: '-- اختر --', value: installOpt, items: const [DropdownMenuItem(value: 'with_install', child: Text('مع التركيب (+12%)')), DropdownMenuItem(value: 'without_install', child: Text('بدون تركيب'))], onChanged: (v) => setSheet(() => installOpt = v ?? installOpt)),
-              const SizedBox(height: 10),
-              InstantCloseDropdownField(label: 'خيار منظومة التاريض ( الصواعق )', hintText: '-- اختر --', value: groundOpt, items: const [DropdownMenuItem(value: 'with_grounding', child: Text('مع منظومة التاريض ( الصواعق )')), DropdownMenuItem(value: 'without_grounding', child: Text('بدون منظومة التاريض ( الصواعق )'))], onChanged: (v) => setSheet(() => groundOpt = v ?? groundOpt)),
-              const SizedBox(height: 10),
-              TextField(controller: noteCtrl, maxLines: 2, decoration: _inputDeco('ملاحظة')),
-              const SizedBox(height: 12),
-              ElevatedButton(
-                onPressed: () {
-                  if (phoneCtrl.text.trim().isEmpty) { ScaffoldMessenger.of(sCtx).showSnackBar(const SnackBar(content: Text('يرجى إدخال رقم هاتف التواصل.'))); return; }
-                  final st = SamAppState.instance;
-                  st.lastClientPhone = phoneCtrl.text.trim();
-                  st.lastStoreName = chosenStore;
-                  st.lastWithInstall = installOpt == 'with_install';
-                  st.lastWithGrounding = groundOpt == 'with_grounding';
-                  st.selectedPanelBrand = panelBrand;
-                  st.selectedBatteryBrand = batBrand;
-                  st.selectedInverterBrand = invBrand;
-                  st.selectedPumpBrand = pumpBrand;
-                  st.selectedImpellerBrand = impBrand;
-                  st.selectedCableBrand = cableBrand;
-                  st.lastNote = noteCtrl.text.trim();
-                  st.buildInvoiceForCurrentStudy();
-                  Navigator.of(sCtx).pop();
-                  onAllowedOpenQuote();
-                },
-                style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFF5B014), foregroundColor: Colors.black, padding: const EdgeInsets.symmetric(vertical: 12)),
-                child: const Text('🧾 تأكيد الإرسال وعرض الفاتورة', style: TextStyle(fontWeight: FontWeight.w900)),
-              ),
-            ]),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const Text('فاتورة عرض السعر', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: Color(0xFF0D3B46))),
+                const SizedBox(height: 10),
+                TextField(controller: phoneCtrl, keyboardType: TextInputType.phone, decoration: _inputDeco('رقم هاتف التواصل *')),
+                const SizedBox(height: 10),
+                InstantCloseDropdownField(
+                  label: 'اختر المتجر',
+                  hintText: '-- اختر المتجر --',
+                  value: chosenStore,
+                  items: SamAppState.stores.map((s) => DropdownMenuItem(value: s.name, child: Text('${s.icon} ${s.name}'))).toList(),
+                  onChanged: (v) => setSheet(() => chosenStore = v ?? chosenStore),
+                ),
+                const SizedBox(height: 10),
+                _sectionCard(
+                  title: 'ماركة المنظومة',
+                  children: [
+                    InstantCloseDropdownField(
+                      label: kind == 'home' ? 'ماركة الألواح' : 'ماركة الألواح الشمسية',
+                      hintText: '-- اختر الماركة --',
+                      value: panelBrand,
+                      items: const [
+                        DropdownMenuItem(value: 'تارينا', child: Text('تارينا')),
+                        DropdownMenuItem(value: 'جينكو', child: Text('جينكو')),
+                        DropdownMenuItem(value: 'جي اي', child: Text('جي اي')),
+                      ],
+                      onChanged: (v) => setSheet(() => panelBrand = v ?? panelBrand),
+                    ),
+                    if (kind == 'home') ...[
+                      const SizedBox(height: 8),
+                      InstantCloseDropdownField(
+                        label: 'ماركة البطارية',
+                        hintText: '-- اختر الماركة --',
+                        value: batBrand,
+                        items: const [
+                          DropdownMenuItem(value: 'ليثيوم', child: Text('ليثيوم')),
+                          DropdownMenuItem(value: 'جيل', child: Text('جيل')),
+                          DropdownMenuItem(value: 'اسيت', child: Text('اسيت')),
+                        ],
+                        onChanged: (v) => setSheet(() => batBrand = v ?? batBrand),
+                      ),
+                    ],
+                    const SizedBox(height: 8),
+                    InstantCloseDropdownField(
+                      label: 'ماركة الانفرتر',
+                      hintText: '-- اختر الماركة --',
+                      value: invBrand,
+                      items: invChoices.map((b) => DropdownMenuItem(value: b, child: Text(b))).toList(),
+                      onChanged: (v) => setSheet(() => invBrand = v ?? invBrand),
+                    ),
+                    if (kind == 'pump') ...[
+                      const SizedBox(height: 8),
+                      InstantCloseDropdownField(
+                        label: 'ماركة الغطاس',
+                        hintText: '-- اختر الماركة --',
+                        value: pumpBrand,
+                        items: const [
+                          DropdownMenuItem(value: 'اسباني', child: Text('اسباني')),
+                          DropdownMenuItem(value: 'تركي', child: Text('تركي')),
+                          DropdownMenuItem(value: 'هندي', child: Text('هندي')),
+                          DropdownMenuItem(value: 'صيني', child: Text('صيني')),
+                        ],
+                        onChanged: (v) => setSheet(() => pumpBrand = v ?? pumpBrand),
+                      ),
+                      const SizedBox(height: 8),
+                      InstantCloseDropdownField(
+                        label: 'ماركة المراوح',
+                        hintText: '-- اختر الماركة --',
+                        value: impBrand,
+                        items: const [
+                          DropdownMenuItem(value: 'اسباني', child: Text('اسباني')),
+                          DropdownMenuItem(value: 'تركي', child: Text('تركي')),
+                          DropdownMenuItem(value: 'هندي', child: Text('هندي')),
+                          DropdownMenuItem(value: 'صيني', child: Text('صيني')),
+                        ],
+                        onChanged: (v) => setSheet(() => impBrand = v ?? impBrand),
+                      ),
+                    ],
+                    const SizedBox(height: 8),
+                    InstantCloseDropdownField(
+                      label: 'ماركة الاسلاك',
+                      hintText: '-- اختر الماركة --',
+                      value: cableBrand,
+                      items: cableChoices.map((c) => DropdownMenuItem(value: c, child: Text(c))).toList(),
+                      onChanged: (v) => setSheet(() => cableBrand = v ?? cableBrand),
+                    ),
+                  ],
+                ),
+                InstantCloseDropdownField(
+                  label: 'خيار التركيب',
+                  hintText: '-- اختر --',
+                  value: installOpt,
+                  items: const [
+                    DropdownMenuItem(value: 'with_install', child: Text('مع التركيب (+12%)')),
+                    DropdownMenuItem(value: 'without_install', child: Text('بدون تركيب')),
+                  ],
+                  onChanged: (v) => setSheet(() => installOpt = v ?? installOpt),
+                ),
+                const SizedBox(height: 10),
+                InstantCloseDropdownField(
+                  label: 'خيار منظومة التاريض ( الصواعق )',
+                  hintText: '-- اختر --',
+                  value: groundOpt,
+                  items: const [
+                    DropdownMenuItem(value: 'with_grounding', child: Text('مع منظومة التاريض ( الصواعق )')),
+                    DropdownMenuItem(value: 'without_grounding', child: Text('بدون منظومة التاريض ( الصواعق )')),
+                  ],
+                  onChanged: (v) => setSheet(() => groundOpt = v ?? groundOpt),
+                ),
+                const SizedBox(height: 10),
+                TextField(controller: noteCtrl, maxLines: 2, decoration: _inputDeco('ملاحظة')),
+                const SizedBox(height: 12),
+                ElevatedButton(
+                  onPressed: () {
+                    if (phoneCtrl.text.trim().isEmpty) {
+                      ScaffoldMessenger.of(sCtx).showSnackBar(const SnackBar(content: Text('يرجى إدخال رقم هاتف التواصل.')));
+                      return;
+                    }
+                    final st = SamAppState.instance;
+                    st.lastClientPhone = phoneCtrl.text.trim();
+                    st.lastStoreName = chosenStore;
+                    st.lastWithInstall = installOpt == 'with_install';
+                    st.lastWithGrounding = groundOpt == 'with_grounding';
+                    st.selectedPanelBrand = panelBrand;
+                    st.selectedBatteryBrand = batBrand;
+                    st.selectedInverterBrand = invBrand;
+                    st.selectedPumpBrand = pumpBrand;
+                    st.selectedImpellerBrand = impBrand;
+                    st.selectedCableBrand = cableBrand;
+                    st.lastNote = noteCtrl.text.trim();
+                    st.buildInvoiceForCurrentStudy();
+                    Navigator.of(sCtx).pop();
+                    onAllowedOpenQuote();
+                  },
+                  style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFF5B014), foregroundColor: Colors.black, padding: const EdgeInsets.symmetric(vertical: 12)),
+                  child: const Text('🧾 تأكيد الإرسال وعرض الفاتورة', style: TextStyle(fontWeight: FontWeight.w900)),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -750,7 +968,9 @@ class _HomeSolarScreenState extends State<HomeSolarScreen> {
     const sizes = [2.5, 4.0, 6.0, 10.0, 16.0, 25.0, 35.0, 50.0, 70.0, 95.0, 120.0];
     final rho = metal == 'copper' ? 0.0175 : 0.0283;
     final exact = (2.0 * dist * amps * rho) / ((volt * (dropPct / 100.0)).clamp(0.1, 9999.0));
-    for (final s in sizes) { if (s >= exact) return s.toInt(); }
+    for (final s in sizes) {
+      if (s >= exact) return s.toInt();
+    }
     return 120;
   }
 
@@ -793,7 +1013,7 @@ class _HomeSolarScreenState extends State<HomeSolarScreen> {
     st.calcCableMm2 = pvCab > batCab ? pvCab : batCab;
     st.calcCableMeters = (pvD + batD).ceil();
 
-    final txt = 'الأحمال: \${totalWatts.toInt()}W (\${totalWh.toInt()} Wh/يوم) | الألواح: \$panels لوح (\${pW.toInt()}W) | الإنفرتر: \$invKva kVA | البطاريات: \$batCount (\${reqBatKwh.toStringAsFixed(2)} kWh) | كابل PV \$pvCab mm² | كابل بطاريات \$batCab mm²';
+    final txt = 'الأحمال: ${totalWatts.toInt()}W (${totalWh.toInt()} Wh/يوم) | الألواح: $panels لوح (${pW.toInt()}W) | الإنفرتر: $invKva kVA | البطاريات: $batCount (${reqBatKwh.toStringAsFixed(2)} kWh) | كابل PV $pvCab mm² | كابل بطاريات $batCab mm²';
     st.lastStudySummary = txt;
     setState(() => _summary = txt);
   }
@@ -809,87 +1029,189 @@ class _HomeSolarScreenState extends State<HomeSolarScreen> {
 
     return Scaffold(
       appBar: AppBar(automaticallyImplyLeading: false, backgroundColor: const Color(0xFF0D3B46), foregroundColor: Colors.white, title: const Text('🏠 المنظومة المنزلية')),
-      bottomNavigationBar: BottomScreenActionsBar(onBack: () => Navigator.of(context).pop(), onSaveStudy: () { if (_summary == null) return; SamAppState.instance.addStudy('منزلية', 'دراسة منظومة منزلية', _summary!); ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('✓ تم حفظ الدراسة.'))); }),
-      body: ListView(padding: const EdgeInsets.all(14), children: [
-        _sectionCard(title: '1. إضافة الأدوات والأجهزة الكهربائية', children: [
-          InstantCloseDropdownField(
-            label: 'اختر الجهاز أو أداة مخصصة',
-            hintText: '-- اختر الجهاز --',
-            value: _presetDevice,
-            isRequired: false,
-            items: _devicePresets.keys.map((k) => DropdownMenuItem(value: k, child: Text(k))).toList(),
-            onChanged: (v) => setState(() {
-              _presetDevice = v;
-              final w = _devicePresets[v ?? ''] ?? 0;
-              if (w > 0) _wattsCtrl.text = w.toInt().toString();
-            }),
+      bottomNavigationBar: BottomScreenActionsBar(
+        onBack: () => Navigator.of(context).pop(),
+        onSaveStudy: () {
+          if (_summary == null) return;
+          SamAppState.instance.addStudy('منزلية', 'دراسة منظومة منزلية', _summary!);
+          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('✓ تم حفظ الدراسة.')));
+        },
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(14),
+        children: [
+          _sectionCard(
+            title: '1. إضافة الأدوات والأجهزة الكهربائية',
+            children: [
+              InstantCloseDropdownField(
+                label: 'اختر الجهاز أو أداة مخصصة',
+                hintText: '-- اختر الجهاز --',
+                value: _presetDevice,
+                isRequired: false,
+                items: _devicePresets.keys.map((k) => DropdownMenuItem(value: k, child: Text(k))).toList(),
+                onChanged: (v) => setState(() {
+                  _presetDevice = v;
+                  final w = _devicePresets[v ?? ''] ?? 0;
+                  if (w > 0) _wattsCtrl.text = w.toInt().toString();
+                }),
+              ),
+              if (_presetDevice == 'أداة مخصصة' || _presetDevice == null) ...[
+                const SizedBox(height: 8),
+                TextField(controller: _customNameCtrl, decoration: _inputDeco('اسم الأداة المخصصة')),
+              ],
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Expanded(child: TextField(controller: _qtyCtrl, keyboardType: TextInputType.number, decoration: _inputDeco('العدد'))),
+                  const SizedBox(width: 8),
+                  Expanded(child: TextField(controller: _wattsCtrl, keyboardType: TextInputType.number, decoration: _inputDeco('القدرة (واط)'))),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Expanded(child: TextField(controller: _dayHrsCtrl, keyboardType: TextInputType.number, decoration: _inputDeco('ساعات النهار'))),
+                  const SizedBox(width: 8),
+                  Expanded(child: TextField(controller: _nightHrsCtrl, keyboardType: TextInputType.number, decoration: _inputDeco('ساعات الليل'))),
+                ],
+              ),
+              const SizedBox(height: 10),
+              ElevatedButton.icon(
+                onPressed: _addAppliance,
+                icon: const Icon(Icons.add_circle_outline),
+                label: const Text('إضافة الأداة إلى الجدول', style: TextStyle(fontWeight: FontWeight.w800)),
+                style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF2E8B57), foregroundColor: Colors.white),
+              ),
+              const Divider(height: 20),
+              ...List.generate(_appliances.length, (i) {
+                final it = _appliances[i];
+                return ListTile(
+                  dense: true,
+                  contentPadding: EdgeInsets.zero,
+                  title: Text('${it.name} (×${it.qty}) — ${it.totalWatts.toInt()}W', style: const TextStyle(fontWeight: FontWeight.w800)),
+                  subtitle: Text('نهار: ${it.dayHours} س | ليل: ${it.nightHours} س | الإجمالي: ${it.totalWh.toInt()} Wh'),
+                  trailing: IconButton(icon: const Icon(Icons.delete_outline, color: Colors.red), onPressed: () => setState(() => _appliances.removeAt(i))),
+                );
+              }),
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(color: const Color(0xFFEAF7F0), borderRadius: BorderRadius.circular(10)),
+                child: Text(
+                  'إجمالي القدرة: ${sumW.toInt()} W  •  اليومي: ${sumWh.toInt()} Wh  •  الليلي: ${sumNightWh.toInt()} Wh',
+                  style: const TextStyle(fontWeight: FontWeight.w900, color: Color(0xFF0D3B46), fontSize: 12.5),
+                ),
+              ),
+            ],
           ),
-          if (_presetDevice == 'أداة مخصصة' || _presetDevice == null) ...[
-            const SizedBox(height: 8),
-            TextField(controller: _customNameCtrl, decoration: _inputDeco('اسم الأداة المخصصة')),
-          ],
-          const SizedBox(height: 8),
-          Row(children: [
-            Expanded(child: TextField(controller: _qtyCtrl, keyboardType: TextInputType.number, decoration: _inputDeco('العدد'))),
-            const SizedBox(width: 8),
-            Expanded(child: TextField(controller: _wattsCtrl, keyboardType: TextInputType.number, decoration: _inputDeco('القدرة (واط)'))),
-          ]),
-          const SizedBox(height: 8),
-          Row(children: [
-            Expanded(child: TextField(controller: _dayHrsCtrl, keyboardType: TextInputType.number, decoration: _inputDeco('ساعات النهار'))),
-            const SizedBox(width: 8),
-            Expanded(child: TextField(controller: _nightHrsCtrl, keyboardType: TextInputType.number, decoration: _inputDeco('ساعات الليل'))),
-          ]),
-          const SizedBox(height: 10),
-          ElevatedButton.icon(
-            onPressed: _addAppliance,
-            icon: const Icon(Icons.add_circle_outline),
-            label: const Text('إضافة الأداة إلى الجدول', style: TextStyle(fontWeight: FontWeight.w800)),
-            style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF2E8B57), foregroundColor: Colors.white),
+          _sectionCard(
+            title: '2. إعدادات المنظومة الشمسية والكابلات',
+            children: [
+              InstantCloseDropdownField(
+                label: 'ساعات الذروة الشمسية (PSH)',
+                hintText: '-- اختر --',
+                value: _psh,
+                hasError: _hasError && _psh == null,
+                items: const [
+                  DropdownMenuItem(value: '5.5', child: Text('5.5 ساعة')),
+                  DropdownMenuItem(value: '6.0', child: Text('6.0 ساعة')),
+                  DropdownMenuItem(value: '6.5', child: Text('6.5 ساعة')),
+                ],
+                onChanged: (v) => setState(() => _psh = v),
+              ),
+              const SizedBox(height: 10),
+              InstantCloseDropdownField(
+                label: 'نوع البطارية',
+                hintText: '-- اختر نوع البطارية --',
+                value: _bat,
+                hasError: _hasError && _bat == null,
+                items: const [
+                  DropdownMenuItem(value: 'lithium', child: Text('ليثيوم')),
+                  DropdownMenuItem(value: 'gel', child: Text('جيل')),
+                  DropdownMenuItem(value: 'acid', child: Text('اسيت')),
+                ],
+                onChanged: (v) => setState(() => _bat = v),
+              ),
+              const SizedBox(height: 10),
+              InstantCloseDropdownField(
+                label: 'فولتية النظام',
+                hintText: '-- اختر --',
+                value: _volt,
+                hasError: _hasError && _volt == null,
+                items: const [
+                  DropdownMenuItem(value: 'auto', child: Text('تلقائي (Auto)')),
+                  DropdownMenuItem(value: '24', child: Text('24 فولت')),
+                  DropdownMenuItem(value: '48', child: Text('48 فولت')),
+                ],
+                onChanged: (v) => setState(() => _volt = v),
+              ),
+              const SizedBox(height: 10),
+              InstantCloseDropdownField(
+                label: 'قدرة اللوح الشمسي',
+                hintText: '-- اختر --',
+                value: _panelW,
+                hasError: _hasError && _panelW == null,
+                items: const [
+                  DropdownMenuItem(value: '550', child: Text('550 واط')),
+                  DropdownMenuItem(value: '585', child: Text('585 واط')),
+                  DropdownMenuItem(value: '650', child: Text('650 واط')),
+                ],
+                onChanged: (v) => setState(() => _panelW = v),
+              ),
+              const SizedBox(height: 10),
+              TextField(controller: _pvDistCtrl, keyboardType: TextInputType.number, decoration: _inputDeco('مسافة الألواح للإنفرتر (متر) *', err: _hasError && _pvDistCtrl.text.trim().isEmpty)),
+              const SizedBox(height: 10),
+              InstantCloseDropdownField(
+                label: 'نوع كابل الألواح',
+                hintText: '-- اختر --',
+                value: _pvMetal,
+                hasError: _hasError && _pvMetal == null,
+                items: const [
+                  DropdownMenuItem(value: 'copper', child: Text('نحاس (Copper)')),
+                  DropdownMenuItem(value: 'aluminum', child: Text('ألمنيوم (Aluminum)')),
+                ],
+                onChanged: (v) => setState(() => _pvMetal = v),
+              ),
+              const SizedBox(height: 10),
+              TextField(controller: _batDistCtrl, keyboardType: TextInputType.number, decoration: _inputDeco('مسافة البطاريات للإنفرتر (متر) *', err: _hasError && _batDistCtrl.text.trim().isEmpty)),
+              const SizedBox(height: 10),
+              InstantCloseDropdownField(
+                label: 'نوع كابل البطاريات',
+                hintText: '-- اختر --',
+                value: _batMetal,
+                hasError: _hasError && _batMetal == null,
+                items: const [
+                  DropdownMenuItem(value: 'copper', child: Text('نحاس (Copper)')),
+                  DropdownMenuItem(value: 'aluminum', child: Text('ألمنيوم (Aluminum)')),
+                ],
+                onChanged: (v) => setState(() => _batMetal = v),
+              ),
+              const SizedBox(height: 12),
+              ElevatedButton(
+                onPressed: _calc,
+                style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF0D3B46), foregroundColor: Colors.white, padding: const EdgeInsets.symmetric(vertical: 12)),
+                child: const Text('⚡ احسب المنظومة المنزلية', style: TextStyle(fontWeight: FontWeight.w900)),
+              ),
+              if (_summary != null) ...[
+                const SizedBox(height: 12),
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(color: const Color(0xFFF8FAFC), borderRadius: BorderRadius.circular(12), border: Border.all(color: const Color(0xFF2E8B57))),
+                  child: Text(_summary!, style: const TextStyle(fontWeight: FontWeight.w800)),
+                ),
+                const SizedBox(height: 8),
+                ElevatedButton(
+                  onPressed: () => showQuoteOrGuestPrompt(
+                    context,
+                    () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SamStoreScreen(openInvoiceDirectly: true))),
+                  ),
+                  style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFF5B014), foregroundColor: Colors.black),
+                  child: const Text('فاتورة عرض السعر', style: TextStyle(fontWeight: FontWeight.w900)),
+                ),
+              ],
+            ],
           ),
-          const Divider(height: 20),
-          ...List.generate(_appliances.length, (i) {
-            final it = _appliances[i];
-            return ListTile(
-              dense: true,
-              contentPadding: EdgeInsets.zero,
-              title: Text('\${it.name} (×\${it.qty}) — \${it.totalWatts.toInt()}W', style: const TextStyle(fontWeight: FontWeight.w800)),
-              subtitle: Text('نهار: \${it.dayHours} س | ليل: \${it.nightHours} س | الإجمالي: \${it.totalWh.toInt()} Wh'),
-              trailing: IconButton(icon: const Icon(Icons.delete_outline, color: Colors.red), onPressed: () => setState(() => _appliances.removeAt(i))),
-            );
-          }),
-          Container(
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(color: const Color(0xFFEAF7F0), borderRadius: BorderRadius.circular(10)),
-            child: Text('إجمالي القدرة: \${sumW.toInt()} W  •  اليومي: \${sumWh.toInt()} Wh  •  الليلي: \${sumNightWh.toInt()} Wh', style: const TextStyle(fontWeight: FontWeight.w900, color: Color(0xFF0D3B46), fontSize: 12.5)),
-          ),
-        ]),
-        _sectionCard(title: '2. إعدادات المنظومة الشمسية والكابلات', children: [
-          InstantCloseDropdownField(label: 'ساعات الذروة الشمسية (PSH)', hintText: '-- اختر --', value: _psh, hasError: _hasError && _psh == null, items: const [DropdownMenuItem(value: '5.5', child: Text('5.5 ساعة')), DropdownMenuItem(value: '6.0', child: Text('6.0 ساعة')), DropdownMenuItem(value: '6.5', child: Text('6.5 ساعة'))], onChanged: (v) => setState(() => _psh = v)),
-          const SizedBox(height: 10),
-          InstantCloseDropdownField(label: 'نوع البطارية', hintText: '-- اختر نوع البطارية --', value: _bat, hasError: _hasError && _bat == null, items: const [DropdownMenuItem(value: 'lithium', child: Text('ليثيوم')), DropdownMenuItem(value: 'gel', child: Text('جيل')), DropdownMenuItem(value: 'acid', child: Text('اسيت'))], onChanged: (v) => setState(() => _bat = v)),
-          const SizedBox(height: 10),
-          InstantCloseDropdownField(label: 'فولتية النظام', hintText: '-- اختر --', value: _volt, hasError: _hasError && _volt == null, items: const [DropdownMenuItem(value: 'auto', child: Text('تلقائي (Auto)')), DropdownMenuItem(value: '24', child: Text('24 فولت')), DropdownMenuItem(value: '48', child: Text('48 فولت'))], onChanged: (v) => setState(() => _volt = v)),
-          const SizedBox(height: 10),
-          InstantCloseDropdownField(label: 'قدرة اللوح الشمسي', hintText: '-- اختر --', value: _panelW, hasError: _hasError && _panelW == null, items: const [DropdownMenuItem(value: '550', child: Text('550 واط')), DropdownMenuItem(value: '585', child: Text('585 واط')), DropdownMenuItem(value: '650', child: Text('650 واط'))], onChanged: (v) => setState(() => _panelW = v)),
-          const SizedBox(height: 10),
-          TextField(controller: _pvDistCtrl, keyboardType: TextInputType.number, decoration: _inputDeco('مسافة الألواح للإنفرتر (متر) *', err: _hasError && _pvDistCtrl.text.trim().isEmpty)),
-          const SizedBox(height: 10),
-          InstantCloseDropdownField(label: 'نوع كابل الألواح', hintText: '-- اختر --', value: _pvMetal, hasError: _hasError && _pvMetal == null, items: const [DropdownMenuItem(value: 'copper', child: Text('نحاس (Copper)')), DropdownMenuItem(value: 'aluminum', child: Text('ألمنيوم (Aluminum)'))], onChanged: (v) => setState(() => _pvMetal = v)),
-          const SizedBox(height: 10),
-          TextField(controller: _batDistCtrl, keyboardType: TextInputType.number, decoration: _inputDeco('مسافة البطاريات للإنفرتر (متر) *', err: _hasError && _batDistCtrl.text.trim().isEmpty)),
-          const SizedBox(height: 10),
-          InstantCloseDropdownField(label: 'نوع كابل البطاريات', hintText: '-- اختر --', value: _batMetal, hasError: _hasError && _batMetal == null, items: const [DropdownMenuItem(value: 'copper', child: Text('نحاس (Copper)')), DropdownMenuItem(value: 'aluminum', child: Text('ألمنيوم (Aluminum)'))], onChanged: (v) => setState(() => _batMetal = v)),
-          const SizedBox(height: 12),
-          ElevatedButton(onPressed: _calc, style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF0D3B46), foregroundColor: Colors.white, padding: const EdgeInsets.symmetric(vertical: 12)), child: const Text('⚡ احسب المنظومة المنزلية', style: TextStyle(fontWeight: FontWeight.w900))),
-          if (_summary != null) ...[
-            const SizedBox(height: 12),
-            Container(padding: const EdgeInsets.all(12), decoration: BoxDecoration(color: const Color(0xFFF8FAFC), borderRadius: BorderRadius.circular(12), border: Border.all(color: const Color(0xFF2E8B57))), child: Text(_summary!, style: const TextStyle(fontWeight: FontWeight.w800))),
-            const SizedBox(height: 8),
-            ElevatedButton(onPressed: () => showQuoteOrGuestPrompt(context, () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SamStoreScreen(openInvoiceDirectly: true)))), style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFF5B014), foregroundColor: Colors.black), child: const Text('فاتورة عرض السعر', style: TextStyle(fontWeight: FontWeight.w900))),
-          ],
-        ]),
-      ]),
+        ],
+      ),
     );
   }
 }
@@ -922,7 +1244,7 @@ class _FactorySolarScreenState extends State<FactorySolarScreen> {
     st.calcInverterKva = invKva;
     st.calcCableMeters = dist.ceil();
     st.calcCableMm2 = (kw >= 25 ? 35 : (kw >= 12 ? 16 : 10));
-    final txt = 'صناعية: إنفرتر \$invKva kVA | الألواح: \$panels لوح (\${_panelW}W) | كابل \$_metal (\$dist م)';
+    final txt = 'صناعية: إنفرتر $invKva kVA | الألواح: $panels لوح (${_panelW}W) | كابل $_metal ($dist م)';
     st.lastStudySummary = txt;
     setState(() => _res = txt);
   }
@@ -931,32 +1253,94 @@ class _FactorySolarScreenState extends State<FactorySolarScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(automaticallyImplyLeading: false, backgroundColor: const Color(0xFF0D3B46), foregroundColor: Colors.white, title: const Text('🏭 المصانع والورش')),
-      bottomNavigationBar: BottomScreenActionsBar(onBack: () => Navigator.of(context).pop(), onSaveStudy: () { if (_res.isEmpty) return; SamAppState.instance.addStudy('صناعية', 'دراسة مصنع / ورشة', _res); ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('✓ تم حفظ الدراسة.'))); }),
-      body: ListView(padding: const EdgeInsets.all(14), children: [
-        _sectionCard(title: 'إعدادات المنشأة الصناعية', children: [
-          InstantCloseDropdownField(label: 'نظام التغذية', hintText: '-- اختر --', value: _phase, items: const [DropdownMenuItem(value: '3', child: Text('ثلاثي الطور (3-Phase 380V)')), DropdownMenuItem(value: '1', child: Text('أحادي الطور (1-Phase 220V)'))], onChanged: (v) => setState(() => _phase = v)),
-          const SizedBox(height: 8),
-          InstantCloseDropdownField(label: 'ساعات الذروة (PSH)', hintText: '-- اختر --', value: _psh, items: const [DropdownMenuItem(value: '5.5', child: Text('5.5 ساعة')), DropdownMenuItem(value: '6.0', child: Text('6.0 ساعة')), DropdownMenuItem(value: '6.5', child: Text('6.5 ساعة'))], onChanged: (v) => setState(() => _psh = v)),
-          const SizedBox(height: 8),
-          InstantCloseDropdownField(label: 'قدرة اللوح الشمسي', hintText: '-- اختر --', value: _panelW, items: const [DropdownMenuItem(value: '550', child: Text('550 واط')), DropdownMenuItem(value: '585', child: Text('585 واط')), DropdownMenuItem(value: '650', child: Text('650 واط'))], onChanged: (v) => setState(() => _panelW = v)),
-          const SizedBox(height: 8),
-          InstantCloseDropdownField(label: 'نوع كابل التغذية', hintText: '-- اختر --', value: _metal, items: const [DropdownMenuItem(value: 'copper', child: Text('نحاس (Copper)')), DropdownMenuItem(value: 'aluminum', child: Text('ألمنيوم (Aluminum)'))], onChanged: (v) => setState(() => _metal = v)),
-          const SizedBox(height: 8),
-          TextField(controller: _distCtrl, keyboardType: TextInputType.number, decoration: _inputDeco('مسافة الكابل (متر) *')),
-          const SizedBox(height: 8),
-          TextField(controller: _hpCtrl, keyboardType: TextInputType.number, decoration: _inputDeco('إجمالي قدرة المحركات (HP) *')),
-          const SizedBox(height: 8),
-          TextField(controller: _hrsCtrl, keyboardType: TextInputType.number, decoration: _inputDeco('ساعات التشغيل اليومية *')),
-          const SizedBox(height: 12),
-          ElevatedButton(onPressed: _calc, style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF0D3B46), foregroundColor: Colors.white), child: const Text('🏭 احسب المنظومة الصناعية')),
-          if (_res.isNotEmpty) ...[
-            const SizedBox(height: 10),
-            Text(_res, style: const TextStyle(fontWeight: FontWeight.w800)),
-            const SizedBox(height: 8),
-            ElevatedButton(onPressed: () => showQuoteOrGuestPrompt(context, () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SamStoreScreen(openInvoiceDirectly: true)))), style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFF5B014), foregroundColor: Colors.black), child: const Text('فاتورة عرض السعر', style: TextStyle(fontWeight: FontWeight.w900))),
-          ],
-        ]),
-      ]),
+      bottomNavigationBar: BottomScreenActionsBar(
+        onBack: () => Navigator.of(context).pop(),
+        onSaveStudy: () {
+          if (_res.isEmpty) return;
+          SamAppState.instance.addStudy('صناعية', 'دراسة مصنع / ورشة', _res);
+          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('✓ تم حفظ الدراسة.')));
+        },
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(14),
+        children: [
+          _sectionCard(
+            title: 'إعدادات المنشأة الصناعية',
+            children: [
+              InstantCloseDropdownField(
+                label: 'نظام التغذية',
+                hintText: '-- اختر --',
+                value: _phase,
+                items: const [
+                  DropdownMenuItem(value: '3', child: Text('ثلاثي الطور (3-Phase 380V)')),
+                  DropdownMenuItem(value: '1', child: Text('أحادي الطور (1-Phase 220V)')),
+                ],
+                onChanged: (v) => setState(() => _phase = v),
+              ),
+              const SizedBox(height: 8),
+              InstantCloseDropdownField(
+                label: 'ساعات الذروة (PSH)',
+                hintText: '-- اختر --',
+                value: _psh,
+                items: const [
+                  DropdownMenuItem(value: '5.5', child: Text('5.5 ساعة')),
+                  DropdownMenuItem(value: '6.0', child: Text('6.0 ساعة')),
+                  DropdownMenuItem(value: '6.5', child: Text('6.5 ساعة')),
+                ],
+                onChanged: (v) => setState(() => _psh = v),
+              ),
+              const SizedBox(height: 8),
+              InstantCloseDropdownField(
+                label: 'قدرة اللوح الشمسي',
+                hintText: '-- اختر --',
+                value: _panelW,
+                items: const [
+                  DropdownMenuItem(value: '550', child: Text('550 واط')),
+                  DropdownMenuItem(value: '585', child: Text('585 واط')),
+                  DropdownMenuItem(value: '650', child: Text('650 واط')),
+                ],
+                onChanged: (v) => setState(() => _panelW = v),
+              ),
+              const SizedBox(height: 8),
+              InstantCloseDropdownField(
+                label: 'نوع كابل التغذية',
+                hintText: '-- اختر --',
+                value: _metal,
+                items: const [
+                  DropdownMenuItem(value: 'copper', child: Text('نحاس (Copper)')),
+                  DropdownMenuItem(value: 'aluminum', child: Text('ألمنيوم (Aluminum)')),
+                ],
+                onChanged: (v) => setState(() => _metal = v),
+              ),
+              const SizedBox(height: 8),
+              TextField(controller: _distCtrl, keyboardType: TextInputType.number, decoration: _inputDeco('مسافة الكابل (متر) *')),
+              const SizedBox(height: 8),
+              TextField(controller: _hpCtrl, keyboardType: TextInputType.number, decoration: _inputDeco('إجمالي قدرة المحركات (HP) *')),
+              const SizedBox(height: 8),
+              TextField(controller: _hrsCtrl, keyboardType: TextInputType.number, decoration: _inputDeco('ساعات التشغيل اليومية *')),
+              const SizedBox(height: 12),
+              ElevatedButton(
+                onPressed: _calc,
+                style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF0D3B46), foregroundColor: Colors.white),
+                child: const Text('🏭 احسب المنظومة الصناعية'),
+              ),
+              if (_res.isNotEmpty) ...[
+                const SizedBox(height: 10),
+                Text(_res, style: const TextStyle(fontWeight: FontWeight.w800)),
+                const SizedBox(height: 8),
+                ElevatedButton(
+                  onPressed: () => showQuoteOrGuestPrompt(
+                    context,
+                    () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SamStoreScreen(openInvoiceDirectly: true))),
+                  ),
+                  style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFF5B014), foregroundColor: Colors.black),
+                  child: const Text('فاتورة عرض السعر', style: TextStyle(fontWeight: FontWeight.w900)),
+                ),
+              ],
+            ],
+          ),
+        ],
+      ),
     );
   }
 }
@@ -976,12 +1360,15 @@ class _WaterPumpScreenState extends State<WaterPumpScreen> {
 
   void _applyAutoElevation() {
     final sLat = double.tryParse(_sLatCtrl.text.trim()), sLon = double.tryParse(_sLonCtrl.text.trim()), eLat = double.tryParse(_eLatCtrl.text.trim()), eLon = double.tryParse(_eLonCtrl.text.trim());
-    if (sLat == null || sLon == null || eLat == null || eLon == null) { setState(() => _elevNote = 'أدخل خطوط الطول والعرض للبداية والنهاية أو اكتب الارتفاع يدوياً.'); return; }
+    if (sLat == null || sLon == null || eLat == null || eLon == null) {
+      setState(() => _elevNote = 'أدخل خطوط الطول والعرض للبداية والنهاية أو اكتب الارتفاع يدوياً.');
+      return;
+    }
     final dLatM = (eLat - sLat).abs() * 111320.0, dLonM = (eLon - sLon).abs() * 111320.0;
     final distM = math.sqrt(dLatM * dLatM + dLonM * dLonM);
     final rounded = ((distM * 0.05 + 5.0) * 10).round() / 10.0;
     _tankCtrl.text = rounded.toString();
-    setState(() => _elevNote = '✓ تم تعبئة الارتفاع (\$rounded متر) ويمكنك تعديله يدوياً.');
+    setState(() => _elevNote = '✓ تم تعبئة الارتفاع ($rounded متر) ويمكنك تعديله يدوياً.');
   }
 
   void _calcPump() {
@@ -1002,7 +1389,12 @@ class _WaterPumpScreenState extends State<WaterPumpScreen> {
     final rawKw = (flowHr * tdh) / (367 * 0.62);
     const stdKw = [1.1, 1.5, 2.2, 3.0, 4.0, 5.5, 7.5, 9.2, 11.0, 15.0, 18.5, 22.0, 30.0, 37.0, 45.0];
     double pumpKw = 45.0;
-    for (final k in stdKw) { if (k >= rawKw * 0.96) { pumpKw = k; break; } }
+    for (final k in stdKw) {
+      if (k >= rawKw * 0.96) {
+        pumpKw = k;
+        break;
+      }
+    }
     final hp = (pumpKw / 0.746).toStringAsFixed(1);
     final isLarge = flowHr >= 10 || pumpKw >= 5.5 || (double.tryParse(_pipeSize!) ?? 0) >= 2;
     final impellers = ((tdh / (isLarge ? 19.5 : 10.5)).round()).clamp(1, 50);
@@ -1018,7 +1410,7 @@ class _WaterPumpScreenState extends State<WaterPumpScreen> {
     st.calcCableMeters = cabDist.ceil();
     st.calcCableMm2 = (pumpKw >= 15 ? 25 : (pumpKw >= 7.5 ? 16 : 10));
 
-    final txt = 'الغطاس: \${pumpKw.toStringAsFixed(1)} kW (\$hp HP) | المراوح: \$impellers | الاحتكاك: \${friction.toStringAsFixed(1)} م | TDH: \${tdh.toStringAsFixed(1)} م | كابل (\$cabDist م) | الألواح: \$panels لوح';
+    final txt = 'الغطاس: ${pumpKw.toStringAsFixed(1)} kW ($hp HP) | المراوح: $impellers | الاحتكاك: ${friction.toStringAsFixed(1)} م | TDH: ${tdh.toStringAsFixed(1)} م | كابل ($cabDist م) | الألواح: $panels لوح';
     st.lastStudySummary = txt;
     setState(() => _res = txt);
   }
@@ -1027,49 +1419,127 @@ class _WaterPumpScreenState extends State<WaterPumpScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(automaticallyImplyLeading: false, backgroundColor: const Color(0xFF0D3B46), foregroundColor: Colors.white, title: const Text('💧 الغطاسات ورفع المياه')),
-      bottomNavigationBar: BottomScreenActionsBar(onBack: () => Navigator.of(context).pop(), onSaveStudy: () { if (_res.isEmpty) return; SamAppState.instance.addStudy('غطاس', 'دراسة غطاس ورفع مياه', _res); ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('✓ تم حفظ الدراسة.'))); }),
-      body: ListView(padding: const EdgeInsets.all(14), children: [
-        _sectionCard(title: 'بيانات البئر والغطاس وخط الضخ', children: [
-          TextField(controller: _depthCtrl, keyboardType: TextInputType.number, decoration: _inputDeco('العمق الديناميكي (متر) *')),
-          const SizedBox(height: 8),
-          Row(children: [
-            Expanded(child: TextField(controller: _tankCtrl, keyboardType: TextInputType.number, decoration: _inputDeco('الارتفاع فوق سطح الأرض (متر) *'))),
-            const SizedBox(width: 6),
-            ElevatedButton(onPressed: () => setState(() => _showElevBox = !_showElevBox), style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFF5B014), foregroundColor: Colors.black), child: const Text('📐 حساب الارتفاع الي', style: TextStyle(fontWeight: FontWeight.w800))),
-          ]),
-          if (_showElevBox) ...[
-            const SizedBox(height: 8),
-            _sectionCard(title: 'موقع البداية والنهاية (إحداثيات أو إدخال يدوي)', children: [
-              Row(children: [Expanded(child: TextField(controller: _sLatCtrl, keyboardType: TextInputType.number, decoration: _inputDeco('بداية Lat'))), const SizedBox(width: 6), Expanded(child: TextField(controller: _sLonCtrl, keyboardType: TextInputType.number, decoration: _inputDeco('بداية Lon')))]),
-              const SizedBox(height: 6),
-              Row(children: [Expanded(child: TextField(controller: _eLatCtrl, keyboardType: TextInputType.number, decoration: _inputDeco('نهاية Lat'))), const SizedBox(width: 6), Expanded(child: TextField(controller: _eLonCtrl, keyboardType: TextInputType.number, decoration: _inputDeco('نهاية Lon')))]),
+      bottomNavigationBar: BottomScreenActionsBar(
+        onBack: () => Navigator.of(context).pop(),
+        onSaveStudy: () {
+          if (_res.isEmpty) return;
+          SamAppState.instance.addStudy('غطاس', 'دراسة غطاس ورفع مياه', _res);
+          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('✓ تم حفظ الدراسة.')));
+        },
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(14),
+        children: [
+          _sectionCard(
+            title: 'بيانات البئر والغطاس وخط الضخ',
+            children: [
+              TextField(controller: _depthCtrl, keyboardType: TextInputType.number, decoration: _inputDeco('العمق الديناميكي (متر) *')),
               const SizedBox(height: 8),
-              ElevatedButton(onPressed: _applyAutoElevation, child: const Text('✓ احتساب وتعبئة الارتفاع (متر)')),
-              if (_elevNote.isNotEmpty) Text(_elevNote, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
-            ]),
-          ],
-          const SizedBox(height: 8),
-          TextField(controller: _flowMinCtrl, keyboardType: TextInputType.number, decoration: _inputDeco('التدفق (لتر / دقيقة) *')),
-          const SizedBox(height: 8),
-          TextField(controller: _pipeLenCtrl, keyboardType: TextInputType.number, decoration: _inputDeco('طول خط الضخ (متر) *')),
-          const SizedBox(height: 8),
-          InstantCloseDropdownField(label: 'حجم خط الضخ', hintText: '-- اختر --', value: _pipeSize, items: const [DropdownMenuItem(value: '0.25', child: Text('ربع هنش — 1/4"')), DropdownMenuItem(value: '0.5', child: Text('نصف هنش — 1/2"')), DropdownMenuItem(value: '1', child: Text('1 هنش')), DropdownMenuItem(value: '2', child: Text('2 هنش')), DropdownMenuItem(value: '3', child: Text('3 هنش')), DropdownMenuItem(value: '4', child: Text('4 هنش')), DropdownMenuItem(value: '6', child: Text('6 هنش'))], onChanged: (v) => setState(() => _pipeSize = v)),
-          const SizedBox(height: 8),
-          InstantCloseDropdownField(label: 'قدرة اللوح الشمسي', hintText: '-- اختر --', value: _panelW, items: const [DropdownMenuItem(value: '550', child: Text('550 واط')), DropdownMenuItem(value: '585', child: Text('585 واط')), DropdownMenuItem(value: '650', child: Text('650 واط'))], onChanged: (v) => setState(() => _panelW = v)),
-          const SizedBox(height: 8),
-          InstantCloseDropdownField(label: 'نوع كابل الغطاس', hintText: '-- اختر --', value: _metal, items: const [DropdownMenuItem(value: 'copper', child: Text('نحاس (Copper)')), DropdownMenuItem(value: 'aluminum', child: Text('ألمنيوم (Aluminum)'))], onChanged: (v) => setState(() => _metal = v)),
-          const SizedBox(height: 8),
-          TextField(controller: _cableDistCtrl, keyboardType: TextInputType.number, decoration: _inputDeco('طول / مسافة كابل الغطاس (متر)')),
-          const SizedBox(height: 12),
-          ElevatedButton(onPressed: _calcPump, style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF0D3B46), foregroundColor: Colors.white), child: const Text('💧 احسب الغطاس والمنظومة وخط الضخ')),
-          if (_res.isNotEmpty) ...[
-            const SizedBox(height: 10),
-            Text(_res, style: const TextStyle(fontWeight: FontWeight.w800)),
-            const SizedBox(height: 8),
-            ElevatedButton(onPressed: () => showQuoteOrGuestPrompt(context, () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SamStoreScreen(openInvoiceDirectly: true)))), style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFF5B014), foregroundColor: Colors.black), child: const Text('فاتورة عرض السعر', style: TextStyle(fontWeight: FontWeight.w900))),
-          ],
-        ]),
-      ]),
+              Row(
+                children: [
+                  Expanded(child: TextField(controller: _tankCtrl, keyboardType: TextInputType.number, decoration: _inputDeco('الارتفاع فوق سطح الأرض (متر) *'))),
+                  const SizedBox(width: 6),
+                  ElevatedButton(
+                    onPressed: () => setState(() => _showElevBox = !_showElevBox),
+                    style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFF5B014), foregroundColor: Colors.black),
+                    child: const Text('📐 حساب الارتفاع الي', style: TextStyle(fontWeight: FontWeight.w800)),
+                  ),
+                ],
+              ),
+              if (_showElevBox) ...[
+                const SizedBox(height: 8),
+                _sectionCard(
+                  title: 'موقع البداية والنهاية (إحداثيات أو إدخال يدوي)',
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(child: TextField(controller: _sLatCtrl, keyboardType: TextInputType.number, decoration: _inputDeco('بداية Lat'))),
+                        const SizedBox(width: 6),
+                        Expanded(child: TextField(controller: _sLonCtrl, keyboardType: TextInputType.number, decoration: _inputDeco('بداية Lon'))),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    Row(
+                      children: [
+                        Expanded(child: TextField(controller: _eLatCtrl, keyboardType: TextInputType.number, decoration: _inputDeco('نهاية Lat'))),
+                        const SizedBox(width: 6),
+                        Expanded(child: TextField(controller: _eLonCtrl, keyboardType: TextInputType.number, decoration: _inputDeco('نهاية Lon'))),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    ElevatedButton(onPressed: _applyAutoElevation, child: const Text('✓ احتساب وتعبئة الارتفاع (متر)')),
+                    if (_elevNote.isNotEmpty) Text(_elevNote, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+                  ],
+                ),
+              ],
+              const SizedBox(height: 8),
+              TextField(controller: _flowMinCtrl, keyboardType: TextInputType.number, decoration: _inputDeco('التدفق (لتر / دقيقة) *')),
+              const SizedBox(height: 8),
+              TextField(controller: _pipeLenCtrl, keyboardType: TextInputType.number, decoration: _inputDeco('طول خط الضخ (متر) *')),
+              const SizedBox(height: 8),
+              InstantCloseDropdownField(
+                label: 'حجم خط الضخ',
+                hintText: '-- اختر --',
+                value: _pipeSize,
+                items: const [
+                  DropdownMenuItem(value: '0.25', child: Text('ربع هنش — 1/4"')),
+                  DropdownMenuItem(value: '0.5', child: Text('نصف هنش — 1/2"')),
+                  DropdownMenuItem(value: '1', child: Text('1 هنش')),
+                  DropdownMenuItem(value: '2', child: Text('2 هنش')),
+                  DropdownMenuItem(value: '3', child: Text('3 هنش')),
+                  DropdownMenuItem(value: '4', child: Text('4 هنش')),
+                  DropdownMenuItem(value: '6', child: Text('6 هنش')),
+                ],
+                onChanged: (v) => setState(() => _pipeSize = v),
+              ),
+              const SizedBox(height: 8),
+              InstantCloseDropdownField(
+                label: 'قدرة اللوح الشمسي',
+                hintText: '-- اختر --',
+                value: _panelW,
+                items: const [
+                  DropdownMenuItem(value: '550', child: Text('550 واط')),
+                  DropdownMenuItem(value: '585', child: Text('585 واط')),
+                  DropdownMenuItem(value: '650', child: Text('650 واط')),
+                ],
+                onChanged: (v) => setState(() => _panelW = v),
+              ),
+              const SizedBox(height: 8),
+              InstantCloseDropdownField(
+                label: 'نوع كابل الغطاس',
+                hintText: '-- اختر --',
+                value: _metal,
+                items: const [
+                  DropdownMenuItem(value: 'copper', child: Text('نحاس (Copper)')),
+                  DropdownMenuItem(value: 'aluminum', child: Text('ألمنيوم (Aluminum)')),
+                ],
+                onChanged: (v) => setState(() => _metal = v),
+              ),
+              const SizedBox(height: 8),
+              TextField(controller: _cableDistCtrl, keyboardType: TextInputType.number, decoration: _inputDeco('طول / مسافة كابل الغطاس (متر)')),
+              const SizedBox(height: 12),
+              ElevatedButton(
+                onPressed: _calcPump,
+                style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF0D3B46), foregroundColor: Colors.white),
+                child: const Text('💧 احسب الغطاس والمنظومة وخط الضخ'),
+              ),
+              if (_res.isNotEmpty) ...[
+                const SizedBox(height: 10),
+                Text(_res, style: const TextStyle(fontWeight: FontWeight.w800)),
+                const SizedBox(height: 8),
+                ElevatedButton(
+                  onPressed: () => showQuoteOrGuestPrompt(
+                    context,
+                    () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SamStoreScreen(openInvoiceDirectly: true))),
+                  ),
+                  style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFF5B014), foregroundColor: Colors.black),
+                  child: const Text('فاتورة عرض السعر', style: TextStyle(fontWeight: FontWeight.w900)),
+                ),
+              ],
+            ],
+          ),
+        ],
+      ),
     );
   }
 }
@@ -1097,81 +1567,129 @@ class _SamStoreScreenState extends State<SamStoreScreen> {
   Widget build(BuildContext context) {
     final st = SamAppState.instance;
     double sub = 0;
-    for (final it in st.invoiceItems) { sub += it.total; }
+    for (final it in st.invoiceItems) {
+      sub += it.total;
+    }
     final fee = st.lastWithInstall ? (sub * 0.12) : 0.0;
     final grand = sub + fee;
 
     return Scaffold(
       appBar: AppBar(automaticallyImplyLeading: false, backgroundColor: const Color(0xFF0D3B46), foregroundColor: Colors.white, title: const Text('🏪 متاجر المنظومات الشمسية')),
       bottomNavigationBar: BottomScreenActionsBar(onBack: () => Navigator.of(context).pop()),
-      body: ListView(padding: const EdgeInsets.all(14), children: [
-        _sectionCard(
-          title: 'اختر المتجر المعتمد (شبكة المتاجر)',
-          children: [
-            GridView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              itemCount: SamAppState.stores.length,
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2, mainAxisSpacing: 10, crossAxisSpacing: 10, childAspectRatio: 1.15),
-              itemBuilder: (ctx, idx) {
-                final s = SamAppState.stores[idx];
-                final selected = s.name == _store;
-                return InkWell(
-                  borderRadius: BorderRadius.circular(14),
-                  onTap: () => setState(() {
-                    _store = s.name;
-                    st.lastStoreName = _store;
-                    st.buildInvoiceForCurrentStudy();
-                  }),
-                  child: Container(
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      color: selected ? const Color(0xFFEAF7F0) : const Color(0xFFFAFBFD),
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: selected ? const Color(0xFF2E8B57) : const Color(0xFFD2DFE3), width: selected ? 2.2 : 1.2),
+      body: ListView(
+        padding: const EdgeInsets.all(14),
+        children: [
+          _sectionCard(
+            title: 'اختر المتجر المعتمد (شبكة المتاجر)',
+            children: [
+              GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: SamAppState.stores.length,
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2, mainAxisSpacing: 10, crossAxisSpacing: 10, childAspectRatio: 1.15),
+                itemBuilder: (ctx, idx) {
+                  final s = SamAppState.stores[idx];
+                  final selected = s.name == _store;
+                  return InkWell(
+                    borderRadius: BorderRadius.circular(14),
+                    onTap: () => setState(() {
+                      _store = s.name;
+                      st.lastStoreName = _store;
+                      st.buildInvoiceForCurrentStudy();
+                    }),
+                    child: Container(
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        color: selected ? const Color(0xFFEAF7F0) : const Color(0xFFFAFBFD),
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(color: selected ? const Color(0xFF2E8B57) : const Color(0xFFD2DFE3), width: selected ? 2.2 : 1.2),
+                      ),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          CircleAvatar(
+                            radius: 20,
+                            backgroundColor: s.accentColor.withOpacity(0.14),
+                            child: Text(s.icon, style: const TextStyle(fontSize: 22)),
+                          ),
+                          const SizedBox(height: 6),
+                          Text(s.name, textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w900, color: selected ? const Color(0xFF0D3B46) : const Color(0xFF1E293B))),
+                          const SizedBox(height: 2),
+                          Text(s.city, textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 9.5, fontWeight: FontWeight.w600, color: Color(0xFF64748B))),
+                        ],
+                      ),
                     ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        CircleAvatar(
-                          radius: 20,
-                          backgroundColor: s.accentColor.withOpacity(0.14),
-                          child: Text(s.icon, style: const TextStyle(fontSize: 22)),
-                        ),
-                        const SizedBox(height: 6),
-                        Text(s.name, textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w900, color: selected ? const Color(0xFF0D3B46) : const Color(0xFF1E293B))),
-                        const SizedBox(height: 2),
-                        Text(s.city, textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 9.5, fontWeight: FontWeight.w600, color: Color(0xFF64748B))),
-                      ],
-                    ),
+                  );
+                },
+              ),
+            ],
+          ),
+          _sectionCard(
+            title: 'فاتورة عرض السعر التفصيلية',
+            children: [
+              InstantCloseDropdownField(
+                label: 'المتجر المختار',
+                hintText: '-- اختر المتجر --',
+                value: _store,
+                items: SamAppState.stores.map((k) => DropdownMenuItem(value: k.name, child: Text('${k.icon} ${k.name}'))).toList(),
+                onChanged: (v) => setState(() {
+                  _store = v ?? _store;
+                  st.lastStoreName = _store;
+                  st.buildInvoiceForCurrentStudy();
+                }),
+              ),
+              const SizedBox(height: 8),
+              TextField(controller: _phoneCtrl, keyboardType: TextInputType.phone, decoration: _inputDeco('رقم هاتف التواصل *')),
+              const SizedBox(height: 10),
+              ElevatedButton(
+                onPressed: () {
+                  st.lastClientPhone = _phoneCtrl.text.trim();
+                  st.buildInvoiceForCurrentStudy();
+                  setState(() => _showInv = true);
+                },
+                style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFF5B014), foregroundColor: Colors.black),
+                child: const Text('🧾 عرض الفاتورة بالتكلفة الإجمالية', style: TextStyle(fontWeight: FontWeight.w800)),
+              ),
+              if (_showInv) ...[
+                const Divider(),
+                if (st.lastStudySummary.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: Text('ملخص الدراسة: ${st.lastStudySummary}', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Color(0xFF0D3B46))),
                   ),
-                );
-              },
-            ),
-          ],
-        ),
-        _sectionCard(title: 'فاتورة عرض السعر التفصيلية', children: [
-          InstantCloseDropdownField(label: 'المتجر المختار', hintText: '-- اختر المتجر --', value: _store, items: SamAppState.stores.map((k) => DropdownMenuItem(value: k.name, child: Text('\${k.icon} \${k.name}'))).toList(), onChanged: (v) => setState(() { _store = v ?? _store; st.lastStoreName = _store; st.buildInvoiceForCurrentStudy(); })),
-          const SizedBox(height: 8),
-          TextField(controller: _phoneCtrl, keyboardType: TextInputType.phone, decoration: _inputDeco('رقم هاتف التواصل *')),
-          const SizedBox(height: 10),
-          ElevatedButton(onPressed: () { st.lastClientPhone = _phoneCtrl.text.trim(); st.buildInvoiceForCurrentStudy(); setState(() => _showInv = true); }, style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFF5B014), foregroundColor: Colors.black), child: const Text('🧾 عرض الفاتورة بالتكلفة الإجمالية', style: TextStyle(fontWeight: FontWeight.w800))),
-          if (_showInv) ...[
-            const Divider(),
-            if (st.lastStudySummary.isNotEmpty) Padding(padding: const EdgeInsets.only(bottom: 8), child: Text('ملخص الدراسة: \${st.lastStudySummary}', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Color(0xFF0D3B46)))),
-            ...st.invoiceItems.map((it) => ListTile(dense: true, title: Text(it.name, style: const TextStyle(fontWeight: FontWeight.w700)), subtitle: Text('الكمية: \${it.qty} × \\$\${it.unitPrice.toStringAsFixed(2)}'), trailing: Text('\\$\${it.total.toStringAsFixed(2)}', style: const TextStyle(fontWeight: FontWeight.w800)))),
-            if (st.lastWithInstall) Text('رسوم التركيب (12%): \\$\${fee.toStringAsFixed(2)}', style: const TextStyle(fontWeight: FontWeight.w700)),
-            Text('الإجمالي الكلي التقديري: \\$\${grand.toStringAsFixed(2)}', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: Color(0xFF0D3B46))),
-            const SizedBox(height: 8),
-            Row(children: [
-              Expanded(child: ElevatedButton(onPressed: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('🖨️ الفاتورة جاهزة للطباعة / PDF'))), child: const Text('🖨️ طباعة الفاتورة PDF'))),
-              const SizedBox(width: 8),
-              Expanded(child: ElevatedButton(onPressed: () => setState(() => _sent = true), style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF2E8B57), foregroundColor: Colors.white), child: const Text('📤 إرسال الطلب للمتجر'))),
-            ]),
-            if (_sent) Text('✓ تم إرسال الطلب إلى \$_store بنجاح.', style: const TextStyle(color: Color(0xFF2E8B57), fontWeight: FontWeight.w800)),
-          ],
-        ]),
-      ]),
+                ...st.invoiceItems.map((it) => ListTile(
+                      dense: true,
+                      title: Text(it.name, style: const TextStyle(fontWeight: FontWeight.w700)),
+                      subtitle: Text('الكمية: ${it.qty} × \$${it.unitPrice.toStringAsFixed(2)}'),
+                      trailing: Text('\$${it.total.toStringAsFixed(2)}', style: const TextStyle(fontWeight: FontWeight.w800)),
+                    )),
+                if (st.lastWithInstall) Text('رسوم التركيب (12%): \$${fee.toStringAsFixed(2)}', style: const TextStyle(fontWeight: FontWeight.w700)),
+                Text('الإجمالي الكلي التقديري: \$${grand.toStringAsFixed(2)}', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: Color(0xFF0D3B46))),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Expanded(
+                      child: ElevatedButton(
+                        onPressed: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('🖨️ الفاتورة جاهزة للطباعة / PDF'))),
+                        child: const Text('🖨️ طباعة الفاتورة PDF'),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: ElevatedButton(
+                        onPressed: () => setState(() => _sent = true),
+                        style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF2E8B57), foregroundColor: Colors.white),
+                        child: const Text('📤 إرسال الطلب للمتجر'),
+                      ),
+                    ),
+                  ],
+                ),
+                if (_sent) Text('✓ تم إرسال الطلب إلى $_store بنجاح.', style: const TextStyle(color: Color(0xFF2E8B57), fontWeight: FontWeight.w800)),
+              ],
+            ],
+          ),
+        ],
+      ),
     );
   }
 }
@@ -1198,9 +1716,9 @@ class _StudiesHistoryScreenState extends State<StudiesHistoryScreen> {
             padding: const EdgeInsets.fromLTRB(14, 10, 14, 4),
             child: Row(
               children: ['الكل', 'منزلية', 'صناعية', 'غطاس'].map((t) => Padding(
-                padding: const EdgeInsets.only(left: 8),
-                child: ChoiceChip(label: Text(t), selected: _filter == t, onSelected: (_) => setState(() => _filter = t)),
-              )).toList(),
+                    padding: const EdgeInsets.only(left: 8),
+                    child: ChoiceChip(label: Text(t), selected: _filter == t, onSelected: (_) => setState(() => _filter = t)),
+                  )).toList(),
             ),
           ),
           Expanded(
@@ -1212,7 +1730,7 @@ class _StudiesHistoryScreenState extends State<StudiesHistoryScreen> {
                     itemBuilder: (ctx, i) => Card(
                       child: ListTile(
                         title: Text(list[i].title, style: const TextStyle(fontWeight: FontWeight.w800)),
-                        subtitle: Text('\${list[i].dateStr}\n\${list[i].details}'),
+                        subtitle: Text('${list[i].dateStr}\n${list[i].details}'),
                         trailing: IconButton(
                           icon: const Icon(Icons.delete_outline, color: Colors.red),
                           onPressed: () => setState(() => SamAppState.instance.studies.remove(list[i])),
@@ -1234,31 +1752,46 @@ class SamInstructionsScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(automaticallyImplyLeading: false, backgroundColor: const Color(0xFF0D3B46), foregroundColor: Colors.white, title: const Text('📘 تعليمات')),
       bottomNavigationBar: BottomScreenActionsBar(onBack: () => Navigator.of(context).pop()),
-      body: ListView(padding: const EdgeInsets.all(14), children: [
-        _sectionCard(title: '1. مكونات النظام الشمسي', children: const [
-          Text('يتكون النظام الشمسي من الألواح الشمسية، منظم الشحن / الإنفرتر الهجين، البطاريات، وقواطع الحماية والكابلات المناسبة.'),
-          SizedBox(height: 6),
-          Text('• ساعات الذروة (PSH): تتراوح في اليمن غالباً بين 5.5 و6.5 ساعة شمسية فعالة يومياً.'),
-          Text('• البطاريات: الليثيوم تتحمل عمق تفريغ حتى 85% وعمرها أطول، بينما الجيل والأسيت عمق تفريغها 50%.'),
-        ]),
-        _sectionCard(title: '2. طريقة إضافة الأدوات والحساب', children: const [
-          Text('• ادخل إلى «المنظومة المنزلية» وأضف الأجهزة واحداً تلو الآخر مع تحديد العدد والواط وساعات التشغيل النهارية والليلية.'),
-          SizedBox(height: 4),
-          Text('• أدخل مسافات الكابلات ونوع المعدن (نحاس أو ألمنيوم) ثم اضغط زر الحساب لاستخراج الألواح والإنفرتر والبطاريات ومقاطع الأسلاك.'),
-          SizedBox(height: 4),
-          Text('• اضغط «فاتورة عرض السعر» لاختيار المتجر والماركات وعرض التكلفة التقديرية التفصيلية.'),
-        ]),
-        _sectionCard(title: '3. الغطاسات ورفع المياه', children: const [
-          Text('• يعتمد اختيار قدرة الغطاس وعدد المراوح على العمق الديناميكي للبئر، ارتفاع الخزان، طول خط الضخ، ومعدل التدفق المطلوب (لتر/دقيقة).'),
-          SizedBox(height: 4),
-          Text('• كلما زاد طول الأنبوب أو ضاق قطره زاد الفاقد بالاحتكاك (Friction) وارتفع الضاغط الكلي (TDH).'),
-        ]),
-        _sectionCard(title: '4. منظومة التاريض ( الصواعق ) والأمان', children: const [
-          Text('• تأريض هياكل الألواح والإنفرتر وتركيب مانعات الصواعق وقواطع DC/AC يحمي المنظومة من التفريغ الكهربائي وارتفاع الجهد.'),
-          SizedBox(height: 4),
-          Text('• يُنصح دائماً بالالتزام بمقاطع الكابلات المحسوبة لتقليل هبوط الجهد ومنع سخونة الأسلاك.'),
-        ]),
-      ]),
+      body: ListView(
+        padding: const EdgeInsets.all(14),
+        children: [
+          _sectionCard(
+            title: '1. مكونات النظام الشمسي',
+            children: const [
+              Text('يتكون النظام الشمسي من الألواح الشمسية، منظم الشحن / الإنفرتر الهجين، البطاريات، وقواطع الحماية والكابلات المناسبة.'),
+              SizedBox(height: 6),
+              Text('• ساعات الذروة (PSH): تتراوح في اليمن غالباً بين 5.5 و6.5 ساعة شمسية فعالة يومياً.'),
+              Text('• البطاريات: الليثيوم تتحمل عمق تفريغ حتى 85% وعمرها أطول، بينما الجيل والأسيت عمق تفريغها 50%.'),
+            ],
+          ),
+          _sectionCard(
+            title: '2. طريقة إضافة الأدوات والحساب',
+            children: const [
+              Text('• ادخل إلى «المنظومة المنزلية» وأضف الأجهزة واحداً تلو الآخر مع تحديد العدد والواط وساعات التشغيل النهارية والليلية.'),
+              SizedBox(height: 4),
+              Text('• أدخل مسافات الكابلات ونوع المعدن (نحاس أو ألمنيوم) ثم اضغط زر الحساب لاستخراج الألواح والإنفرتر والبطاريات ومقاطع الأسلاك.'),
+              SizedBox(height: 4),
+              Text('• اضغط «فاتورة عرض السعر» لاختيار المتجر والماركات وعرض التكلفة التقديرية التفصيلية.'),
+            ],
+          ),
+          _sectionCard(
+            title: '3. الغطاسات ورفع المياه',
+            children: const [
+              Text('• يعتمد اختيار قدرة الغطاس وعدد المراوح على العمق الديناميكي للبئر، ارتفاع الخزان، طول خط الضخ، ومعدل التدفق المطلوب (لتر/دقيقة).'),
+              SizedBox(height: 4),
+              Text('• كلما زاد طول الأنبوب أو ضاق قطره زاد الفاقد بالاحتكاك (Friction) وارتفع الضاغط الكلي (TDH).'),
+            ],
+          ),
+          _sectionCard(
+            title: '4. منظومة التاريض ( الصواعق ) والأمان',
+            children: const [
+              Text('• تأريض هياكل الألواح والإنفرتر وتركيب مانعات الصواعق وقواطع DC/AC يحمي المنظومة من التفريغ الكهربائي وارتفاع الجهد.'),
+              SizedBox(height: 4),
+              Text('• يُنصح دائماً بالالتزام بمقاطع الكابلات المحسوبة لتقليل هبوط الجهد ومنع سخونة الأسلاك.'),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }
@@ -1268,11 +1801,14 @@ Widget _sectionCard({required String title, required List<Widget> children}) {
     margin: const EdgeInsets.only(bottom: 12),
     padding: const EdgeInsets.all(14),
     decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(14), border: Border.all(color: const Color(0xFFD2DFE3))),
-    child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Text(title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: Color(0xFF0D3B46))),
-      const SizedBox(height: 10),
-      ...children,
-    ]),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: Color(0xFF0D3B46))),
+        const SizedBox(height: 10),
+        ...children,
+      ],
+    ),
   );
 }
 
