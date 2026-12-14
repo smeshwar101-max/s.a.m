@@ -1,1 +1,30 @@
+name: sam_energy_app
+description: حاسبة المنظومة الشمسية سام انرجي - Sam Energy Flutter App
+publish_to: 'none'
+version: 1.0.0+1
 
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  webview_flutter: ^4.7.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_launcher_icons: ^0.13.1
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/sam_energy_logo.png
+    - Sam_Web.html
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/sam_energy_logo.png"
+  adaptive_icon_background: "#ffffff"
+  adaptive_icon_foreground: "assets/images/sam_energy_logo.png"
