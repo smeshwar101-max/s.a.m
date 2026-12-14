@@ -47,7 +47,7 @@ class _HomeSolarCalcScreenState extends State<HomeSolarCalcScreen> {
     final dayCtrl = TextEditingController(text: item.dayHours.toStringAsFixed(1));
     final nightCtrl = TextEditingController(text: item.nightHours.toStringAsFixed(1));
 
-    showDialog
+    showDialog(
       context: context,
       builder: (ctx) => Directionality(
         textDirection: TextDirection.rtl,
@@ -57,36 +57,47 @@ class _HomeSolarCalcScreenState extends State<HomeSolarCalcScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                TextField(controller: nameCtrl, decoration: const InputDecoration(labelText: 'اسم الجهاز'),
+                TextField(
+                  controller: nameCtrl,
+                  textAlign: TextAlign.right,
+                  decoration: const InputDecoration(labelText: 'اسم الجهاز'),
+                ),
                 const SizedBox(height: 8),
                 TextField(
                   controller: wattsCtrl,
                   keyboardType: TextInputType.number,
+                  textAlign: TextAlign.right,
                   decoration: const InputDecoration(labelText: 'قدرة الجهاز (واط / W)'),
                 ),
                 const SizedBox(height: 8),
                 TextField(
                   controller: countCtrl,
                   keyboardType: TextInputType.number,
+                  textAlign: TextAlign.right,
                   decoration: const InputDecoration(labelText: 'العدد'),
                 ),
                 const SizedBox(height: 8),
                 TextField(
                   controller: dayCtrl,
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                  textAlign: TextAlign.right,
                   decoration: const InputDecoration(labelText: 'ساعات التشغيل في النهار'),
                 ),
                 const SizedBox(height: 8),
                 TextField(
                   controller: nightCtrl,
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                  textAlign: TextAlign.right,
                   decoration: const InputDecoration(labelText: 'ساعات التشغيل في الليل'),
                 ),
               ],
-                  textAlign: TextAlign.right),
+            ),
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('إلغاء')),
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('إلغاء'),
+            ),
             FilledButton(
               onPressed: () {
                 setState(() {
@@ -201,34 +212,47 @@ class _HomeSolarCalcScreenState extends State<HomeSolarCalcScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                TextField(controller: nameCtrl,
+                TextField(
+                  controller: nameCtrl,
+                  textAlign: TextAlign.right,
                   decoration: const InputDecoration(labelText: 'اسم الجهاز', hintText: 'مثال: مكيف إنفرتر'),
-                  textAlign: TextAlign.right),
+                ),
                 const SizedBox(height: 8),
-                TextField(controller: wattsCtrl,
+                TextField(
+                  controller: wattsCtrl,
                   keyboardType: TextInputType.number,
+                  textAlign: TextAlign.right,
                   decoration: const InputDecoration(labelText: 'القدرة (واط / W)', hintText: 'مثال: 1200'),
-                  textAlign: TextAlign.right),
+                ),
                 const SizedBox(height: 8),
-                TextField(controller: countCtrl,
+                TextField(
+                  controller: countCtrl,
                   keyboardType: TextInputType.number,
+                  textAlign: TextAlign.right,
                   decoration: const InputDecoration(labelText: 'العدد', hintText: 'مثال: 1'),
-                  textAlign: TextAlign.right),
+                ),
                 const SizedBox(height: 8),
-                TextField(controller: dayCtrl,
+                TextField(
+                  controller: dayCtrl,
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                  textAlign: TextAlign.right,
                   decoration: const InputDecoration(labelText: 'ساعات النهار', hintText: 'مثال: 4'),
-                  textAlign: TextAlign.right),
+                ),
                 const SizedBox(height: 8),
-                TextField(controller: nightCtrl,
+                TextField(
+                  controller: nightCtrl,
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                  textAlign: TextAlign.right,
                   decoration: const InputDecoration(labelText: 'ساعات الليل', hintText: 'مثال: 4'),
-                  textAlign: TextAlign.right),
+                ),
               ],
             ),
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('إلغاء')),
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('إلغاء'),
+            ),
             FilledButton(
               onPressed: () {
                 final w = double.tryParse(wattsCtrl.text.trim()) ?? 0;
@@ -331,27 +355,30 @@ class _HomeSolarCalcScreenState extends State<HomeSolarCalcScreen> {
                   DropdownButtonFormField<double>(
                     value: _psh,
                     hint: const Text('اختر ساعات الذروة الشمسية (PSH)'),
+                    alignment: AlignmentDirectional.centerStart,
                     decoration: const InputDecoration(labelText: 'ساعات الذروة الشمسية (PSH)', border: OutlineInputBorder()),
                     items: const [5.0, 5.5, 6.0, 6.5]
                         .map((v) => DropdownMenuItem(value: v, child: Text('$v ساعات ذروة')))
                         .toList(),
                     onChanged: (v) => setState(() => _psh = v),
-                    alignment: AlignmentDirectional.centerStart,),
+                  ),
                   const SizedBox(height: 10),
                   DropdownButtonFormField<String>(
                     value: _batteryType,
                     hint: const Text('اختر نوع البطارية'),
+                    alignment: AlignmentDirectional.centerStart,
                     decoration: const InputDecoration(labelText: 'نوع البطارية', border: OutlineInputBorder()),
                     items: const [
                       DropdownMenuItem(value: 'lithium', child: Text('ليثيوم (DoD 85%)')),
                       DropdownMenuItem(value: 'gel', child: Text('جيل / أنبوبية (DoD 50%)')),
                     ],
                     onChanged: (v) => setState(() => _batteryType = v),
-                    alignment: AlignmentDirectional.centerStart,),
+                  ),
                   const SizedBox(height: 10),
                   DropdownButtonFormField<String>(
                     value: _voltMode,
                     hint: const Text('اختر فولتية النظام'),
+                    alignment: AlignmentDirectional.centerStart,
                     decoration: const InputDecoration(labelText: 'فولتية النظام', border: OutlineInputBorder()),
                     items: const [
                       DropdownMenuItem(value: 'auto', child: Text('تلقائي حسب حجم الإنفرتر')),
@@ -360,26 +387,29 @@ class _HomeSolarCalcScreenState extends State<HomeSolarCalcScreen> {
                       DropdownMenuItem(value: '48', child: Text('48 فولت')),
                     ],
                     onChanged: (v) => setState(() => _voltMode = v),
-                    alignment: AlignmentDirectional.centerStart,),
+                  ),
                   const SizedBox(height: 10),
                   DropdownButtonFormField<double>(
                     value: _panelWatts,
                     hint: const Text('اختر قدرة اللوح الشمسي'),
+                    alignment: AlignmentDirectional.centerStart,
                     decoration: const InputDecoration(labelText: 'قدرة اللوح الشمسي', border: OutlineInputBorder()),
                     items: const [550.0, 585.0, 650.0]
                         .map((w) => DropdownMenuItem(value: w, child: Text('${w.toInt()} واط')))
                         .toList(),
                     onChanged: (v) => setState(() => _panelWatts = v),
-                    alignment: AlignmentDirectional.centerStart,),
+                  ),
                   const SizedBox(height: 10),
                   Row(
                     children: [
                       Expanded(
                         flex: 3,
-                        child: TextField(controller: _pvDistCtrl,
+                        child: TextField(
+                          controller: _pvDistCtrl,
                           keyboardType: TextInputType.number,
+                          textAlign: TextAlign.right,
                           decoration: const InputDecoration(labelText: 'مسافة الألواح (متر)', border: OutlineInputBorder()),
-                  textAlign: TextAlign.right),
+                        ),
                       ),
                       const SizedBox(width: 8),
                       Expanded(
@@ -387,13 +417,14 @@ class _HomeSolarCalcScreenState extends State<HomeSolarCalcScreen> {
                         child: DropdownButtonFormField<bool>(
                           value: _pvCopper,
                           hint: const Text('النوع'),
+                          alignment: AlignmentDirectional.centerStart,
                           decoration: const InputDecoration(labelText: 'كابل PV', border: OutlineInputBorder()),
                           items: const [
                             DropdownMenuItem(value: true, child: Text('نحاس')),
                             DropdownMenuItem(value: false, child: Text('ألمنيوم')),
                           ],
                           onChanged: (v) => setState(() => _pvCopper = v),
-                    alignment: AlignmentDirectional.centerStart,),
+                        ),
                       ),
                     ],
                   ),
@@ -402,10 +433,12 @@ class _HomeSolarCalcScreenState extends State<HomeSolarCalcScreen> {
                     children: [
                       Expanded(
                         flex: 3,
-                        child: TextField(controller: _batDistCtrl,
+                        child: TextField(
+                          controller: _batDistCtrl,
                           keyboardType: TextInputType.number,
+                          textAlign: TextAlign.right,
                           decoration: const InputDecoration(labelText: 'مسافة البطاريات (متر)', border: OutlineInputBorder()),
-                  textAlign: TextAlign.right),
+                        ),
                       ),
                       const SizedBox(width: 8),
                       Expanded(
@@ -413,13 +446,14 @@ class _HomeSolarCalcScreenState extends State<HomeSolarCalcScreen> {
                         child: DropdownButtonFormField<bool>(
                           value: _batCopper,
                           hint: const Text('النوع'),
+                          alignment: AlignmentDirectional.centerStart,
                           decoration: const InputDecoration(labelText: 'كابل البطارية', border: OutlineInputBorder()),
                           items: const [
                             DropdownMenuItem(value: true, child: Text('نحاس')),
                             DropdownMenuItem(value: false, child: Text('ألمنيوم')),
                           ],
                           onChanged: (v) => setState(() => _batCopper = v),
-                    alignment: AlignmentDirectional.centerStart,),
+                        ),
                       ),
                     ],
                   ),
