@@ -85,8 +85,7 @@ class _FactorySolarCalcScreenState extends State<FactorySolarCalcScreen> {
               padding: const EdgeInsets.all(14),
               child: Column(
                 children: [
-                  DropdownButtonFormField<bool>(
-                    value: _threePhase,
+                  DropdownButtonFormField<bool>(value: _threePhase,
                     hint: const Text('اختر نظام التغذية'),
                     decoration: const InputDecoration(labelText: 'نظام التغذية الكهربائية', border: OutlineInputBorder()),
                     items: const [
@@ -94,30 +93,30 @@ class _FactorySolarCalcScreenState extends State<FactorySolarCalcScreen> {
                       DropdownMenuItem(value: false, child: Text('أحادي الطور (1-Phase 220V)')),
                     ],
                     onChanged: (v) => setState(() => _threePhase = v),
+                  isExpanded: true,
                     alignment: AlignmentDirectional.centerStart,),
                   const SizedBox(height: 8),
-                  DropdownButtonFormField<double>(
-                    value: _psh,
+                  DropdownButtonFormField<double>(value: _psh,
                     hint: const Text('اختر ساعات الذروة'),
                     decoration: const InputDecoration(labelText: 'ساعات الذروة الشمسية (PSH)', border: OutlineInputBorder()),
                     items: const [5.5, 6.0, 6.5]
                         .map((v) => DropdownMenuItem(value: v, child: Text('$v ساعات ذروة')))
                         .toList(),
                     onChanged: (v) => setState(() => _psh = v),
+                  isExpanded: true,
                     alignment: AlignmentDirectional.centerStart,),
                   const SizedBox(height: 8),
-                  DropdownButtonFormField<double>(
-                    value: _panelWatts,
+                  DropdownButtonFormField<double>(value: _panelWatts,
                     hint: const Text('اختر قدرة اللوح'),
                     decoration: const InputDecoration(labelText: 'قدرة اللوح الشمسي', border: OutlineInputBorder()),
                     items: const [550.0, 585.0, 650.0]
                         .map((w) => DropdownMenuItem(value: w, child: Text('${w.toInt()} واط')))
                         .toList(),
                     onChanged: (v) => setState(() => _panelWatts = v),
+                  isExpanded: true,
                     alignment: AlignmentDirectional.centerStart,),
                   const SizedBox(height: 8),
-                  DropdownButtonFormField<bool>(
-                    value: _copper,
+                  DropdownButtonFormField<bool>(value: _copper,
                     hint: const Text('اختر نوع الكابل'),
                     decoration: const InputDecoration(labelText: 'نوع كابل التغذية', border: OutlineInputBorder()),
                     items: const [
@@ -125,22 +124,26 @@ class _FactorySolarCalcScreenState extends State<FactorySolarCalcScreen> {
                       DropdownMenuItem(value: false, child: Text('ألمنيوم (Aluminum)')),
                     ],
                     onChanged: (v) => setState(() => _copper = v),
+                  isExpanded: true,
                     alignment: AlignmentDirectional.centerStart,),
                   const SizedBox(height: 8),
                   TextField(controller: _hpCtrl,
                     keyboardType: TextInputType.number,
                     decoration: const InputDecoration(labelText: 'إجمالي قدرة المحركات (HP)'),
-                  textAlign: TextAlign.right),
+                  textDirection: TextDirection.rtl,
+                  textAlign: TextAlign.right,),
                   const SizedBox(height: 8),
                   TextField(controller: _hrsCtrl,
                     keyboardType: TextInputType.number,
                     decoration: const InputDecoration(labelText: 'ساعات التشغيل اليومية'),
-                  textAlign: TextAlign.right),
+                  textDirection: TextDirection.rtl,
+                  textAlign: TextAlign.right,),
                   const SizedBox(height: 8),
                   TextField(controller: _distCtrl,
                     keyboardType: TextInputType.number,
                     decoration: const InputDecoration(labelText: 'مسافة الكابل (متر)'),
-                  textAlign: TextAlign.right),
+                  textDirection: TextDirection.rtl,
+                  textAlign: TextAlign.right,),
                   const SizedBox(height: 12),
                   SizedBox(
                     width: double.infinity,

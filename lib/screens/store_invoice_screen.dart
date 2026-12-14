@@ -131,58 +131,60 @@ class _StoreInvoiceScreenState extends State<StoreInvoiceScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  DropdownButtonFormField<String>(
-                    value: _selectedStore,
+                  DropdownButtonFormField<String>(value: _selectedStore,
                     decoration: const InputDecoration(labelText: 'اختر المتجر المعتمد'),
                     items: stores.map((s) => DropdownMenuItem(value: s, child: Text(s))).toList(),
                     onChanged: (v) => setState(() => _selectedStore = v ?? stores.first),
+                  isExpanded: true,
                     alignment: AlignmentDirectional.centerStart,),
                   const SizedBox(height: 8),
                   TextField(controller: _rateCtrl,
                     keyboardType: TextInputType.number,
                     onChanged: (_) => setState(() {}),
                     decoration: const InputDecoration(labelText: 'سعر الصرف (ريال يمني لكل 1 دولار)'),
-                  textAlign: TextAlign.right),
+                  textDirection: TextDirection.rtl,
+                  textAlign: TextAlign.right,),
                   const SizedBox(height: 8),
                   TextField(controller: _phoneCtrl,
                     keyboardType: TextInputType.phone,
                     maxLength: 9,
                     decoration: const InputDecoration(labelText: 'رقم هاتف التواصل (9 أرقام)'),
-                  textAlign: TextAlign.right),
-                  DropdownButtonFormField<String>(
-                    value: _panelBrand,
+                  textDirection: TextDirection.rtl,
+                  textAlign: TextAlign.right,),
+                  DropdownButtonFormField<String>(value: _panelBrand,
                     decoration: const InputDecoration(labelText: 'ماركة الألواح'),
                     items: const ['تارينا', 'جينكو', 'جي اي']
                         .map((b) => DropdownMenuItem(value: b, child: Text(b)))
                         .toList(),
                     onChanged: (v) => setState(() => _panelBrand = v ?? 'تارينا'),
+                  isExpanded: true,
                     alignment: AlignmentDirectional.centerStart,),
                   const SizedBox(height: 8),
-                  DropdownButtonFormField<String>(
-                    value: _batteryBrand,
+                  DropdownButtonFormField<String>(value: _batteryBrand,
                     decoration: const InputDecoration(labelText: 'ماركة البطارية'),
                     items: const ['ليثيوم', 'جيل', 'اسيت']
                         .map((b) => DropdownMenuItem(value: b, child: Text(b)))
                         .toList(),
                     onChanged: (v) => setState(() => _batteryBrand = v ?? 'ليثيوم'),
+                  isExpanded: true,
                     alignment: AlignmentDirectional.centerStart,),
                   const SizedBox(height: 8),
-                  DropdownButtonFormField<String>(
-                    value: _inverterBrand,
+                  DropdownButtonFormField<String>(value: _inverterBrand,
                     decoration: const InputDecoration(labelText: 'ماركة الإنفرتر'),
                     items: const ['Deye', 'Growatt', 'SOFAR', 'Huawei']
                         .map((b) => DropdownMenuItem(value: b, child: Text(b)))
                         .toList(),
                     onChanged: (v) => setState(() => _inverterBrand = v ?? 'Deye'),
+                  isExpanded: true,
                     alignment: AlignmentDirectional.centerStart,),
                   const SizedBox(height: 8),
-                  DropdownButtonFormField<String>(
-                    value: _cableBrand,
+                  DropdownButtonFormField<String>(value: _cableBrand,
                     decoration: const InputDecoration(labelText: 'ماركة الأسلاك'),
                     items: const ['بحرة سعودي', 'اسباني', 'ماليزي', 'صيني', 'نوكبا سعودر', 'نوكيا صيني']
                         .map((b) => DropdownMenuItem(value: b, child: Text(b)))
                         .toList(),
                     onChanged: (v) => setState(() => _cableBrand = v ?? 'بحرة سعودي'),
+                  isExpanded: true,
                     alignment: AlignmentDirectional.centerStart,),
                   SwitchListTile(
                     title: Text('شامل التركيب والتشغيل (+${samPrefs.installRatePct.toStringAsFixed(0)}%)'),

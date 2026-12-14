@@ -123,19 +123,22 @@ class _PumpSolarCalcScreenState extends State<PumpSolarCalcScreen> {
               child: Column(
                 children: [
                   TextField(controller: _depthCtrl, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'العمق الديناميكي للماء (متر)'),
-                  textAlign: TextAlign.right),
+                  textDirection: TextDirection.rtl,
+                  textAlign: TextAlign.right,),
                   const SizedBox(height: 8),
                   TextField(controller: _tankCtrl, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'الارتفاع فوق سطح الأرض (متر)'),
-                  textAlign: TextAlign.right),
+                  textDirection: TextDirection.rtl,
+                  textAlign: TextAlign.right,),
                   const SizedBox(height: 8),
                   TextField(controller: _flowCtrl, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'كمية الماء (لتر / دقيقة)'),
-                  textAlign: TextAlign.right),
+                  textDirection: TextDirection.rtl,
+                  textAlign: TextAlign.right,),
                   const SizedBox(height: 8),
                   TextField(controller: _pipeLenCtrl, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'طول خط الضخ (متر)'),
-                  textAlign: TextAlign.right),
+                  textDirection: TextDirection.rtl,
+                  textAlign: TextAlign.right,),
                   const SizedBox(height: 8),
-                  DropdownButtonFormField<String>(
-                    value: _pipeInch,
+                  DropdownButtonFormField<String>(value: _pipeInch,
                     hint: const Text('اختر حجم خط الضخ'),
                     decoration: const InputDecoration(labelText: 'حجم خط الضخ', border: OutlineInputBorder()),
                     items: const [
@@ -148,16 +151,17 @@ class _PumpSolarCalcScreenState extends State<PumpSolarCalcScreen> {
                       DropdownMenuItem(value: '6', child: Text('6 هنش')),
                     ],
                     onChanged: (v) => setState(() => _pipeInch = v),
+                  isExpanded: true,
                     alignment: AlignmentDirectional.centerStart,),
                   const SizedBox(height: 8),
-                  DropdownButtonFormField<double>(
-                    value: _panelWatts,
+                  DropdownButtonFormField<double>(value: _panelWatts,
                     hint: const Text('اختر قدرة اللوح'),
                     decoration: const InputDecoration(labelText: 'قدرة اللوح الشمسي', border: OutlineInputBorder()),
                     items: const [550.0, 585.0, 650.0]
                         .map((w) => DropdownMenuItem(value: w, child: Text('${w.toInt()} واط')))
                         .toList(),
                     onChanged: (v) => setState(() => _panelWatts = v),
+                  isExpanded: true,
                     alignment: AlignmentDirectional.centerStart,),
                   const SizedBox(height: 8),
                   Row(
@@ -166,7 +170,8 @@ class _PumpSolarCalcScreenState extends State<PumpSolarCalcScreen> {
                         child: TextField(controller: _cableDistCtrl,
                           keyboardType: TextInputType.number,
                           decoration: const InputDecoration(labelText: 'مسافة كابل الغطاس (متر)'),
-                  textAlign: TextAlign.right),
+                  textDirection: TextDirection.rtl,
+                  textAlign: TextAlign.right,),
                       ),
                       const SizedBox(width: 8),
                       DropdownButton<bool>(
