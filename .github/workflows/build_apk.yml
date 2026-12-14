@@ -14,8 +14,11 @@ jobs:
         with:
           flutter-version: '3.24.0'
           channel: 'stable'
-      - name: Ensure Android-only launcher icon config
+      - name: Ensure Android project & launcher icon config
         run: |
+          if [ ! -f "android/app/src/main/AndroidManifest.xml" ]; then
+            flutter create --platforms=android --org com.samenergy --project-name sam_energy .
+          fi
           python3 -c '
           p = "pubspec.yaml"
           txt = open(p, encoding="utf-8").read()
