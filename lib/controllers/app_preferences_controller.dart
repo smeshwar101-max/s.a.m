@@ -106,7 +106,7 @@ class AppPreferencesController extends ChangeNotifier {
 
 final AppPreferencesController samPrefs = AppPreferencesController();
 
-final AppPreferencesController samPrefs = AppPreferencesController();
+
 
 double calcStandardCableMm2({
   required double amps,
