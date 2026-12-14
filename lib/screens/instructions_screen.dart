@@ -31,13 +31,43 @@ class _InstructionsScreenState extends State<InstructionsScreen> {
       InstructionTopicItem(cat: 'connections', icon: '🌐', title: 'النظام المتصل بالشبكة (On-Grid) وصافي القياس', sub: 'آلية الربط بالشبكة العامة، Anti-islanding، صافي القياس (Net Metering)، والمزايا والتحديات.', body: 'النظام المتصل بالشبكة (On-Grid): نظام شمسي يتم ربطه مباشرة بالشبكة الكهربائية العامة. لا يحتوي هذا النظام عادة على بطاريات تخزين، بل يتم توجيه الطاقة المنتجة مباشرة إلى الشبكة مما يقلل من فاتورة الكهرباء.\nملاحظة أمان: في حالة انقطاع الكهرباء عن الشبكة يتوقف النظام عن العمل فوراً (Anti-islanding) كإجراء أمان لحماية عمال الصيانة.\nالمكونات الأساسية للنظام المتصل: يتميز ببساطته نسبياً؛ ويتكون من: الألواح الشمسية (Panels) لإنتاج الطاقة (DC)، عاكس الشبكة (Grid-Tied Inverter) الذي يحول DC إلى AC ويقوم بمطابقة تردد الشبكة وجهدها، وعداد صافي القياس (Net Meter) وهو عداد ثنائي الاتجاه يسجل الطاقة المسحوبة والمصدرة للشبكة.\nما هو صافي القياس (Net Metering)؟\nهو الآلية التي تسمح للمستخدم ببيع الطاقة الفائضة عن حاجته للشبكة والحصول على رصيد مقابلها؛ في الأساس تصبح الشبكة هي (البطارية الافتراضية) للنظام مما يلغي الحاجة للتخزين الفيزيائي للبطاريات.\n✅ المزايا: تكلفة أقل (الإلغاء الكلي لتكاليف البطاريات وصيانتها واستبدالها)، كفاءة أعلى (انتقال الطاقة مباشرة من الألواح للاستخدام أو للشبكة دون خسائر شحن/تفريغ البطارية)، وبساطة التركيب مع متطلبات صيانة أقل.\n❌ التحديات: الاعتماد على الشبكة (لا يوفر طاقة احتياطية عند انقطاع الشبكة)، والتنظيم الحكومي (يتطلب موافقة وتصاريح للربط بالشبكة العامة).'),
   ];
 
+  String _rtlAnchor(String raw) {
+    return '\u200F$raw';
+  }
+
+  List<Widget> _buildParagraphWidgets(String rawBody) {
+    final paragraphs = rawBody.split('\n');
+    return paragraphs.map((p) {
+      final cleaned = p.replaceAll('&apos;', "'").trim();
+      if (cleaned.isEmpty) {
+        return const SizedBox(height: 6);
+      }
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 10),
+        child: Directionality(
+          textDirection: TextDirection.rtl,
+          child: SelectableText(
+            _rtlAnchor(cleaned),
+            textDirection: TextDirection.rtl,
+            textAlign: TextAlign.right,
+            style: const TextStyle(fontSize: 14, height: 1.75),
+          ),
+        ),
+      );
+    }).toList();
+  }
+
   @override
   Widget build(BuildContext context) {
     if (_selectedTopic != null) {
       final t = _selectedTopic!;
       return Scaffold(
         appBar: AppBar(
-          title: Text('${t.icon} ${t.title}'),
+          title: Text(
+            '${t.icon} ${t.title}',
+            textDirection: TextDirection.rtl,
+            textAlign: TextAlign.right,
+          ),
           leading: IconButton(
             icon: const Icon(Icons.arrow_forward),
             onPressed: () => setState(() => _selectedTopic = null),
@@ -47,21 +77,24 @@ class _InstructionsScreenState extends State<InstructionsScreen> {
           padding: const EdgeInsets.all(14),
           children: [
             Card(
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
               child: Padding(
                 padding: const EdgeInsets.all(14),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text(
-                      t.sub,
-                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: Color(0xFF2E8B57)),
+                    Directionality(
+                      textDirection: TextDirection.rtl,
+                      child: Text(
+                        _rtlAnchor(t.sub),
+                        textDirection: TextDirection.rtl,
+                        textAlign: TextAlign.right,
+                        style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: Color(0xFF2E8B57)),
+                      ),
                     ),
                     const Divider(height: 18),
-                    SelectableText(
-                      t.body,
-                      style: const TextStyle(fontSize: 14, height: 1.75),
-                    ),
-                    const SizedBox(height: 16),
+                    ..._buildParagraphWidgets(t.body),
+                    const SizedBox(height: 12),
                     SizedBox(
                       width: double.infinity,
                       child: OutlinedButton.icon(
@@ -115,12 +148,24 @@ class _InstructionsScreenState extends State<InstructionsScreen> {
                 final item = filtered[index];
                 return Card(
                   margin: const EdgeInsets.only(bottom: 10),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                   child: ListTile(
                     leading: CircleAvatar(
                       child: Text(item.icon, style: const TextStyle(fontSize: 18)),
                     ),
-                    title: Text(item.title, style: const TextStyle(fontWeight: FontWeight.bold)),
-                    subtitle: Text(item.sub, maxLines: 2, overflow: TextOverflow.ellipsis),
+                    title: Text(
+                      item.title,
+                      textDirection: TextDirection.rtl,
+                      textAlign: TextAlign.right,
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    subtitle: Text(
+                      _rtlAnchor(item.sub),
+                      textDirection: TextDirection.rtl,
+                      textAlign: TextAlign.right,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                     trailing: const Icon(Icons.chevron_left),
                     onTap: () => setState(() => _selectedTopic = item),
                   ),
