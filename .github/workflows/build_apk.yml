@@ -14,6 +14,14 @@ jobs:
         with:
           flutter-version: '3.24.0'
           channel: 'stable'
+      - name: Ensure Android-only launcher icon config
+        run: |
+          python3 -c '
+          p = "pubspec.yaml"
+          txt = open(p, encoding="utf-8").read()
+          txt = txt.replace("ios: true", "ios: false")
+          open(p, "w", encoding="utf-8").write(txt)
+          '
       - run: flutter pub get
       - run: dart run flutter_launcher_icons
       - run: flutter build apk --release
