@@ -57,34 +57,44 @@ class _HomeSolarCalcScreenState extends State<HomeSolarCalcScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                TextField(controller: nameCtrl
+                TextField(
+                  controller: nameCtrl,
+                  textDirection: TextDirection.rtl,
+                  textAlign: TextAlign.right,
                   decoration: const InputDecoration(labelText: 'اسم الجهاز'),
-                  textDirection: TextDirection.rtl,
-                  textAlign: TextAlign.right,),
+                ),
                 const SizedBox(height: 8),
-                TextField(controller: wattsCtrl,
-                  keyboardType: TextInputType.number
+                TextField(
+                  controller: wattsCtrl,
+                  keyboardType: TextInputType.number,
+                  textDirection: TextDirection.rtl,
+                  textAlign: TextAlign.right,
                   decoration: const InputDecoration(labelText: 'قدرة الجهاز (واط / W)'),
-                  textDirection: TextDirection.rtl,
-                  textAlign: TextAlign.right,),
+                ),
                 const SizedBox(height: 8),
-                TextField(controller: countCtrl,
-                  keyboardType: TextInputType.number
+                TextField(
+                  controller: countCtrl,
+                  keyboardType: TextInputType.number,
+                  textDirection: TextDirection.rtl,
+                  textAlign: TextAlign.right,
                   decoration: const InputDecoration(labelText: 'العدد'),
-                  textDirection: TextDirection.rtl,
-                  textAlign: TextAlign.right,),
+                ),
                 const SizedBox(height: 8),
-                TextField(controller: dayCtrl,
-                  keyboardType: const TextInputType.numberWithOptions(decimal: true)
+                TextField(
+                  controller: dayCtrl,
+                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                  textDirection: TextDirection.rtl,
+                  textAlign: TextAlign.right,
                   decoration: const InputDecoration(labelText: 'ساعات التشغيل في النهار'),
-                  textDirection: TextDirection.rtl,
-                  textAlign: TextAlign.right,),
+                ),
                 const SizedBox(height: 8),
-                TextField(controller: nightCtrl,
-                  keyboardType: const TextInputType.numberWithOptions(decimal: true)
-                  decoration: const InputDecoration(labelText: 'ساعات التشغيل في الليل'),
+                TextField(
+                  controller: nightCtrl,
+                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
                   textDirection: TextDirection.rtl,
-                  textAlign: TextAlign.right,),
+                  textAlign: TextAlign.right,
+                  decoration: const InputDecoration(labelText: 'ساعات التشغيل في الليل'),
+                ),
               ],
             ),
           ),
@@ -207,34 +217,59 @@ class _HomeSolarCalcScreenState extends State<HomeSolarCalcScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                TextField(controller: nameCtrl
-                  decoration: const InputDecoration(labelText: 'اسم الجهاز', hintText: 'مثال: مكيف إنفرتر'),
+                TextField(
+                  controller: nameCtrl,
                   textDirection: TextDirection.rtl,
-                  textAlign: TextAlign.right,),
+                  textAlign: TextAlign.right,
+                  decoration: const InputDecoration(
+                    labelText: 'اسم الجهاز',
+                    hintText: 'مثال: مكيف إنفرتر',
+                  ),
+                ),
                 const SizedBox(height: 8),
-                TextField(controller: wattsCtrl,
-                  keyboardType: TextInputType.number
-                  decoration: const InputDecoration(labelText: 'القدرة (واط / W)', hintText: 'مثال: 1200'),
+                TextField(
+                  controller: wattsCtrl,
+                  keyboardType: TextInputType.number,
                   textDirection: TextDirection.rtl,
-                  textAlign: TextAlign.right,),
+                  textAlign: TextAlign.right,
+                  decoration: const InputDecoration(
+                    labelText: 'القدرة (واط / W)',
+                    hintText: 'مثال: 1200',
+                  ),
+                ),
                 const SizedBox(height: 8),
-                TextField(controller: countCtrl,
-                  keyboardType: TextInputType.number
-                  decoration: const InputDecoration(labelText: 'العدد', hintText: 'مثال: 1'),
+                TextField(
+                  controller: countCtrl,
+                  keyboardType: TextInputType.number,
                   textDirection: TextDirection.rtl,
-                  textAlign: TextAlign.right,),
+                  textAlign: TextAlign.right,
+                  decoration: const InputDecoration(
+                    labelText: 'العدد',
+                    hintText: 'مثال: 1',
+                  ),
+                ),
                 const SizedBox(height: 8),
-                TextField(controller: dayCtrl,
-                  keyboardType: const TextInputType.numberWithOptions(decimal: true)
-                  decoration: const InputDecoration(labelText: 'ساعات النهار', hintText: 'مثال: 4'),
+                TextField(
+                  controller: dayCtrl,
+                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
                   textDirection: TextDirection.rtl,
-                  textAlign: TextAlign.right,),
+                  textAlign: TextAlign.right,
+                  decoration: const InputDecoration(
+                    labelText: 'ساعات النهار',
+                    hintText: 'مثال: 4',
+                  ),
+                ),
                 const SizedBox(height: 8),
-                TextField(controller: nightCtrl,
-                  keyboardType: const TextInputType.numberWithOptions(decimal: true)
-                  decoration: const InputDecoration(labelText: 'ساعات الليل', hintText: 'مثال: 4'),
+                TextField(
+                  controller: nightCtrl,
+                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
                   textDirection: TextDirection.rtl,
-                  textAlign: TextAlign.right,),
+                  textAlign: TextAlign.right,
+                  decoration: const InputDecoration(
+                    labelText: 'ساعات الليل',
+                    hintText: 'مثال: 4',
+                  ),
+                ),
               ],
             ),
           ),
@@ -342,30 +377,46 @@ class _HomeSolarCalcScreenState extends State<HomeSolarCalcScreen> {
                 children: [
                   const Text('إعدادات النظام والكابلات', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
                   const SizedBox(height: 12),
-                  DropdownButtonFormField<double>(value: _psh,
-                    hint: const Text('اختر ساعات الذروة الشمسية (PSH)')
-                    decoration: const InputDecoration(labelText: 'ساعات الذروة الشمسية (PSH)', border: OutlineInputBorder()),
+                  DropdownButtonFormField<double>(
+                    value: _psh,
+                    hint: const Text('اختر ساعات الذروة الشمسية (PSH)'),
+                    isExpanded: true,
+                    alignment: AlignmentDirectional.centerStart,
+                    decoration: const InputDecoration(
+                      labelText: 'ساعات الذروة الشمسية (PSH)',
+                      border: OutlineInputBorder(),
+                    ),
                     items: const [5.0, 5.5, 6.0, 6.5]
                         .map((v) => DropdownMenuItem(value: v, child: Text('$v ساعات ذروة')))
                         .toList(),
                     onChanged: (v) => setState(() => _psh = v),
-                  isExpanded: true,
-                    alignment: AlignmentDirectional.centerStart,),
+                  ),
                   const SizedBox(height: 10),
-                  DropdownButtonFormField<String>(value: _batteryType,
-                    hint: const Text('اختر نوع البطارية')
-                    decoration: const InputDecoration(labelText: 'نوع البطارية', border: OutlineInputBorder()),
+                  DropdownButtonFormField<String>(
+                    value: _batteryType,
+                    hint: const Text('اختر نوع البطارية'),
+                    isExpanded: true,
+                    alignment: AlignmentDirectional.centerStart,
+                    decoration: const InputDecoration(
+                      labelText: 'نوع البطارية',
+                      border: OutlineInputBorder(),
+                    ),
                     items: const [
                       DropdownMenuItem(value: 'lithium', child: Text('ليثيوم (DoD 85%)')),
                       DropdownMenuItem(value: 'gel', child: Text('جيل / أنبوبية (DoD 50%)')),
                     ],
                     onChanged: (v) => setState(() => _batteryType = v),
-                  isExpanded: true,
-                    alignment: AlignmentDirectional.centerStart,),
+                  ),
                   const SizedBox(height: 10),
-                  DropdownButtonFormField<String>(value: _voltMode,
-                    hint: const Text('اختر فولتية النظام')
-                    decoration: const InputDecoration(labelText: 'فولتية النظام', border: OutlineInputBorder()),
+                  DropdownButtonFormField<String>(
+                    value: _voltMode,
+                    hint: const Text('اختر فولتية النظام'),
+                    isExpanded: true,
+                    alignment: AlignmentDirectional.centerStart,
+                    decoration: const InputDecoration(
+                      labelText: 'فولتية النظام',
+                      border: OutlineInputBorder(),
+                    ),
                     items: const [
                       DropdownMenuItem(value: 'auto', child: Text('تلقائي حسب حجم الإنفرتر')),
                       DropdownMenuItem(value: '12', child: Text('12 فولت')),
@@ -373,42 +424,56 @@ class _HomeSolarCalcScreenState extends State<HomeSolarCalcScreen> {
                       DropdownMenuItem(value: '48', child: Text('48 فولت')),
                     ],
                     onChanged: (v) => setState(() => _voltMode = v),
-                  isExpanded: true,
-                    alignment: AlignmentDirectional.centerStart,),
+                  ),
                   const SizedBox(height: 10),
-                  DropdownButtonFormField<double>(value: _panelWatts,
-                    hint: const Text('اختر قدرة اللوح الشمسي')
-                    decoration: const InputDecoration(labelText: 'قدرة اللوح الشمسي', border: OutlineInputBorder()),
+                  DropdownButtonFormField<double>(
+                    value: _panelWatts,
+                    hint: const Text('اختر قدرة اللوح الشمسي'),
+                    isExpanded: true,
+                    alignment: AlignmentDirectional.centerStart,
+                    decoration: const InputDecoration(
+                      labelText: 'قدرة اللوح الشمسي',
+                      border: OutlineInputBorder(),
+                    ),
                     items: const [550.0, 585.0, 650.0]
                         .map((w) => DropdownMenuItem(value: w, child: Text('${w.toInt()} واط')))
                         .toList(),
                     onChanged: (v) => setState(() => _panelWatts = v),
-                  isExpanded: true,
-                    alignment: AlignmentDirectional.centerStart,),
+                  ),
                   const SizedBox(height: 10),
                   Row(
                     children: [
                       Expanded(
                         flex: 3,
-                        child: TextField(controller: _pvDistCtrl,
-                          keyboardType: TextInputType.number
-                          decoration: const InputDecoration(labelText: 'مسافة الألواح (متر)', border: OutlineInputBorder()),
-                  textDirection: TextDirection.rtl,
-                  textAlign: TextAlign.right,),
+                        child: TextField(
+                          controller: _pvDistCtrl,
+                          keyboardType: TextInputType.number,
+                          textDirection: TextDirection.rtl,
+                          textAlign: TextAlign.right,
+                          decoration: const InputDecoration(
+                            labelText: 'مسافة الألواح (متر)',
+                            border: OutlineInputBorder(),
+                          ),
+                        ),
                       ),
                       const SizedBox(width: 8),
                       Expanded(
                         flex: 2,
-                        child: DropdownButtonFormField<bool>(value: _pvCopper,
-                          hint: const Text('النوع')
-                          decoration: const InputDecoration(labelText: 'كابل PV', border: OutlineInputBorder()),
+                        child: DropdownButtonFormField<bool>(
+                          value: _pvCopper,
+                          hint: const Text('النوع'),
+                          isExpanded: true,
+                          alignment: AlignmentDirectional.centerStart,
+                          decoration: const InputDecoration(
+                            labelText: 'كابل PV',
+                            border: OutlineInputBorder(),
+                          ),
                           items: const [
                             DropdownMenuItem(value: true, child: Text('نحاس')),
                             DropdownMenuItem(value: false, child: Text('ألمنيوم')),
                           ],
                           onChanged: (v) => setState(() => _pvCopper = v),
-                  isExpanded: true,
-                    alignment: AlignmentDirectional.centerStart,),
+                        ),
                       ),
                     ],
                   ),
@@ -417,25 +482,35 @@ class _HomeSolarCalcScreenState extends State<HomeSolarCalcScreen> {
                     children: [
                       Expanded(
                         flex: 3,
-                        child: TextField(controller: _batDistCtrl,
-                          keyboardType: TextInputType.number
-                          decoration: const InputDecoration(labelText: 'مسافة البطاريات (متر)', border: OutlineInputBorder()),
-                  textDirection: TextDirection.rtl,
-                  textAlign: TextAlign.right,),
+                        child: TextField(
+                          controller: _batDistCtrl,
+                          keyboardType: TextInputType.number,
+                          textDirection: TextDirection.rtl,
+                          textAlign: TextAlign.right,
+                          decoration: const InputDecoration(
+                            labelText: 'مسافة البطاريات (متر)',
+                            border: OutlineInputBorder(),
+                          ),
+                        ),
                       ),
                       const SizedBox(width: 8),
                       Expanded(
                         flex: 2,
-                        child: DropdownButtonFormField<bool>(value: _batCopper,
-                          hint: const Text('النوع')
-                          decoration: const InputDecoration(labelText: 'كابل البطارية', border: OutlineInputBorder()),
+                        child: DropdownButtonFormField<bool>(
+                          value: _batCopper,
+                          hint: const Text('النوع'),
+                          isExpanded: true,
+                          alignment: AlignmentDirectional.centerStart,
+                          decoration: const InputDecoration(
+                            labelText: 'كابل البطارية',
+                            border: OutlineInputBorder(),
+                          ),
                           items: const [
                             DropdownMenuItem(value: true, child: Text('نحاس')),
                             DropdownMenuItem(value: false, child: Text('ألمنيوم')),
                           ],
                           onChanged: (v) => setState(() => _batCopper = v),
-                  isExpanded: true,
-                    alignment: AlignmentDirectional.centerStart,),
+                        ),
                       ),
                     ],
                   ),
