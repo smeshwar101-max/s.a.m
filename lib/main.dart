@@ -1,29 +1,93 @@
+import 'dart:convert';
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-void main() {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await samPrefs.loadSavedPreferences();
   runApp(const SamEnergyNativeApp());
 }
 
 class AppPreferencesController extends ChangeNotifier {
+  static const _kDarkMode = 'sam_dark_mode';
+  static const _kInstallRate = 'sam_install_rate_pct';
+  static const _kGroundingUsd = 'sam_grounding_usd';
+  static const _kStudiesJson = 'sam_saved_studies_v1';
+
   bool isDarkMode = false;
   double installRatePct = 12.0;
   double groundingUsd = 140.0;
+  final List<SavedStudyRecord> savedStudies = [];
 
-  void toggleDarkMode(bool value) {
+  Future<void> loadSavedPreferences() async {
+    final prefs = await SharedPreferences.getInstance();
+    isDarkMode = prefs.getBool(_kDarkMode) ?? false;
+    installRatePct = (prefs.getDouble(_kInstallRate) ?? 12.0).clamp(0.0, 50.0);
+    groundingUsd = (prefs.getDouble(_kGroundingUsd) ?? 140.0).clamp(0.0, 2000.0);
+
+    final rawStudies = prefs.getString(_kStudiesJson);
+    savedStudies.clear();
+    if (rawStudies != null && rawStudies.isNotEmpty) {
+      try {
+        final decoded = jsonDecode(rawStudies);
+        if (decoded is List) {
+          for (final item in decoded) {
+            if (item is Map<String, dynamic>) {
+              savedStudies.add(SavedStudyRecord.fromJson(item));
+            }
+          }
+        }
+      } catch (_) {}
+    }
+  }
+
+  Future<void> _persistStudies() async {
+    final prefs = await SharedPreferences.getInstance();
+    final encoded = jsonEncode(savedStudies.map((e) => e.toJson()).toList());
+    await prefs.setString(_kStudiesJson, encoded);
+  }
+
+  Future<void> addStudyRecord(SavedStudyRecord record) async {
+    savedStudies.insert(0, record);
+    notifyListeners();
+    await _persistStudies();
+  }
+
+  Future<void> deleteStudyAt(int index) async {
+    if (index < 0 || index >= savedStudies.length) return;
+    savedStudies.removeAt(index);
+    notifyListeners();
+    await _persistStudies();
+  }
+
+  Future<void> clearAllStudies() async {
+    savedStudies.clear();
+    notifyListeners();
+    await _persistStudies();
+  }
+
+  Future<void> toggleDarkMode(bool value) async {
     isDarkMode = value;
     notifyListeners();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_kDarkMode, isDarkMode);
   }
 
-  void setInstallRatePct(double value) {
-    installRatePct = value.clamp(0.0, 50.0);
+  Future<void> saveAll({
+    required bool darkMode,
+    required double installRate,
+    required double grounding,
+  }) async {
+    isDarkMode = darkMode;
+    installRatePct = installRate.clamp(0.0, 50.0);
+    groundingUsd = grounding.clamp(0.0, 2000.0);
     notifyListeners();
-  }
-
-  void setGroundingUsd(double value) {
-    groundingUsd = value.clamp(0.0, 2000.0);
-    notifyListeners();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_kDarkMode, isDarkMode);
+    await prefs.setDouble(_kInstallRate, installRatePct);
+    await prefs.setDouble(_kGroundingUsd, groundingUsd);
   }
 }
 
@@ -77,13 +141,33 @@ class SavedStudyRecord {
   final String category;
   final String summary;
   final String createdAt;
+  final double estUsd;
 
   const SavedStudyRecord({
     required this.title,
     required this.category,
     required this.summary,
     required this.createdAt,
+    this.estUsd = 0,
   });
+
+  Map<String, dynamic> toJson() => {
+        'title': title,
+        'category': category,
+        'summary': summary,
+        'createdAt': createdAt,
+        'estUsd': estUsd,
+      };
+
+  factory SavedStudyRecord.fromJson(Map<String, dynamic> json) {
+    return SavedStudyRecord(
+      title: (json['title'] as String?) ?? 'دراسة محفوظة',
+      category: (json['category'] as String?) ?? 'عام',
+      summary: (json['summary'] as String?) ?? '',
+      createdAt: (json['createdAt'] as String?) ?? '',
+      estUsd: (json['estUsd'] as num?)?.toDouble() ?? 0,
+    );
+  }
 }
 
 class HomeApplianceItem {
@@ -131,199 +215,230 @@ class SamHomeMenuScreen extends StatefulWidget {
 }
 
 class _SamHomeMenuScreenState extends State<SamHomeMenuScreen> {
-  final List<SavedStudyRecord> _savedStudies = [];
-  String _lastSummary = '';
-  double _lastEstimatedUsd = 0;
-
-  void _recordStudy(String category, String title, String summary, double estUsd) {
-    setState(() {
-      _lastSummary = summary;
-      _lastEstimatedUsd = estUsd;
-      _savedStudies.insert(
-        0,
-        SavedStudyRecord(
-          title: title,
-          category: category,
-          summary: summary,
-          createdAt: TimeOfDay.now().format(context),
-        ),
-      );
-    });
+  Future<void> _recordStudy(String category, String title, String summary, double estUsd) async {
+    final nowLabel = TimeOfDay.now().format(context);
+    await samPrefs.addStudyRecord(
+      SavedStudyRecord(
+        title: title,
+        category: category,
+        summary: summary,
+        createdAt: nowLabel,
+        estUsd: estUsd,
+      ),
+    );
+    if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('تم احتساب وحفظ الدراسة في سجل الدراسات')),
+      const SnackBar(content: Text('تم احتساب وحفظ الدراسة محلياً في سجل الدراسات')),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    final tiles = [
-      _MenuTileData(
-        icon: Icons.home_rounded,
-        title: 'المنظومة المنزلية',
-        subtitle: 'الألواح، الإنفرتر، البطاريات، والكابلات',
-        color: const Color(0xFF0D3B46),
-        onTap: () => Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (_) => HomeSolarCalcScreen(
-              onCalculated: (s, usd) => _recordStudy('منزلية', 'دراسة منظومة منزلية', s, usd),
-            ),
-          ),
-        ),
-      ),
-      _MenuTileData(
-        icon: Icons.factory_rounded,
-        title: 'المصانع والورش',
-        subtitle: 'أحمال المحركات (HP)، الإنفرتر، وكابل التغذية',
-        color: const Color(0xFF145363),
-        onTap: () => Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (_) => FactorySolarCalcScreen(
-              onCalculated: (s, usd) => _recordStudy('صناعية', 'دراسة مصنع / ورشة', s, usd),
-            ),
-          ),
-        ),
-      ),
-      _MenuTileData(
-        icon: Icons.water_drop_rounded,
-        title: 'الغطاسات ورفع المياه',
-        subtitle: 'قدرة الغطاس، المراوح، TDH، والأنابيب',
-        color: const Color(0xFF2E8B57),
-        onTap: () => Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (_) => PumpSolarCalcScreen(
-              onCalculated: (s, usd) => _recordStudy('غطاس', 'دراسة غطاس ورفع مياه', s, usd),
-            ),
-          ),
-        ),
-      ),
-      _MenuTileData(
-        icon: Icons.storefront_rounded,
-        title: 'متاجر المنظومات والفاتورة',
-        subtitle: 'اختيار المتجر، الماركات، التركيب، والتأريض',
-        color: const Color(0xFFB47B00),
-        onTap: () => Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (_) => StoreInvoiceScreen(
-              defaultSummary: _lastSummary,
-              defaultBaseUsd: _lastEstimatedUsd > 0 ? _lastEstimatedUsd : 1850,
-            ),
-          ),
-        ),
-      ),
-      _MenuTileData(
-        icon: Icons.history_rounded,
-        title: 'سجل الدراسات',
-        subtitle: 'عدد الدراسات المحفوظة: ${_savedStudies.length}',
-        color: const Color(0xFF1F4E5F),
-        onTap: () => Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (_) => SavedStudiesScreen(records: _savedStudies),
-          ),
-        ),
-      ),
-      _MenuTileData(
-        icon: Icons.menu_book_rounded,
-        title: 'تعليمات وإرشادات',
-        subtitle: 'مكونات المنظومة، عمق التفريغ، والتوصيلات',
-        color: const Color(0xFF256D49),
-        onTap: () => Navigator.push(
-          context,
-          MaterialPageRoute(builder: (_) => const InstructionsScreen()),
-        ),
-      ),
-    ];
+    return AnimatedBuilder(
+      animation: samPrefs,
+      builder: (context, _) {
+        final studiesCount = samPrefs.savedStudies.length;
+        final lastRecord = samPrefs.savedStudies.isNotEmpty ? samPrefs.savedStudies.first : null;
+        final lastSummary = lastRecord?.summary ?? '';
+        final lastEstUsd = lastRecord?.estUsd ?? 0;
 
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: const Color(0xFF0D3B46),
-        foregroundColor: Colors.white,
-        title: Row(
-          children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: Image.asset(
-                'assets/images/sam_energy_logo.png',
-                width: 36,
-                height: 36,
-                fit: BoxFit.cover,
-              ),
-            ),
-            const SizedBox(width: 10),
-            const Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('سام إنرجي | Sam Energy', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-                  Text('حاسبة المنظومات الشمسية والغطاسات', style: TextStyle(fontSize: 11, color: Colors.white70)),
-                ],
-              ),
-            ),
-          ],
-        ),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.settings_rounded),
-            tooltip: 'الإعدادات',
-            onPressed: () => Navigator.push(
+        final tiles = [
+          _MenuTileData(
+            icon: Icons.home_rounded,
+            title: 'المنظومة المنزلية',
+            subtitle: 'الألواح، الإنفرتر، البطاريات، والكابلات',
+            color: const Color(0xFF0D3B46),
+            onTap: () => Navigator.push(
               context,
-              MaterialPageRoute(builder: (_) => const AppSettingsScreen()),
-            ),
-          ),
-        ],
-      ),
-      body: GridView.builder(
-        padding: const EdgeInsets.all(14),
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
-          crossAxisSpacing: 12,
-          mainAxisSpacing: 12,
-          childAspectRatio: 0.95,
-        ),
-        itemCount: tiles.length,
-        itemBuilder: (context, index) {
-          final t = tiles[index];
-          return InkWell(
-            onTap: t.onTap,
-            borderRadius: BorderRadius.circular(16),
-            child: Card(
-              elevation: 2,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-              child: Padding(
-                padding: const EdgeInsets.all(14),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    CircleAvatar(
-                      radius: 26,
-                      backgroundColor: t.color.withValues(alpha: 0.12),
-                      child: Icon(t.icon, color: t.color, size: 28),
-                    ),
-                    const SizedBox(height: 10),
-                    Text(
-                      t.title,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      t.subtitle,
-                      textAlign: TextAlign.center,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontSize: 11, color: Colors.grey),
-                    ),
-                  ],
+              MaterialPageRoute(
+                builder: (_) => HomeSolarCalcScreen(
+                  onCalculated: (s, usd) => _recordStudy('منزلية', 'دراسة منظومة منزلية', s, usd),
                 ),
               ),
             ),
-          );
-        },
-      ),
+          ),
+          _MenuTileData(
+            icon: Icons.factory_rounded,
+            title: 'المصانع والورش',
+            subtitle: 'أحمال المحركات (HP)، الإنفرتر، وكابل التغذية',
+            color: const Color(0xFF145363),
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => FactorySolarCalcScreen(
+                  onCalculated: (s, usd) => _recordStudy('صناعية', 'دراسة مصنع / ورشة', s, usd),
+                ),
+              ),
+            ),
+          ),
+          _MenuTileData(
+            icon: Icons.water_drop_rounded,
+            title: 'الغطاسات ورفع المياه',
+            subtitle: 'قدرة الغطاس، المراوح، TDH، والأنابيب',
+            color: const Color(0xFF2E8B57),
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => PumpSolarCalcScreen(
+                  onCalculated: (s, usd) => _recordStudy('غطاس', 'دراسة غطاس ورفع مياه', s, usd),
+                ),
+              ),
+            ),
+          ),
+          _MenuTileData(
+            icon: Icons.storefront_rounded,
+            title: 'متاجر المنظومات والفاتورة',
+            subtitle: 'اختيار المتجر، الماركات، التركيب، والتأريض',
+            color: const Color(0xFFB47B00),
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => StoreInvoiceScreen(
+                  defaultSummary: lastSummary,
+                  defaultBaseUsd: lastEstUsd > 0 ? lastEstUsd : 1850,
+                ),
+              ),
+            ),
+          ),
+          _MenuTileData(
+            icon: Icons.history_rounded,
+            title: 'سجل الدراسات',
+            subtitle: 'عدد الدراسات المحفوظة: $studiesCount',
+            color: const Color(0xFF1F4E5F),
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const SavedStudiesScreen()),
+            ),
+          ),
+          _MenuTileData(
+            icon: Icons.menu_book_rounded,
+            title: 'تعليمات وإرشادات',
+            subtitle: 'مكونات المنظومة، عمق التفريغ، والتوصيلات',
+            color: const Color(0xFF256D49),
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const InstructionsScreen()),
+            ),
+          ),
+        ];
+
+        return Scaffold(
+          appBar: AppBar(
+            backgroundColor: const Color(0xFF0D3B46),
+            foregroundColor: Colors.white,
+            title: Row(
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: Image.asset(
+                    'assets/images/sam_energy_logo.png',
+                    width: 36,
+                    height: 36,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+                const SizedBox(width: 10),
+                const Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('سام إنرجي | Sam Energy', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                      Text('حاسبة المنظومات الشمسية والغطاسات', style: TextStyle(fontSize: 11, color: Colors.white70)),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            actions: [
+              IconButton(
+                icon: const Icon(Icons.settings_rounded),
+                tooltip: 'الإعدادات',
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const AppSettingsScreen()),
+                ),
+              ),
+            ],
+          ),
+          body: Column(
+            children: [
+              if (lastRecord != null)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(14, 14, 14, 0),
+                  child: Card(
+                    child: ListTile(
+                      leading: const Icon(Icons.bolt_rounded, color: Color(0xFFB47B00)),
+                      title: const Text('آخر دراسة جاهزة للفاتورة', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
+                      subtitle: Text(lastRecord.summary, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11)),
+                      trailing: TextButton(
+                        onPressed: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => StoreInvoiceScreen(
+                              defaultSummary: lastRecord.summary,
+                              defaultBaseUsd: lastRecord.estUsd > 0 ? lastRecord.estUsd : 1850,
+                            ),
+                          ),
+                        ),
+                        child: const Text('فتح الفاتورة'),
+                      ),
+                    ),
+                  ),
+                ),
+              Expanded(
+                child: GridView.builder(
+                  padding: const EdgeInsets.all(14),
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    crossAxisSpacing: 12,
+                    mainAxisSpacing: 12,
+                    childAspectRatio: 0.95,
+                  ),
+                  itemCount: tiles.length,
+                  itemBuilder: (context, index) {
+                    final t = tiles[index];
+                    return InkWell(
+                      onTap: t.onTap,
+                      borderRadius: BorderRadius.circular(16),
+                      child: Card(
+                        elevation: 2,
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                        child: Padding(
+                          padding: const EdgeInsets.all(14),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              CircleAvatar(
+                                radius: 26,
+                                backgroundColor: t.color.withValues(alpha: 0.12),
+                                child: Icon(t.icon, color: t.color, size: 28),
+                              ),
+                              const SizedBox(height: 10),
+                              Text(
+                                t.title,
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                t.subtitle,
+                                textAlign: TextAlign.center,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(fontSize: 11, color: Colors.grey),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }
@@ -336,12 +451,14 @@ class AppSettingsScreen extends StatefulWidget {
 }
 
 class _AppSettingsScreenState extends State<AppSettingsScreen> {
+  late bool _darkDraft;
   late final TextEditingController _installCtrl;
   late final TextEditingController _groundCtrl;
 
   @override
   void initState() {
     super.initState();
+    _darkDraft = samPrefs.isDarkMode;
     _installCtrl = TextEditingController(text: samPrefs.installRatePct.toStringAsFixed(0));
     _groundCtrl = TextEditingController(text: samPrefs.groundingUsd.toStringAsFixed(0));
   }
@@ -353,66 +470,68 @@ class _AppSettingsScreenState extends State<AppSettingsScreen> {
     super.dispose();
   }
 
-  void _saveSettings() {
+  Future<void> _saveSettings() async {
     final rate = double.tryParse(_installCtrl.text) ?? samPrefs.installRatePct;
     final ground = double.tryParse(_groundCtrl.text) ?? samPrefs.groundingUsd;
-    samPrefs.setInstallRatePct(rate);
-    samPrefs.setGroundingUsd(ground);
+    await samPrefs.saveAll(
+      darkMode: _darkDraft,
+      installRate: rate,
+      grounding: ground,
+    );
+    if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('تم حفظ الإعدادات بنجاح')),
+      const SnackBar(content: Text('تم حفظ الإعدادات محلياً بنجاح')),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: samPrefs,
-      builder: (context, _) {
-        return Scaffold(
-          appBar: AppBar(title: const Text('إعدادات التطبيق')),
-          body: ListView(
-            padding: const EdgeInsets.all(14),
-            children: [
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(14),
-                  child: Column(
-                    children: [
-                      SwitchListTile(
-                        title: const Text('الوضع الليلي (Dark Mode)'),
-                        subtitle: const Text('تبديل مظهر التطبيق بين النهاري والليلي'),
-                        value: samPrefs.isDarkMode,
-                        onChanged: (v) => samPrefs.toggleDarkMode(v),
-                      ),
-                      const Divider(),
-                      TextField(
-                        controller: _installCtrl,
-                        keyboardType: TextInputType.number,
-                        decoration: const InputDecoration(labelText: 'نسبة التركيب الافتراضية (%)'),
-                      ),
-                      const SizedBox(height: 10),
-                      TextField(
-                        controller: _groundCtrl,
-                        keyboardType: TextInputType.number,
-                        decoration: const InputDecoration(labelText: 'تكلفة منظومة التأريض الافتراضية (\$)'),
-                      ),
-                      const SizedBox(height: 14),
-                      SizedBox(
-                        width: double.infinity,
-                        child: FilledButton.icon(
-                          onPressed: _saveSettings,
-                          icon: const Icon(Icons.save),
-                          label: const Text('حفظ الإعدادات'),
-                        ),
-                      ),
-                    ],
+    return Scaffold(
+      appBar: AppBar(title: const Text('إعدادات التطبيق')),
+      body: ListView(
+        padding: const EdgeInsets.all(14),
+        children: [
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: Column(
+                children: [
+                  SwitchListTile(
+                    title: const Text('الوضع الليلي (Dark Mode)'),
+                    subtitle: const Text('تبديل مظهر التطبيق بين النهاري والليلي وحفظه'),
+                    value: _darkDraft,
+                    onChanged: (v) async {
+                      setState(() => _darkDraft = v);
+                      await samPrefs.toggleDarkMode(v);
+                    },
                   ),
-                ),
+                  const Divider(),
+                  TextField(
+                    controller: _installCtrl,
+                    keyboardType: TextInputType.number,
+                    decoration: const InputDecoration(labelText: 'نسبة التركيب الافتراضية (%)'),
+                  ),
+                  const SizedBox(height: 10),
+                  TextField(
+                    controller: _groundCtrl,
+                    keyboardType: TextInputType.number,
+                    decoration: const InputDecoration(labelText: 'تكلفة منظومة التأريض الافتراضية (\$)'),
+                  ),
+                  const SizedBox(height: 14),
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton.icon(
+                      onPressed: _saveSettings,
+                      icon: const Icon(Icons.save),
+                      label: const Text('حفظ الإعدادات'),
+                    ),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
-        );
-      },
+        ],
+      ),
     );
   }
 }
@@ -434,7 +553,7 @@ class _MenuTileData {
 }
 
 class HomeSolarCalcScreen extends StatefulWidget {
-  final void Function(String summary, double estUsd) onCalculated;
+  final Future<void> Function(String summary, double estUsd) onCalculated;
   const HomeSolarCalcScreen({super.key, required this.onCalculated});
 
   @override
@@ -458,8 +577,9 @@ class _HomeSolarCalcScreenState extends State<HomeSolarCalcScreen> {
   ];
 
   String? _resultSummary;
+  double _lastUsd = 0;
 
-  void _calculate() {
+  Future<void> _calculate() async {
     double dayWh = 0;
     double nightWh = 0;
     double peakW = 0;
@@ -509,8 +629,20 @@ class _HomeSolarCalcScreenState extends State<HomeSolarCalcScreen> {
     final summary =
         'الألواح: $panelsCount لوح (${_panelWatts.toInt()}W) | الإنفرتر: $invKva kVA (${sysVolt.toInt()}V) | البطاريات: ${reqBatKwh.toStringAsFixed(2)} kWh | كابل PV: $pvCab mm² | كابل البطارية: $batCab mm²';
 
-    setState(() => _resultSummary = summary);
-    widget.onCalculated(summary, estUsd);
+    setState(() {
+      _resultSummary = summary;
+      _lastUsd = estUsd;
+    });
+    await widget.onCalculated(summary, estUsd);
+  }
+
+  Future<void> _copySummary() async {
+    if (_resultSummary == null) return;
+    await Clipboard.setData(ClipboardData(text: _resultSummary!));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('تم نسخ ملخص الدراسة إلى الحافظة')),
+    );
   }
 
   void _addCustomDeviceDialog() {
@@ -706,9 +838,39 @@ class _HomeSolarCalcScreenState extends State<HomeSolarCalcScreen> {
               color: const Color(0xFFEAF7F0),
               child: Padding(
                 padding: const EdgeInsets.all(14),
-                child: Text(
-                  _resultSummary!,
-                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: Color(0xFF0D3B46)),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      _resultSummary!,
+                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: Color(0xFF0D3B46)),
+                    ),
+                    const SizedBox(height: 10),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        OutlinedButton.icon(
+                          onPressed: _copySummary,
+                          icon: const Icon(Icons.copy, size: 18),
+                          label: const Text('نسخ الملخص'),
+                        ),
+                        FilledButton.icon(
+                          onPressed: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => StoreInvoiceScreen(
+                                defaultSummary: _resultSummary!,
+                                defaultBaseUsd: _lastUsd > 0 ? _lastUsd : 1850,
+                              ),
+                            ),
+                          ),
+                          icon: const Icon(Icons.receipt_long, size: 18),
+                          label: const Text('إصدار فاتورة'),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -719,7 +881,7 @@ class _HomeSolarCalcScreenState extends State<HomeSolarCalcScreen> {
 }
 
 class FactorySolarCalcScreen extends StatefulWidget {
-  final void Function(String summary, double estUsd) onCalculated;
+  final Future<void> Function(String summary, double estUsd) onCalculated;
   const FactorySolarCalcScreen({super.key, required this.onCalculated});
 
   @override
@@ -735,8 +897,9 @@ class _FactorySolarCalcScreenState extends State<FactorySolarCalcScreen> {
   final _hpCtrl = TextEditingController(text: '20');
   final _hrsCtrl = TextEditingController(text: '8');
   String? _resultSummary;
+  double _lastUsd = 0;
 
-  void _calculate() {
+  Future<void> _calculate() async {
     final dist = double.tryParse(_distCtrl.text) ?? 25.0;
     final hp = double.tryParse(_hpCtrl.text) ?? 20.0;
     final hrs = double.tryParse(_hrsCtrl.text) ?? 8.0;
@@ -760,8 +923,20 @@ class _FactorySolarCalcScreenState extends State<FactorySolarCalcScreen> {
     final summary =
         'الإنفرتر الصناعي: $invKva kVA (${sysV.toInt()}V) | الألواح: $panels لوح (مساحة ~$areaM2 م²) | كابل التغذية: $cabMm2 mm²';
 
-    setState(() => _resultSummary = summary);
-    widget.onCalculated(summary, estUsd);
+    setState(() {
+      _resultSummary = summary;
+      _lastUsd = estUsd;
+    });
+    await widget.onCalculated(summary, estUsd);
+  }
+
+  Future<void> _copySummary() async {
+    if (_resultSummary == null) return;
+    await Clipboard.setData(ClipboardData(text: _resultSummary!));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('تم نسخ ملخص الدراسة إلى الحافظة')),
+    );
   }
 
   @override
@@ -849,9 +1024,39 @@ class _FactorySolarCalcScreenState extends State<FactorySolarCalcScreen> {
               color: const Color(0xFFEAF7F0),
               child: Padding(
                 padding: const EdgeInsets.all(14),
-                child: Text(
-                  _resultSummary!,
-                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: Color(0xFF0D3B46)),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      _resultSummary!,
+                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: Color(0xFF0D3B46)),
+                    ),
+                    const SizedBox(height: 10),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        OutlinedButton.icon(
+                          onPressed: _copySummary,
+                          icon: const Icon(Icons.copy, size: 18),
+                          label: const Text('نسخ الملخص'),
+                        ),
+                        FilledButton.icon(
+                          onPressed: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => StoreInvoiceScreen(
+                                defaultSummary: _resultSummary!,
+                                defaultBaseUsd: _lastUsd > 0 ? _lastUsd : 1850,
+                              ),
+                            ),
+                          ),
+                          icon: const Icon(Icons.receipt_long, size: 18),
+                          label: const Text('إصدار فاتورة'),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -862,7 +1067,7 @@ class _FactorySolarCalcScreenState extends State<FactorySolarCalcScreen> {
 }
 
 class PumpSolarCalcScreen extends StatefulWidget {
-  final void Function(String summary, double estUsd) onCalculated;
+  final Future<void> Function(String summary, double estUsd) onCalculated;
   const PumpSolarCalcScreen({super.key, required this.onCalculated});
 
   @override
@@ -879,8 +1084,9 @@ class _PumpSolarCalcScreenState extends State<PumpSolarCalcScreen> {
   double _panelWatts = 650;
   bool _copper = true;
   String? _resultSummary;
+  double _lastUsd = 0;
 
-  void _calculate() {
+  Future<void> _calculate() async {
     final depth = max(0.1, double.tryParse(_depthCtrl.text) ?? 120.0);
     final tank = max(0.0, double.tryParse(_tankCtrl.text) ?? 10.0);
     final flowMinL = max(1.0, double.tryParse(_flowCtrl.text) ?? 150.0);
@@ -935,8 +1141,20 @@ class _PumpSolarCalcScreenState extends State<PumpSolarCalcScreen> {
     final summary =
         'الغطاس: ${pumpKw.toStringAsFixed(1)} kW ($hpVal HP) | المراوح: $impellers مراوح | TDH: ${tdh.toStringAsFixed(1)} م (الاحتكاك ${friction.toStringAsFixed(1)} م) | الكابل: $cabMm2 mm² | الألواح: $panels لوح';
 
-    setState(() => _resultSummary = summary);
-    widget.onCalculated(summary, estUsd);
+    setState(() {
+      _resultSummary = summary;
+      _lastUsd = estUsd;
+    });
+    await widget.onCalculated(summary, estUsd);
+  }
+
+  Future<void> _copySummary() async {
+    if (_resultSummary == null) return;
+    await Clipboard.setData(ClipboardData(text: _resultSummary!));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('تم نسخ ملخص الدراسة إلى الحافظة')),
+    );
   }
 
   @override
@@ -1021,9 +1239,39 @@ class _PumpSolarCalcScreenState extends State<PumpSolarCalcScreen> {
               color: const Color(0xFFEAF7F0),
               child: Padding(
                 padding: const EdgeInsets.all(14),
-                child: Text(
-                  _resultSummary!,
-                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: Color(0xFF0D3B46)),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      _resultSummary!,
+                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: Color(0xFF0D3B46)),
+                    ),
+                    const SizedBox(height: 10),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        OutlinedButton.icon(
+                          onPressed: _copySummary,
+                          icon: const Icon(Icons.copy, size: 18),
+                          label: const Text('نسخ الملخص'),
+                        ),
+                        FilledButton.icon(
+                          onPressed: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => StoreInvoiceScreen(
+                                defaultSummary: _resultSummary!,
+                                defaultBaseUsd: _lastUsd > 0 ? _lastUsd : 1850,
+                              ),
+                            ),
+                          ),
+                          icon: const Icon(Icons.receipt_long, size: 18),
+                          label: const Text('إصدار فاتورة'),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -1068,12 +1316,38 @@ class _StoreInvoiceScreenState extends State<StoreInvoiceScreen> {
   bool _withGrounding = true;
   final _phoneCtrl = TextEditingController();
 
+  String _buildInvoiceText({
+    required double subUsd,
+    required double installUsd,
+    required double totalUsd,
+  }) {
+    final phone = _phoneCtrl.text.trim();
+    return [
+      'فاتورة تقديرية - $_selectedStore',
+      if (phone.isNotEmpty) 'رقم التواصل: $phone',
+      if (widget.defaultSummary.isNotEmpty) 'الدراسة: ${widget.defaultSummary}',
+      'الماركات: ألواح $_panelBrand | بطارية $_batteryBrand | إنفرتر $_inverterBrand | أسلاك $_cableBrand',
+      'التكلفة الأساسية: \$${subUsd.toStringAsFixed(2)}',
+      'التركيب: \$${installUsd.toStringAsFixed(2)}',
+      'الإجمالي التقديري: \$${totalUsd.toStringAsFixed(2)}',
+    ].join('\n');
+  }
+
+  Future<void> _copyInvoice(String text) async {
+    await Clipboard.setData(ClipboardData(text: text));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('تم نسخ نص الفاتورة إلى الحافظة')),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final groundingUsd = _withGrounding ? samPrefs.groundingUsd : 0.0;
     final subUsd = widget.defaultBaseUsd + groundingUsd;
     final installUsd = _withInstall ? (subUsd * (samPrefs.installRatePct / 100.0)) : 0.0;
     final totalUsd = subUsd + installUsd;
+    final invoiceText = _buildInvoiceText(subUsd: subUsd, installUsd: installUsd, totalUsd: totalUsd);
 
     return Scaffold(
       appBar: AppBar(title: const Text('متاجر المنظومات والفاتورة')),
@@ -1176,6 +1450,15 @@ class _StoreInvoiceScreenState extends State<StoreInvoiceScreen> {
                     'الإجمالي التقديري: \$${totalUsd.toStringAsFixed(2)}',
                     style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Color(0xFF0D3B46)),
                   ),
+                  const SizedBox(height: 12),
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton.icon(
+                      onPressed: () => _copyInvoice(invoiceText),
+                      icon: const Icon(Icons.copy_all),
+                      label: const Text('نسخ الفاتورة الكاملة'),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -1186,30 +1469,111 @@ class _StoreInvoiceScreenState extends State<StoreInvoiceScreen> {
   }
 }
 
-class SavedStudiesScreen extends StatelessWidget {
-  final List<SavedStudyRecord> records;
-  const SavedStudiesScreen({super.key, required this.records});
+class SavedStudiesScreen extends StatefulWidget {
+  const SavedStudiesScreen({super.key});
+
+  @override
+  State<SavedStudiesScreen> createState() => _SavedStudiesScreenState();
+}
+
+class _SavedStudiesScreenState extends State<SavedStudiesScreen> {
+  String _selectedCategory = 'الكل';
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('سجل الدراسات')),
-      body: records.isEmpty
-          ? const Center(child: Text('لا توجد دراسات محفوظة بعد'))
-          : ListView.builder(
-              padding: const EdgeInsets.all(14),
-              itemCount: records.length,
-              itemBuilder: (context, index) {
-                final r = records[index];
-                return Card(
-                  margin: const EdgeInsets.only(bottom: 10),
-                  child: ListTile(
-                    title: Text('${r.title} (${r.category})'),
-                    subtitle: Text('${r.summary}\nالوقت: ${r.createdAt}'),
-                  ),
-                );
-              },
-            ),
+    return AnimatedBuilder(
+      animation: samPrefs,
+      builder: (context, _) {
+        final allRecords = samPrefs.savedStudies;
+        final filtered = _selectedCategory == 'الكل'
+            ? allRecords
+            : allRecords.where((r) => r.category == _selectedCategory).toList();
+
+        return Scaffold(
+          appBar: AppBar(
+            title: const Text('سجل الدراسات'),
+            actions: [
+              if (allRecords.isNotEmpty)
+                IconButton(
+                  icon: const Icon(Icons.delete_sweep),
+                  tooltip: 'مسح السجل',
+                  onPressed: () async {
+                    await samPrefs.clearAllStudies();
+                    if (!context.mounted) return;
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('تم مسح سجل الدراسات المحفوظة')),
+                    );
+                  },
+                ),
+            ],
+          ),
+          body: Column(
+            children: [
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.fromLTRB(14, 12, 14, 4),
+                child: Row(
+                  children: ['الكل', 'منزلية', 'صناعية', 'غطاس'].map((cat) {
+                    final selected = _selectedCategory == cat;
+                    return Padding(
+                      padding: const EdgeInsets.only(left: 8),
+                      child: ChoiceChip(
+                        label: Text(cat),
+                        selected: selected,
+                        onSelected: (_) => setState(() => _selectedCategory = cat),
+                      ),
+                    );
+                  }).toList(),
+                ),
+              ),
+              Expanded(
+                child: filtered.isEmpty
+                    ? const Center(child: Text('لا توجد دراسات مطابقة للفلتر'))
+                    : ListView.builder(
+                        padding: const EdgeInsets.all(14),
+                        itemCount: filtered.length,
+                        itemBuilder: (context, index) {
+                          final r = filtered[index];
+                          final realIndex = allRecords.indexOf(r);
+                          return Card(
+                            margin: const EdgeInsets.only(bottom: 10),
+                            child: ListTile(
+                              title: Text('${r.title} (${r.category})'),
+                              subtitle: Text('${r.summary}\nالوقت: ${r.createdAt}'),
+                              trailing: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  IconButton(
+                                    icon: const Icon(Icons.copy),
+                                    tooltip: 'نسخ',
+                                    onPressed: () async {
+                                      await Clipboard.setData(ClipboardData(text: r.summary));
+                                      if (!context.mounted) return;
+                                      ScaffoldMessenger.of(context).showSnackBar(
+                                        const SnackBar(content: Text('تم نسخ الدراسة')),
+                                      );
+                                    },
+                                  ),
+                                  IconButton(
+                                    icon: const Icon(Icons.delete_outline, color: Colors.red),
+                                    tooltip: 'حذف',
+                                    onPressed: () async {
+                                      if (realIndex >= 0) {
+                                        await samPrefs.deleteStudyAt(realIndex);
+                                      }
+                                    },
+                                  ),
+                                ],
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }
