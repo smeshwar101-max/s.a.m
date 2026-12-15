@@ -19,12 +19,14 @@ class SamEnergyNativeApp extends StatelessWidget {
       animation: samPrefs,
       builder: (context, _) {
         final dark = samPrefs.isDarkMode;
-        return Directionality(
-          textDirection: TextDirection.rtl,
-          child: MaterialApp(
-            title: 'سام إنرجي | Sam Energy',
-            debugShowCheckedModeBanner: false,
-            themeMode: dark ? ThemeMode.dark : ThemeMode.light,
+        return MaterialApp(
+          title: 'سام إنرجي | Sam Energy',
+          debugShowCheckedModeBanner: false,
+          themeMode: dark ? ThemeMode.dark : ThemeMode.light,
+          builder: (context, child) => Directionality(
+            textDirection: TextDirection.rtl,
+            child: child ?? const SizedBox.shrink(),
+          ),
             theme: ThemeData(
               colorScheme: ColorScheme.fromSeed(
                 seedColor: const Color(0xFF2E8B57),
@@ -51,8 +53,7 @@ class SamEnergyNativeApp extends StatelessWidget {
               ),
               useMaterial3: true,
             ),
-            home: const SamHomeMenuScreen(),
-          ),
+          home: const SamHomeMenuScreen(),
         );
       },
     );

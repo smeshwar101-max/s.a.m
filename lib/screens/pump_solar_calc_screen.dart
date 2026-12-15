@@ -174,13 +174,20 @@ class _PumpSolarCalcScreenState extends State<PumpSolarCalcScreen> {
                   textAlign: TextAlign.right,),
                       ),
                       const SizedBox(width: 8),
-                      DropdownButton<bool>(
-                        value: _copper,
-                        items: const [
-                          DropdownMenuItem(value: true, child: Text('نحاس')),
-                          DropdownMenuItem(value: false, child: Text('ألمنيوم')),
-                        ],
-                        onChanged: (v) => setState(() => _copper = v),
+                      SizedBox(
+                        width: 120,
+                        child: DropdownButtonFormField<bool>(
+                          value: _copper,
+                          hint: const Text('النوع'),
+                          isExpanded: true,
+                          alignment: AlignmentDirectional.centerStart,
+                          decoration: const InputDecoration(labelText: 'نوع الكابل', border: OutlineInputBorder()),
+                          items: const [
+                            DropdownMenuItem(value: true, child: Text('نحاس')),
+                            DropdownMenuItem(value: false, child: Text('ألمنيوم')),
+                          ],
+                          onChanged: (v) => setState(() => _copper = v),
+                        ),
                       ),
                     ],
                   ),

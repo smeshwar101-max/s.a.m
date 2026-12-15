@@ -72,7 +72,7 @@ class _SavedStudiesScreenState extends State<SavedStudiesScreen> {
                             margin: const EdgeInsets.only(bottom: 10),
                             child: ListTile(
                               title: Text('${r.title} (${r.category})'),
-                              subtitle: Text('${r.summary}\nالوقت: ${r.createdAt}'),
+                              subtitle: Text('\u200F${r.summary.replaceAll(' | ', '\n\u200F')}\n\u200Fالوقت: ${r.createdAt}', textDirection: TextDirection.rtl, textAlign: TextAlign.right),
                               trailing: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
