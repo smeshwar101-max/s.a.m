@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'controllers/app_workspace_controller.dart';
-import 'models/admin_user_model.dart';
-import 'repositories/api_workspace_repository.dart';
-import 'repositories/sqlite_workspace_repository.dart';
-import 'repositories/workspace_repository.dart';
-import 'screens/admin/admin_dashboard_screen.dart';
-import 'theme/sam_energy_theme.dart';
-import 'widgets/login_session_dialog.dart';
+import 'package:sam_energy/controllers/app_workspace_controller.dart';
+import 'package:sam_energy/models/admin_user_model.dart';
+import 'package:sam_energy/repositories/api_workspace_repository.dart';
+import 'package:sam_energy/repositories/sqlite_workspace_repository.dart';
+import 'package:sam_energy/repositories/workspace_repository.dart';
+import 'package:sam_energy/screens/admin/admin_dashboard_screen.dart';
+import 'package:sam_energy/theme/sam_energy_theme.dart';
+import 'package:sam_energy/widgets/login_session_dialog.dart';
 
 const String kSamApiBaseUrl = String.fromEnvironment(
   'SAM_API_BASE_URL',
