@@ -52,7 +52,8 @@ class _SamEnergyWorkspaceAppState extends State<SamEnergyWorkspaceApp> {
     final baseUrl = kSamApiBaseUrl.trim();
     if (baseUrl.isEmpty) {
       setState(() {
-        _apiStatus = 'الوضع الحالي: محلي (SQLite / Local) — لم يتم تمرير SAM_API_BASE_URL';
+        _apiStatus =
+            'الوضع الحالي: محلي (SQLite / Local) — لم يتم تمرير SAM_API_BASE_URL';
       });
       return;
     }
@@ -146,8 +147,10 @@ class _SamEnergyWorkspaceAppState extends State<SamEnergyWorkspaceApp> {
             }
 
             final role = (_session?['role'] ?? 'غير مسجل').toString();
-            final name = (_session?['name'] ?? 'بانتظار تسجيل الدخول').toString();
+            final name =
+                (_session?['name'] ?? 'بانتظار تسجيل الدخول').toString();
             final storeId = _session?['storeId']?.toString();
+            final apiLine = _apiStatus ?? '';
 
             return Scaffold(
               appBar: AppBar(
@@ -168,8 +171,7 @@ class _SamEnergyWorkspaceAppState extends State<SamEnergyWorkspaceApp> {
                       leading: const Icon(Icons.verified_user),
                       title: Text('المستخدم: $name'),
                       subtitle: Text(
-                        'الدور: $role${storeId != null ? ' • المتجر: $storeId' : ''}
-${_apiStatus ?? ''}',
+                        'الدور: $role${storeId != null ? ' • المتجر: $storeId' : ''}\n$apiLine',
                       ),
                       trailing: _loadingApi
                           ? const SizedBox(
@@ -194,7 +196,8 @@ ${_apiStatus ?? ''}',
                       child: ListTile(
                         leading: const Icon(Icons.storefront),
                         title: Text(s['name'].toString()),
-                        subtitle: Text('الفرع: ${s['city']} • المعرف: ${s['id']}'),
+                        subtitle:
+                            Text('الفرع: ${s['city']} • المعرف: ${s['id']}'),
                       ),
                     ),
                   ),
