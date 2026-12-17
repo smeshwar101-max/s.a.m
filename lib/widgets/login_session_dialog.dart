@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:sam_energy/controllers/app_workspace_controller.dart';
-import 'package:sam_energy/models/admin_user_model.dart';
 
 class LoginSessionDialog extends StatefulWidget {
-  final AppWorkspaceController controller;
+  final Map<String, dynamic>? initialSession;
+  final ValueChanged<Map<String, dynamic>> onLoggedIn;
 
   const LoginSessionDialog({
     super.key,
-    required this.controller,
+    this.initialSession,
+    required this.onLoggedIn,
   });
 
   @override
@@ -25,18 +25,19 @@ class _LoginSessionDialogState extends State<LoginSessionDialog> {
   @override
   void initState() {
     super.initState();
-    final current = widget.controller.currentAdmin;
+    final init = widget.initialSession ?? const <String, dynamic>{};
     _nameController = TextEditingController(
-      text: current?.name.isNotEmpty == true ? current!.name : '',
+      text: (init['name'] ?? '').toString(),
     );
     _contactController = TextEditingController(
-      text: current?.phoneOrEmail ?? '',
+      text: (init['phoneOrEmail'] ?? '').toString(),
     );
     _storeIdController = TextEditingController(
-      text: current?.storeId ?? 's_sam_energy',
+      text: (init['storeId'] ?? 's_sam_energy').toString(),
     );
-    _selectedRole = current?.role ?? 'user';
-    _isActive = current?.isActive ?? true;
+    final roleVal = (init['role'] ?? 'user').toString();
+    _selectedRole = ['user', 'store', 'admin'].contains(roleVal) ? roleVal : 'user';
+    _isActive = init['isActive'] is bool ? init['isActive'] as bool : true;
   }
 
   @override
@@ -47,7 +48,7 @@ class _LoginSessionDialogState extends State<LoginSessionDialog> {
     super.dispose();
   }
 
-  List<String> _defaultPermissionsForRole(String role) {
+  List<String> _permissionsForRole(String role) {
     switch (role) {
       case 'admin':
         return const [
@@ -78,28 +79,26 @@ class _LoginSessionDialogState extends State<LoginSessionDialog> {
     }
   }
 
-  void _submitLogin() {
+  void _submit() {
     if (!_formKey.currentState!.validate()) return;
-
-    final existing = widget.controller.currentAdmin;
     final cleanStoreId = _selectedRole == 'store'
         ? (_storeIdController.text.trim().isEmpty
             ? 's_sam_energy'
             : _storeIdController.text.trim())
         : null;
 
-    final loggedInUser = AdminUserModel(
-      id: existing?.id ?? 'usr_${DateTime.now().millisecondsSinceEpoch}',
-      name: _nameController.text.trim(),
-      phoneOrEmail: _contactController.text.trim(),
-      role: _selectedRole,
-      isActive: _isActive,
-      permissions: _defaultPermissionsForRole(_selectedRole),
-      storeId: cleanStoreId,
-    );
+    final session = <String, dynamic>{
+      'id': (widget.initialSession?['id'] ?? 'usr_${DateTime.now().millisecondsSinceEpoch}').toString(),
+      'name': _nameController.text.trim(),
+      'phoneOrEmail': _contactController.text.trim(),
+      'role': _selectedRole,
+      'isActive': _isActive,
+      'permissions': _permissionsForRole(_selectedRole),
+      'storeId': cleanStoreId,
+    };
 
-    widget.controller.setCurrentAdmin(loggedInUser);
-    Navigator.of(context).pop(loggedInUser);
+    widget.onLoggedIn(session);
+    Navigator.of(context).pop(session);
   }
 
   @override
@@ -182,12 +181,8 @@ class _LoginSessionDialogState extends State<LoginSessionDialog> {
           ),
         ),
         actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(null),
-            child: const Text('إلغاء'),
-          ),
           ElevatedButton(
-            onPressed: _submitLogin,
+            onPressed: _submit,
             child: const Text('دخول'),
           ),
         ],
