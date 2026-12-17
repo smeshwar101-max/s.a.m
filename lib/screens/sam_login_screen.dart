@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
+import '../controllers/app_preferences_controller.dart';
+import 'home_menu_screen.dart';
 
 class SamLoginScreen extends StatefulWidget {
   final ValueChanged<Map<String, dynamic>>? onAuthSuccess;
+  final bool navigateToHomeOnSuccess;
 
   const SamLoginScreen({
     super.key,
     this.onAuthSuccess,
+    this.navigateToHomeOnSuccess = true,
   });
 
   @override
@@ -14,7 +18,7 @@ class SamLoginScreen extends StatefulWidget {
 
 class _SamLoginScreenState extends State<SamLoginScreen> {
   final _formKey = GlobalKey<FormState>();
-  final TextEditingController _emailOrPhoneController =
+  final TextEditingController _emailController =
       TextEditingController(text: 'Sadekmushwar@gmail.com');
   final TextEditingController _passwordController = TextEditingController();
   bool _obscurePassword = true;
@@ -27,58 +31,168 @@ class _SamLoginScreenState extends State<SamLoginScreen> {
 
   @override
   void dispose() {
-    _emailOrPhoneController.dispose();
+    _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
   }
 
-  void _showNotice(String text) {
+  void _showNotice(String message) {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(text)),
+      SnackBar(content: Text(message)),
     );
+  }
+
+  Future<void> _completeAuth(Map<String, dynamic> session) async {
+    await samPrefs.setLoggedInSession(
+      name: (session['name'] ?? '').toString(),
+      email: (session['email'] ?? '').toString(),
+      isGuest: session['isGuest'] == true,
+    );
+    widget.onAuthSuccess?.call(session);
+
+    if (!mounted) return;
+    if (widget.navigateToHomeOnSuccess) {
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(builder: (_) => const SamHomeMenuScreen()),
+      );
+    }
   }
 
   Future<void> _handleSignIn() async {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _isSubmitting = true);
-    await Future<void>.delayed(const Duration(milliseconds: 250));
+    await Future<void>.delayed(const Duration(milliseconds: 200));
     if (!mounted) return;
     setState(() => _isSubmitting = false);
 
-    final email = _emailOrPhoneController.text.trim();
-    widget.onAuthSuccess?.call({
+    final email = _emailController.text.trim();
+    final derivedName = (email.isEmpty || email.toLowerCase().startsWith('sadekmushwar'))
+        ? 'صادق مشوار'
+        : email.split('@').first;
+    await _completeAuth({
       'mode': 'user',
       'role': 'user',
+      'isGuest': false,
       'email': email,
-      'name': email.split('@').first,
+      'name': derivedName,
     });
-    _showNotice('تم تسجيل الدخول إلى حاسبة المنظومة الشمسية سام إنرجي.');
   }
 
-  void _handleGuestEntry() {
-    widget.onAuthSuccess?.call({
+  Future<void> _handleGuestEntry() async {
+    await _completeAuth({
       'mode': 'guest',
       'role': 'guest',
+      'isGuest': true,
+      'email': '',
       'name': 'زائر',
     });
-    _showNotice('تم الدخول كزائر إلى حاسبة المنظومة الشمسية.');
   }
 
   void _handleRegister() {
-    _showNotice('فتح نموذج إنشاء حساب جديد في حاسبة سام إنرجي.');
+    final emailCtrl = TextEditingController(
+      text: _emailController.text.trim(),
+    );
+    final nameCtrl = TextEditingController();
+    final phoneCtrl = TextEditingController();
+    final passCtrl = TextEditingController();
+
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => Directionality(
+        textDirection: TextDirection.rtl,
+        child: AlertDialog(
+          title: const Text('انشاء حساب جديد - SAM Calc'),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextField(
+                  controller: nameCtrl,
+                  decoration: const InputDecoration(
+                    labelText: 'الاسم الكامل',
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                TextField(
+                  controller: phoneCtrl,
+                  keyboardType: TextInputType.phone,
+                  decoration: const InputDecoration(
+                    labelText: 'رقم الهاتف',
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                TextField(
+                  controller: emailCtrl,
+                  keyboardType: TextInputType.emailAddress,
+                  decoration: const InputDecoration(
+                    labelText: 'البريد الإلكتروني',
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                TextField(
+                  controller: passCtrl,
+                  obscureText: true,
+                  decoration: const InputDecoration(
+                    labelText: 'كلمة السر',
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('إلغاء'),
+            ),
+            ElevatedButton(
+              onPressed: () async {
+                final email = emailCtrl.text.trim();
+                final name = nameCtrl.text.trim().isNotEmpty
+                    ? nameCtrl.text.trim()
+                    : (email.contains('@') ? email.split('@').first : 'مستخدم جديد');
+                Navigator.pop(ctx);
+                await _completeAuth({
+                  'mode': 'user',
+                  'role': 'user',
+                  'isGuest': false,
+                  'email': email,
+                  'name': name,
+                });
+              },
+              child: const Text('إنشاء ودخول'),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   void _handleForgotPassword() {
-    _showNotice('تم إرسال رابط استعادة كلمة المرور إلى البريد المسجل.');
+    final emailText = _emailController.text.trim();
+    _showNotice(
+      emailText.isEmpty
+          ? 'يرجى إدخال البريد الإلكتروني أولاً لاستعادة كلمة السر.'
+          : 'تم إرسال طلب استعادة كلمة السر إلى $emailText',
+    );
   }
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final outerBg = isDark ? const Color(0xFF0B161B) : _softBg;
+    final cardBg = isDark ? const Color(0xFF132229) : Colors.white;
+    final titleColor = isDark ? Colors.white : const Color(0xFF1F2937);
+    final mutedColor = isDark ? const Color(0xFF9CA3AF) : const Color(0xFF4B5563);
+
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: _softBg,
+        backgroundColor: outerBg,
         body: SafeArea(
           child: Center(
             child: SingleChildScrollView(
@@ -88,7 +202,7 @@ class _SamLoginScreenState extends State<SamLoginScreen> {
                 constraints: const BoxConstraints(maxWidth: 420),
                 padding: const EdgeInsets.fromLTRB(22, 26, 22, 24),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: cardBg,
                   borderRadius: BorderRadius.circular(18),
                   boxShadow: const [
                     BoxShadow(
@@ -103,66 +217,35 @@ class _SamLoginScreenState extends State<SamLoginScreen> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      // شعار SAM بشريط ذهبي وأيقونة شمس
-                      Container(
-                        width: 74,
-                        height: 74,
-                        decoration: BoxDecoration(
-                          color: _darkTeal,
-                          borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: _solarGold, width: 2.2),
-                        ),
-                        child: const Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(
-                              Icons.wb_sunny_rounded,
-                              color: Color(0xFFFBBF24),
-                              size: 28,
-                            ),
-                            SizedBox(height: 2),
-                            Text(
-                              'SAM',
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontWeight: FontWeight.w800,
-                                fontSize: 13,
-                                letterSpacing: 1.1,
-                              ),
-                            ),
-                          ],
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(16),
+                        child: Image.asset(
+                          'assets/images/sam_energy_logo.png',
+                          width: 96,
+                          height: 96,
+                          fit: BoxFit.cover,
                         ),
                       ),
-                      const SizedBox(height: 16),
-                      const Text(
-                        'حاسبه المنظومة الشمسية سام انرجي',
+                      const SizedBox(height: 14),
+                      Text(
+                        'SAM Calc',
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          fontSize: 18.5,
+                          fontSize: 20,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF1F2937),
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      const Text(
-                        'Sam Energy • V8.54 Test',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 13.5,
-                          fontWeight: FontWeight.w600,
-                          color: _solarGreen,
+                          color: titleColor,
                         ),
                       ),
                       const SizedBox(height: 20),
-
-                      // حقل البريد الإلكتروني
                       TextFormField(
-                        controller: _emailOrPhoneController,
+                        controller: _emailController,
                         textDirection: TextDirection.ltr,
                         textAlign: TextAlign.right,
                         keyboardType: TextInputType.emailAddress,
+                        style: TextStyle(color: titleColor),
                         decoration: InputDecoration(
                           hintText: 'البريد الإلكتروني',
+                          hintStyle: TextStyle(color: mutedColor),
                           contentPadding: const EdgeInsets.symmetric(
                             horizontal: 16,
                             vertical: 14,
@@ -190,8 +273,6 @@ class _SamLoginScreenState extends State<SamLoginScreen> {
                             : null,
                       ),
                       const SizedBox(height: 12),
-
-                      // حقل كلمة السر + زر إظهار/إخفاء
                       Row(
                         children: [
                           InkWell(
@@ -203,7 +284,7 @@ class _SamLoginScreenState extends State<SamLoginScreen> {
                               width: 48,
                               height: 50,
                               decoration: BoxDecoration(
-                                color: Colors.white,
+                                color: cardBg,
                                 borderRadius: BorderRadius.circular(12),
                                 border: Border.all(
                                   color: _darkTeal,
@@ -214,7 +295,7 @@ class _SamLoginScreenState extends State<SamLoginScreen> {
                                 _obscurePassword
                                     ? Icons.visibility_outlined
                                     : Icons.visibility_off_outlined,
-                                color: const Color(0xFF1F2937),
+                                color: titleColor,
                                 size: 22,
                               ),
                             ),
@@ -225,8 +306,10 @@ class _SamLoginScreenState extends State<SamLoginScreen> {
                               controller: _passwordController,
                               obscureText: _obscurePassword,
                               textAlign: TextAlign.right,
+                              style: TextStyle(color: titleColor),
                               decoration: InputDecoration(
                                 hintText: 'كلمة السر',
+                                hintStyle: TextStyle(color: mutedColor),
                                 contentPadding: const EdgeInsets.symmetric(
                                   horizontal: 16,
                                   vertical: 14,
@@ -258,8 +341,6 @@ class _SamLoginScreenState extends State<SamLoginScreen> {
                         ],
                       ),
                       const SizedBox(height: 10),
-
-                      // رابط نسيت كلمة السر؟
                       Align(
                         alignment: Alignment.centerLeft,
                         child: TextButton(
@@ -272,19 +353,17 @@ class _SamLoginScreenState extends State<SamLoginScreen> {
                             minimumSize: Size.zero,
                             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                           ),
-                          child: const Text(
+                          child: Text(
                             'نسيت كلمة السر ؟',
                             style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
-                              color: Color(0xFF1F2937),
+                              color: titleColor,
                             ),
                           ),
                         ),
                       ),
                       const SizedBox(height: 14),
-
-                      // زر تسجيل الدخول
                       SizedBox(
                         width: double.infinity,
                         height: 50,
@@ -321,8 +400,6 @@ class _SamLoginScreenState extends State<SamLoginScreen> {
                         ),
                       ),
                       const SizedBox(height: 10),
-
-                      // زر دخول ك زائر
                       SizedBox(
                         width: double.infinity,
                         height: 50,
@@ -346,16 +423,14 @@ class _SamLoginScreenState extends State<SamLoginScreen> {
                         ),
                       ),
                       const SizedBox(height: 10),
-
-                      // زر انشاء حساب / لا املك حساب
                       SizedBox(
                         width: double.infinity,
                         height: 56,
                         child: OutlinedButton(
                           onPressed: _handleRegister,
                           style: OutlinedButton.styleFrom(
-                            backgroundColor: Colors.white,
-                            foregroundColor: const Color(0xFF1F2937),
+                            backgroundColor: cardBg,
+                            foregroundColor: titleColor,
                             side: const BorderSide(
                               color: _darkTeal,
                               width: 1.5,
@@ -364,10 +439,10 @@ class _SamLoginScreenState extends State<SamLoginScreen> {
                               borderRadius: BorderRadius.circular(12),
                             ),
                           ),
-                          child: const Column(
+                          child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Text(
+                              const Text(
                                 'انشاء حساب',
                                 style: TextStyle(
                                   fontSize: 15,
@@ -378,7 +453,7 @@ class _SamLoginScreenState extends State<SamLoginScreen> {
                                 'لا املك حساب',
                                 style: TextStyle(
                                   fontSize: 11.5,
-                                  color: Color(0xFF4B5563),
+                                  color: mutedColor,
                                 ),
                               ),
                             ],
