@@ -36,7 +36,8 @@ class _LoginSessionDialogState extends State<LoginSessionDialog> {
       text: (init['storeId'] ?? 's_sam_energy').toString(),
     );
     final roleVal = (init['role'] ?? 'user').toString();
-    _selectedRole = ['user', 'store', 'admin'].contains(roleVal) ? roleVal : 'user';
+    _selectedRole =
+        ['user', 'store', 'admin'].contains(roleVal) ? roleVal : 'user';
     _isActive = init['isActive'] is bool ? init['isActive'] as bool : true;
   }
 
@@ -88,7 +89,9 @@ class _LoginSessionDialogState extends State<LoginSessionDialog> {
         : null;
 
     final session = <String, dynamic>{
-      'id': (widget.initialSession?['id'] ?? 'usr_${DateTime.now().millisecondsSinceEpoch}').toString(),
+      'id': (widget.initialSession?['id'] ??
+              'usr_${DateTime.now().millisecondsSinceEpoch}')
+          .toString(),
       'name': _nameController.text.trim(),
       'phoneOrEmail': _contactController.text.trim(),
       'role': _selectedRole,
