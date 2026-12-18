@@ -3,30 +3,48 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../controllers/app_preferences_controller.dart';
 
+class _StoreProduct {
+  final String id;
+  final String name;
+  final String category;
+  final String spec;
+  final double baseUsd;
+
+  const _StoreProduct({
+    required this.id,
+    required this.name,
+    required this.category,
+    required this.spec,
+    required this.baseUsd,
+  });
+}
+
 class _StoreInfo {
   final String name;
+  final String subtitle;
   final String iconEmoji;
   final Color tintBg;
   final double multiplier;
+  final List<_StoreProduct> products;
 
   const _StoreInfo({
     required this.name,
+    required this.subtitle,
     required this.iconEmoji,
     required this.tintBg,
     required this.multiplier,
+    required this.products,
   });
 }
 
 class _CartItem {
-  final String title;
-  final String brand;
-  final double unitUsd;
+  final String storeName;
+  final _StoreProduct product;
   int qty;
 
   _CartItem({
-    required this.title,
-    required this.brand,
-    required this.unitUsd,
+    required this.storeName,
+    required this.product,
     this.qty = 1,
   });
 }
@@ -50,62 +68,114 @@ class _StoreInvoiceScreenState extends State<StoreInvoiceScreen> {
   static const Color _solarGreen = Color(0xFF2E8B57);
   static const Color _softBg = Color(0xFFF1F4F5);
 
-  static const List<_StoreInfo> _stores = [
+  static const List<_StoreProduct> _defaultProducts = [
+    _StoreProduct(
+      id: 'p1',
+      name: 'لوح شمسي 585W TOPCon',
+      category: 'الألواح',
+      spec: 'كفاءة عالية - تارينا / جينكو',
+      baseUsd: 135,
+    ),
+    _StoreProduct(
+      id: 'p2',
+      name: 'بطارية ليثيوم 51.2V 100Ah',
+      category: 'البطاريات',
+      spec: 'LiFePO4 - 6000 دورة',
+      baseUsd: 1180,
+    ),
+    _StoreProduct(
+      id: 'p3',
+      name: 'إنفرتر هجين 6kW',
+      category: 'الإنفرترات',
+      spec: 'موجة جيبية نقية - MPPT مزدوج',
+      baseUsd: 690,
+    ),
+    _StoreProduct(
+      id: 'p4',
+      name: 'كابل شمسي DC 6mm²',
+      category: 'الكابلات',
+      spec: 'نحاس نقي - مقاومة للأشعة',
+      baseUsd: 145,
+    ),
+  ];
+
+  static final List<_StoreInfo> _stores = [
     _StoreInfo(
       name: 'متجر سام انرجي (Sam Energy)',
+      subtitle: 'الأسعار المرجعية المعتمدة',
       iconEmoji: '☀️',
       tintBg: Color(0xFFEAF7F0),
       multiplier: 1.00,
+      products: [
+        ..._defaultProducts,
+        _StoreProduct(
+          id: 'sam_pkg',
+          name: 'بكج منظومة منزلية 3kW',
+          category: 'باقات',
+          spec: 'ألواح + إنفرتر + بطاريات',
+          baseUsd: 1650,
+        ),
+      ],
     ),
     _StoreInfo(
       name: 'متجر البكري للطاقة الشمسية',
+      subtitle: 'توريد ألواح وبطاريات',
       iconEmoji: '🔆',
       tintBg: Color(0xFFFFF8E6),
       multiplier: 1.03,
+      products: _defaultProducts,
     ),
     _StoreInfo(
       name: 'متجر الحجاجي للطاقة الشمسية',
+      subtitle: 'عروض الإنفرترات والمضخات',
       iconEmoji: '⚡',
       tintBg: Color(0xFFEBF5FF),
       multiplier: 0.98,
+      products: _defaultProducts,
     ),
     _StoreInfo(
       name: 'متجر المقبلي للطاقة الشمسية',
+      subtitle: 'حلول بطاريات الليثيوم والجيل',
       iconEmoji: '🔋',
       tintBg: Color(0xFFE8F6EF),
       multiplier: 1.02,
+      products: _defaultProducts,
     ),
     _StoreInfo(
       name: 'الراعبي للطاقة الشمسية (Al-Raebi For Solar Energy)',
+      subtitle: 'منظومات متكاملة وتركيب',
       iconEmoji: '🌞',
       tintBg: Color(0xFFFFF3E0),
       multiplier: 1.04,
+      products: _defaultProducts,
     ),
     _StoreInfo(
       name: 'ملك الطاقة - حمود جرمان وأخوانة (GEN GARMAN)',
+      subtitle: 'تجهيزات الطاقة والإنفرترات',
       iconEmoji: '👑',
       tintBg: Color(0xFFF3E8FF),
       multiplier: 1.01,
+      products: _defaultProducts,
     ),
     _StoreInfo(
       name: 'مؤسسة الحمزي التجارية',
+      subtitle: 'كابلات ومستلزمات التمديد',
       iconEmoji: '🏬',
       tintBg: Color(0xFFE0F2FE),
       multiplier: 0.99,
+      products: _defaultProducts,
     ),
     _StoreInfo(
       name: 'أكتس لأنظمة الطاقة وحلولها (ACTES)',
+      subtitle: 'أنظمة صناعية وتجارية',
       iconEmoji: '🛠️',
       tintBg: Color(0xFFF1F5F9),
       multiplier: 1.05,
+      products: _defaultProducts,
     ),
   ];
 
   _StoreInfo _selectedStore = _stores.first;
-  String _panelBrand = 'تارينا';
-  String _batteryBrand = 'ليثيوم';
-  String _inverterBrand = 'Deye';
-  String _cableBrand = 'بحرة سعودي';
   bool _withInstall = true;
   bool _withGrounding = true;
 
@@ -116,17 +186,25 @@ class _StoreInvoiceScreenState extends State<StoreInvoiceScreen> {
   @override
   void initState() {
     super.initState();
-    _rateCtrl =
-        TextEditingController(text: samPrefs.exchangeRateYer.toStringAsFixed(0));
+    _rateCtrl = TextEditingController(
+      text: samPrefs.exchangeRateYer.toStringAsFixed(0),
+    );
     if (widget.defaultBaseUsd > 0) {
-      _cart.add(_CartItem(
-        title: widget.defaultSummary.isNotEmpty
-            ? widget.defaultSummary
-            : 'منظومة شمسية مخصصة',
-        brand: 'حسب الدراسة',
-        unitUsd: widget.defaultBaseUsd,
-        qty: 1,
-      ));
+      _cart.add(
+        _CartItem(
+          storeName: _selectedStore.name,
+          product: _StoreProduct(
+            id: 'study_base',
+            name: widget.defaultSummary.isNotEmpty
+                ? widget.defaultSummary
+                : 'دراسة منظومة شمسية',
+            category: 'دراسة',
+            spec: 'من الحاسبة',
+            baseUsd: widget.defaultBaseUsd,
+          ),
+          qty: 1,
+        ),
+      );
     }
   }
 
@@ -140,19 +218,273 @@ class _StoreInvoiceScreenState extends State<StoreInvoiceScreen> {
   double get _rateYer =>
       max(1.0, double.tryParse(_rateCtrl.text) ?? samPrefs.exchangeRateYer);
 
-  double get _cartBaseUsd =>
-      _cart.fold(0.0, (sum, item) => sum + (item.unitUsd * item.qty));
+  int get _cartCount => _cart.fold(0, (sum, item) => sum + item.qty);
+
+  double get _cartBaseUsd => _cart.fold(0.0, (sum, item) {
+        final store = _stores.firstWhere(
+          (s) => s.name == item.storeName,
+          orElse: () => _selectedStore,
+        );
+        return sum + (item.product.baseUsd * store.multiplier * item.qty);
+      });
 
   double get _subUsd {
-    final base = _cart.isNotEmpty ? _cartBaseUsd : widget.defaultBaseUsd;
     final groundingUsd = _withGrounding ? samPrefs.groundingUsd : 0.0;
-    return (base * _selectedStore.multiplier) + groundingUsd;
+    return _cartBaseUsd + groundingUsd;
   }
 
   double get _installUsd =>
       _withInstall ? (_subUsd * (samPrefs.installRatePct / 100.0)) : 0.0;
 
   double get _totalUsd => _subUsd + _installUsd;
+
+  void _addProductToCart(_StoreProduct product) {
+    final idx = _cart.indexWhere(
+      (c) => c.storeName == _selectedStore.name && c.product.id == product.id,
+    );
+    setState(() {
+      if (idx >= 0) {
+        _cart[idx].qty += 1;
+      } else {
+        _cart.add(_CartItem(storeName: _selectedStore.name, product: product));
+      }
+    });
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('تمت إضافة "${product.name}" إلى السلة'),
+        duration: const Duration(seconds: 1),
+      ),
+    );
+  }
+
+  void _openStoreProductsSheet(_StoreInfo store) {
+    setState(() => _selectedStore = store);
+    final categories = <String>{
+      'الكل',
+      ...store.products.map((p) => p.category),
+    }.toList();
+    String selectedCategory = 'الكل';
+
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setSheetState) {
+          final filteredProducts = selectedCategory == 'الكل'
+              ? store.products
+              : store.products
+                  .where((p) => p.category == selectedCategory)
+                  .toList();
+
+          return Directionality(
+            textDirection: TextDirection.rtl,
+            child: DraggableScrollableSheet(
+              expand: false,
+              initialChildSize: 0.76,
+              minChildSize: 0.48,
+              maxChildSize: 0.94,
+              builder: (_, controller) => Padding(
+                padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Container(
+                          width: 44,
+                          height: 44,
+                          decoration: BoxDecoration(
+                            color: store.tintBg,
+                            shape: BoxShape.circle,
+                          ),
+                          alignment: Alignment.center,
+                          child: Text(
+                            store.iconEmoji,
+                            style: const TextStyle(fontSize: 22),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                store.name,
+                                style: const TextStyle(
+                                  fontSize: 15.5,
+                                  fontWeight: FontWeight.bold,
+                                  color: _darkTeal,
+                                ),
+                              ),
+                              Text(
+                                store.subtitle,
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  color: Color(0xFF4B5563),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        IconButton(
+                          onPressed: () => Navigator.pop(ctx),
+                          icon: const Icon(Icons.close),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    SizedBox(
+                      height: 38,
+                      child: ListView.separated(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: categories.length,
+                        separatorBuilder: (_, __) => const SizedBox(width: 8),
+                        itemBuilder: (_, idx) {
+                          final cat = categories[idx];
+                          final isSelected = cat == selectedCategory;
+                          return ChoiceChip(
+                            label: Text(
+                              cat,
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: isSelected
+                                    ? FontWeight.bold
+                                    : FontWeight.w500,
+                                color: isSelected ? Colors.white : _darkTeal,
+                              ),
+                            ),
+                            selected: isSelected,
+                            selectedColor: _darkTeal,
+                            backgroundColor: const Color(0xFFEAF2F3),
+                            showCheckmark: false,
+                            side: BorderSide(
+                              color: isSelected
+                                  ? _darkTeal
+                                  : const Color(0xFFCBD5E1),
+                            ),
+                            onSelected: (_) {
+                              setSheetState(() {
+                                selectedCategory = cat;
+                              });
+                            },
+                          );
+                        },
+                      ),
+                    ),
+                    const Divider(height: 20),
+                    Expanded(
+                      child: filteredProducts.isEmpty
+                          ? const Center(
+                              child: Text(
+                                'لا توجد منتجات في هذا القسم حالياً',
+                                style: TextStyle(
+                                  color: Color(0xFF6B7280),
+                                  fontSize: 14,
+                                ),
+                              ),
+                            )
+                          : ListView.separated(
+                              controller: controller,
+                              itemCount: filteredProducts.length,
+                              separatorBuilder: (_, __) =>
+                                  const SizedBox(height: 10),
+                              itemBuilder: (_, i) {
+                                final product = filteredProducts[i];
+                                final priceUsd =
+                                    product.baseUsd * store.multiplier;
+                                return Container(
+                                  padding: const EdgeInsets.all(12),
+                                  decoration: BoxDecoration(
+                                    color: const Color(0xFFF8FAFC),
+                                    borderRadius: BorderRadius.circular(14),
+                                    border: Border.all(
+                                      color: const Color(0xFFE2E8F0),
+                                    ),
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              product.name,
+                                              style: const TextStyle(
+                                                fontWeight: FontWeight.bold,
+                                                fontSize: 14,
+                                                color: Color(0xFF111827),
+                                              ),
+                                            ),
+                                            const SizedBox(height: 3),
+                                            Text(
+                                              '${product.category} • ${product.spec}',
+                                              style: const TextStyle(
+                                                fontSize: 12,
+                                                color: Color(0xFF4B5563),
+                                              ),
+                                            ),
+                                            const SizedBox(height: 5),
+                                            Text(
+                                              '\$${priceUsd.toStringAsFixed(0)} • ${formatYer(priceUsd * _rateYer, lang: samPrefs.lang)}',
+                                              style: const TextStyle(
+                                                fontWeight: FontWeight.bold,
+                                                color: _solarGreen,
+                                                fontSize: 13,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      const SizedBox(width: 8),
+                                      FilledButton(
+                                        style: FilledButton.styleFrom(
+                                          backgroundColor: _darkTeal,
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 12,
+                                            vertical: 10,
+                                          ),
+                                        ),
+                                        onPressed: () {
+                                          _addProductToCart(product);
+                                          setSheetState(() {});
+                                        },
+                                        child: const Text('إضافة'),
+                                      ),
+                                    ],
+                                  ),
+                                );
+                              },
+                            ),
+                    ),
+                    const SizedBox(height: 10),
+                    SizedBox(
+                      width: double.infinity,
+                      height: 46,
+                      child: FilledButton.icon(
+                        style: FilledButton.styleFrom(
+                          backgroundColor: _solarGreen,
+                        ),
+                        onPressed: () {
+                          Navigator.pop(ctx);
+                          _openCartSheet();
+                        },
+                        icon: const Icon(Icons.shopping_cart_checkout),
+                        label: Text('عرض السلة والفاتورة ($_cartCount)'),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
 
   String _buildInvoiceText() {
     final phone = _phoneCtrl.text.trim();
@@ -162,8 +494,7 @@ class _StoreInvoiceScreenState extends State<StoreInvoiceScreen> {
       if (widget.defaultSummary.isNotEmpty)
         'تفاصيل الدراسة: ${widget.defaultSummary}',
       if (_cart.isNotEmpty)
-        'العناصر: ${_cart.map((e) => "${e.title} (×${e.qty})").join("، ")}',
-      'الماركات: ألواح $_panelBrand | بطارية $_batteryBrand | إنفرتر $_inverterBrand | أسلاك $_cableBrand',
+        'المنتجات: ${_cart.map((e) => "${e.product.name} (${e.storeName}) ×${e.qty}").join("، ")}',
       'سعر الصرف: ${_rateYer.toStringAsFixed(0)} ر.ي / \$',
       'التكلفة الأساسية: \$${_subUsd.toStringAsFixed(2)} (${formatYer(_subUsd * _rateYer, lang: samPrefs.lang)})',
       'التركيب: \$${_installUsd.toStringAsFixed(2)} (${formatYer(_installUsd * _rateYer, lang: samPrefs.lang)})',
@@ -213,33 +544,56 @@ class _StoreInvoiceScreenState extends State<StoreInvoiceScreen> {
                       ],
                     ),
                     Text(
-                      'المتجر المختار: ${_selectedStore.name}',
+                      'المتجر المعتمد: ${_selectedStore.name}',
                       style: const TextStyle(
                         fontWeight: FontWeight.w600,
                         color: _solarGreen,
                       ),
                     ),
-                    const Divider(height: 20),
+                    const Divider(height: 18),
                     if (_cart.isEmpty)
                       const Padding(
                         padding: EdgeInsets.symmetric(vertical: 12),
-                        child: Text('السلة فارغة حالياً. يمكنك إضافة عناصر أو إرسال الدراسة الحالية.'),
+                        child: Text(
+                          'السلة فارغة حالياً. اضغط على أي متجر لاختيار المنتجات.',
+                        ),
                       )
                     else
                       ..._cart.map(
                         (item) => ListTile(
                           contentPadding: EdgeInsets.zero,
-                          title: Text(item.title,
-                              style: const TextStyle(fontWeight: FontWeight.bold)),
-                          subtitle: Text(
-                            '${item.brand} • \$${item.unitUsd.toStringAsFixed(0)} × ${item.qty}',
+                          title: Text(
+                            item.product.name,
+                            style: const TextStyle(fontWeight: FontWeight.bold),
                           ),
-                          trailing: IconButton(
-                            icon: const Icon(Icons.delete_outline, color: Colors.redAccent),
-                            onPressed: () {
-                              setState(() => _cart.remove(item));
-                              setSheetState(() {});
-                            },
+                          subtitle: Text('${item.storeName} • ×${item.qty}'),
+                          trailing: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              IconButton(
+                                icon: const Icon(Icons.remove_circle_outline),
+                                onPressed: () {
+                                  setState(() {
+                                    if (item.qty > 1) {
+                                      item.qty -= 1;
+                                    } else {
+                                      _cart.remove(item);
+                                    }
+                                  });
+                                  setSheetState(() {});
+                                },
+                              ),
+                              IconButton(
+                                icon: const Icon(
+                                  Icons.delete_outline,
+                                  color: Colors.redAccent,
+                                ),
+                                onPressed: () {
+                                  setState(() => _cart.remove(item));
+                                  setSheetState(() {});
+                                },
+                              ),
+                            ],
                           ),
                         ),
                       ),
@@ -327,7 +681,8 @@ class _StoreInvoiceScreenState extends State<StoreInvoiceScreen> {
                             ),
                             onPressed: () async {
                               await Clipboard.setData(
-                                  ClipboardData(text: invoiceText));
+                                ClipboardData(text: invoiceText),
+                              );
                               if (!ctx.mounted) return;
                               Navigator.pop(ctx);
                               if (!mounted) return;
@@ -347,12 +702,11 @@ class _StoreInvoiceScreenState extends State<StoreInvoiceScreen> {
                         OutlinedButton.icon(
                           onPressed: () async {
                             await Clipboard.setData(
-                                ClipboardData(text: invoiceText));
+                              ClipboardData(text: invoiceText),
+                            );
                             if (!ctx.mounted) return;
                             ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text('تم نسخ نص الفاتورة'),
-                              ),
+                              const SnackBar(content: Text('تم نسخ نص الفاتورة')),
                             );
                           },
                           icon: const Icon(Icons.copy_all),
@@ -419,7 +773,6 @@ class _StoreInvoiceScreenState extends State<StoreInvoiceScreen> {
         body: ListView(
           padding: const EdgeInsets.all(14),
           children: [
-            // 1) Cart Summary Card (matching the web UI)
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
@@ -437,7 +790,7 @@ class _StoreInvoiceScreenState extends State<StoreInvoiceScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'سلة المشتريات: ${_cart.length} عنصر',
+                    'سلة المشتريات: $_cartCount عنصر',
                     style: TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.bold,
@@ -467,7 +820,7 @@ class _StoreInvoiceScreenState extends State<StoreInvoiceScreen> {
                       onPressed: _openCartSheet,
                       icon: const Icon(Icons.shopping_cart_outlined),
                       label: Text(
-                        'عرض السلة والفاتورة (${_cart.length})',
+                        'عرض السلة والفاتورة ($_cartCount)',
                         style: const TextStyle(fontWeight: FontWeight.bold),
                       ),
                     ),
@@ -476,8 +829,6 @@ class _StoreInvoiceScreenState extends State<StoreInvoiceScreen> {
               ),
             ),
             const SizedBox(height: 16),
-
-            // 2) Stores Grid Card (matching the web UI)
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
@@ -519,13 +870,13 @@ class _StoreInvoiceScreenState extends State<StoreInvoiceScreen> {
                       final isSelected = store.name == _selectedStore.name;
                       return InkWell(
                         borderRadius: BorderRadius.circular(16),
-                        onTap: () {
-                          setState(() => _selectedStore = store);
-                        },
+                        onTap: () => _openStoreProductsSheet(store),
                         child: AnimatedContainer(
                           duration: const Duration(milliseconds: 180),
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 10, vertical: 14),
+                            horizontal: 10,
+                            vertical: 14,
+                          ),
                           decoration: BoxDecoration(
                             color: isSelected
                                 ? const Color(0xFFEAF7F0)
@@ -563,9 +914,7 @@ class _StoreInvoiceScreenState extends State<StoreInvoiceScreen> {
                                 style: TextStyle(
                                   fontSize: 13.5,
                                   fontWeight: FontWeight.bold,
-                                  color: isSelected
-                                      ? _darkTeal
-                                      : titleColor,
+                                  color: isSelected ? _darkTeal : titleColor,
                                   height: 1.3,
                                 ),
                               ),
@@ -576,97 +925,6 @@ class _StoreInvoiceScreenState extends State<StoreInvoiceScreen> {
                     },
                   ),
                 ],
-              ),
-            ),
-            const SizedBox(height: 16),
-
-            // 3) Quick Brand Selection
-            Card(
-              color: cardBg,
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16)),
-              child: Padding(
-                padding: const EdgeInsets.all(14),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'خيارات الماركات السريعة للمتجر المختار',
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 15,
-                        color: titleColor,
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    DropdownButtonFormField<String>(
-                      value: _panelBrand,
-                      isExpanded: true,
-                      decoration: const InputDecoration(
-                        labelText: 'ماركة الألواح',
-                        border: OutlineInputBorder(),
-                        isDense: true,
-                      ),
-                      items: const ['تارينا', 'جينكو', 'جي اي']
-                          .map((b) => DropdownMenuItem(value: b, child: Text(b)))
-                          .toList(),
-                      onChanged: (v) =>
-                          setState(() => _panelBrand = v ?? 'تارينا'),
-                    ),
-                    const SizedBox(height: 8),
-                    DropdownButtonFormField<String>(
-                      value: _batteryBrand,
-                      isExpanded: true,
-                      decoration: const InputDecoration(
-                        labelText: 'ماركة البطارية',
-                        border: OutlineInputBorder(),
-                        isDense: true,
-                      ),
-                      items: const ['ليثيوم', 'جيل', 'اسيت']
-                          .map((b) => DropdownMenuItem(value: b, child: Text(b)))
-                          .toList(),
-                      onChanged: (v) =>
-                          setState(() => _batteryBrand = v ?? 'ليثيوم'),
-                    ),
-                    const SizedBox(height: 8),
-                    DropdownButtonFormField<String>(
-                      value: _inverterBrand,
-                      isExpanded: true,
-                      decoration: const InputDecoration(
-                        labelText: 'ماركة الإنفرتر',
-                        border: OutlineInputBorder(),
-                        isDense: true,
-                      ),
-                      items: const ['Deye', 'Growatt', 'SOFAR', 'Huawei']
-                          .map((b) => DropdownMenuItem(value: b, child: Text(b)))
-                          .toList(),
-                      onChanged: (v) =>
-                          setState(() => _inverterBrand = v ?? 'Deye'),
-                    ),
-                    const SizedBox(height: 8),
-                    DropdownButtonFormField<String>(
-                      value: _cableBrand,
-                      isExpanded: true,
-                      decoration: const InputDecoration(
-                        labelText: 'ماركة الأسلاك',
-                        border: OutlineInputBorder(),
-                        isDense: true,
-                      ),
-                      items: const [
-                        'بحرة سعودي',
-                        'اسباني',
-                        'ماليزي',
-                        'صيني',
-                        'نوكبا سعودر',
-                        'نوكيا صيني'
-                      ]
-                          .map((b) => DropdownMenuItem(value: b, child: Text(b)))
-                          .toList(),
-                      onChanged: (v) =>
-                          setState(() => _cableBrand = v ?? 'بحرة سعودي'),
-                    ),
-                  ],
-                ),
               ),
             ),
           ],
