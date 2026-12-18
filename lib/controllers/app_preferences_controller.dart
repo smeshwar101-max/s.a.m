@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/study_models.dart';
 
-String formatYer(double amount) {
+String formatYer(double amount, {String lang = 'ar'}) {
   final rounded = amount.round();
   final str = rounded.toString();
   final buf = StringBuffer();
@@ -14,31 +14,57 @@ String formatYer(double amount) {
     }
     buf.write(str[i]);
   }
-  return '${buf.toString()} ر.ي';
+  return lang == 'en' ? '${buf.toString()} YER' : '${buf.toString()} ر.ي';
 }
 
 class AppPreferencesController extends ChangeNotifier {
   static const _kDarkMode = 'sam_dark_mode';
+  static const _kLang = 'sam_lang';
   static const _kInstallRate = 'sam_install_rate_pct';
   static const _kGroundingUsd = 'sam_grounding_usd';
   static const _kExchangeRateYer = 'sam_exchange_rate_yer';
-  static const _kOwnerInfo = 'sam_owner_info';
+  static const _kSessionName = 'sam_session_name';
+  static const _kSessionEmail = 'sam_session_email';
+  static const _kIsGuest = 'sam_is_guest';
   static const _kStudiesJson = 'sam_saved_studies_v1';
 
+  static const String defaultOwnerInfo = 'صادق مشوار — SAM Calc';
+
   bool isDarkMode = false;
+  String lang = 'ar';
   double installRatePct = 12.0;
   double groundingUsd = 140.0;
   double exchangeRateYer = 530.0;
-  String ownerInfo = '';
+  String ownerInfo = defaultOwnerInfo;
+  String sessionName = 'صادق مشوار';
+  String sessionEmail = 'Sadekmushwar@gmail.com';
+  bool isGuest = false;
   final List<SavedStudyRecord> savedStudies = [];
+
+  bool get isEnglish => lang == 'en';
+
+  String get greetingName {
+    final raw = sessionName.trim();
+    if (raw.isEmpty || raw.toLowerCase() == 'sadekmushwar') return 'صادق مشوار';
+    return raw;
+  }
+
+  String get greetingText {
+    return isEnglish ? 'Welcome, $greetingName' : 'مرحبا $greetingName';
+  }
 
   Future<void> loadSavedPreferences() async {
     final prefs = await SharedPreferences.getInstance();
     isDarkMode = prefs.getBool(_kDarkMode) ?? false;
+    final savedLang = prefs.getString(_kLang) ?? 'ar';
+    lang = savedLang == 'en' ? 'en' : 'ar';
     installRatePct = (prefs.getDouble(_kInstallRate) ?? 12.0).clamp(0.0, 50.0);
     groundingUsd = (prefs.getDouble(_kGroundingUsd) ?? 140.0).clamp(0.0, 2000.0);
     exchangeRateYer = (prefs.getDouble(_kExchangeRateYer) ?? 530.0).clamp(1.0, 100000.0);
-    ownerInfo = prefs.getString(_kOwnerInfo) ?? '';
+    ownerInfo = defaultOwnerInfo;
+    sessionName = prefs.getString(_kSessionName) ?? 'صادق مشوار';
+    sessionEmail = prefs.getString(_kSessionEmail) ?? 'Sadekmushwar@gmail.com';
+    isGuest = prefs.getBool(_kIsGuest) ?? false;
 
     final rawStudies = prefs.getString(_kStudiesJson);
     savedStudies.clear();
@@ -54,6 +80,29 @@ class AppPreferencesController extends ChangeNotifier {
         }
       } catch (_) {}
     }
+  }
+
+  Future<void> setLoggedInSession({
+    required String name,
+    required String email,
+    required bool isGuest,
+  }) async {
+    sessionName = name.trim().isEmpty ? (isGuest ? 'زائر' : 'صادق مشوار') : name.trim();
+    sessionEmail = email.trim();
+    this.isGuest = isGuest;
+    ownerInfo = defaultOwnerInfo;
+    notifyListeners();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_kSessionName, sessionName);
+    await prefs.setString(_kSessionEmail, sessionEmail);
+    await prefs.setBool(_kIsGuest, this.isGuest);
+  }
+
+  Future<void> setLanguage(String newLang) async {
+    lang = newLang == 'en' ? 'en' : 'ar';
+    notifyListeners();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_kLang, lang);
   }
 
   Future<void> _persistStudies() async {
@@ -91,22 +140,21 @@ class AppPreferencesController extends ChangeNotifier {
   Future<void> saveAll({
     required bool darkMode,
     required double exchangeRate,
-    required String ownerDetails,
+    required String language,
   }) async {
     isDarkMode = darkMode;
     exchangeRateYer = exchangeRate.clamp(1.0, 100000.0);
-    ownerInfo = ownerDetails.trim();
+    lang = language == 'en' ? 'en' : 'ar';
+    ownerInfo = defaultOwnerInfo;
     notifyListeners();
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_kDarkMode, isDarkMode);
     await prefs.setDouble(_kExchangeRateYer, exchangeRateYer);
-    await prefs.setString(_kOwnerInfo, ownerInfo);
+    await prefs.setString(_kLang, lang);
   }
 }
 
 final AppPreferencesController samPrefs = AppPreferencesController();
-
-
 
 double calcStandardCableMm2({
   required double amps,
