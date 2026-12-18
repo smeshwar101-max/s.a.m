@@ -1,1 +1,2194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAM Calc</title>
+  <style>
+    :root {
+      --primary: #0D3B46;
+      --primary-2: #145363;
+      --accent: #2E8B57;
+      --gold: #F5B014;
+      --bg: #EEF3F5;
+      --card: #FFFFFF;
+      --text: #132A31;
+      --muted: #5A6B70;
+      --border: rgba(13, 59, 70, 0.14);
+      --soft-green: #EAF7F0;
+      --shadow: 0 2px 10px rgba(13, 59, 70, 0.08);
+    }
 
+    body.dark {
+      --primary: #1A6B52;
+      --primary-2: #0F4636;
+      --accent: #38A169;
+      --gold: #F5B014;
+      --bg: #0B161B;
+      --card: #132229;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --border: rgba(255, 255, 255, 0.12);
+      --soft-green: #143328;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Cairo", "Noto Sans Arabic", "Segoe UI", Roboto, Tahoma, sans-serif !important;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      max-width: 900px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-bar {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      padding: 18px 18px;
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .top-bar-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-logo-img {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #FFFFFF;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .login-logo-img {
+      width: 118px;
+      height: 118px;
+      border-radius: 18px;
+      object-fit: cover;
+      background: #FFFFFF;
+      border: 2px solid var(--gold);
+      box-shadow: var(--shadow);
+      margin: 0 auto 10px;
+      display: block;
+    }
+
+    .top-title {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-subtitle {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.82);
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .content-area {
+      padding: 14px;
+      flex: 1;
+    }
+
+    .grid-2col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.14s ease, border-color 0.14s ease;
+      min-height: 155px;
+    }
+
+    .feature-card:active {
+      transform: scale(0.98);
+    }
+
+    .feature-card:hover {
+      border-color: var(--accent);
+    }
+
+    .feature-icon-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 25px;
+      margin-bottom: 10px;
+    }
+
+    .feature-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .feature-desc {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-result {
+      background: var(--soft-green);
+      border: 1px solid rgba(46, 139, 87, 0.3);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .field-group {
+      margin-bottom: 10px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="email"],
+    input[type="password"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 13.5px;
+      font-family: "Cairo", "Noto Sans Arabic", "Segoe UI", Roboto, Tahoma, sans-serif !important;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: none;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-2);
+    }
+
+    .btn-accent {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-outline {
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--primary);
+      background: transparent;
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .row-flex {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .row-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+      gap: 10px;
+    }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 12.5px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .login-box {
+      max-width: 430px;
+      margin: 18px auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .login-badge-wrap {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      color: var(--text);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #132A31;
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      z-index: 80;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .store-icon-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      gap: 6px;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .store-icon-card:hover {
+      border-color: var(--accent);
+    }
+
+    .store-icon-card.selected {
+      border-color: var(--accent);
+      background: var(--soft-green);
+    }
+
+    .section-tabs-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+
+    .section-tab-btn {
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .section-tab-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .product-item-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .product-top-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .product-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--soft-green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--card);
+    }
+
+    .qty-step-btn {
+      width: 34px;
+      height: 36px;
+      border: none;
+      background: rgba(13, 59, 70, 0.08);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .qty-step-input {
+      width: 46px;
+      height: 36px;
+      border: none !important;
+      outline: none !important;
+      text-align: center;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 0 !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+    }
+  
+    *, *::before, *::after,
+    input, select, textarea, button, label, option, table, td, th, div, span, p, h1, h2, h3, h4,
+    .feature-icon-circle, .product-icon-box, .store-icon-card, .chip, .section-tab-btn, .qty-step-btn, .qty-step-input {
+      font-family: "Cairo", "Noto Sans Arabic", "Segoe UI", Roboto, Tahoma, sans-serif !important;
+    }
+    input::placeholder, textarea::placeholder {
+      font-family: "Cairo", "Noto Sans Arabic", "Segoe UI", Roboto, Tahoma, sans-serif !important;
+    }
+
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app" class="app-shell"></div>
+  <div id="modal-root"></div>
+  <div id="toast-root"></div>
+
+  <script>
+    const SAM_LOGO_SRC = "data:image/png;base64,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";
+    const DEFAULT_OWNER_INFO = "صادق مشوار — SAM Calc";
+    const STORAGE_KEY = "sam_calc_v1_state_v1";
+
+    const DEFAULT_STATE = {
+      screen: "login",
+      lang: "ar",
+      darkMode: false,
+      installRatePct: 12.0,
+      groundingUsd: 140.0,
+      exchangeRateYer: 530.0,
+      ownerInfo: DEFAULT_OWNER_INFO,
+      sessionName: "صادق مشوار",
+      sessionEmail: "Sadekmushwar@gmail.com",
+      sessionPhone: "",
+      isGuest: false,
+      savedStudies: [],
+      selectedStore: "متجر سام انرجي (Sam Energy)",
+      storeCatalogOpen: false,
+      activeStoreSection: "panels",
+      viewAllStoreSections: false,
+      productQuantities: {},
+      cartItems: [],
+      cartModalOpen: false,
+      home: {
+        psh: "",
+        batteryType: "",
+        voltMode: "",
+        panelWatts: "",
+        pvDist: "",
+        batDist: "",
+        pvCopper: "",
+        batCopper: "",
+        appliances: [],
+        resultSummary: "",
+        lastUsd: 0
+      },
+      factory: {
+        threePhase: "",
+        psh: "",
+        panelWatts: "",
+        copper: "",
+        hp: "",
+        hrs: "",
+        dist: "",
+        resultSummary: "",
+        lastUsd: 0
+      },
+      pump: {
+        depth: "",
+        tank: "",
+        flow: "",
+        pipeLen: "",
+        pipeInch: "",
+        panelWatts: "",
+        cableDist: "",
+        copper: "",
+        resultSummary: "",
+        lastUsd: 0
+      },
+      studiesFilter: "الكل",
+      instructionsCat: "guide",
+      selectedTopicTitle: ""
+    };
+
+    const STORE_MULTIPLIERS = {
+      "متجر سام انرجي (Sam Energy)": 1.00,
+      "متجر البكري للطاقة الشمسية": 1.03,
+      "متجر الحجاجي للطاقة الشمسية": 0.98,
+      "متجر المقبلي للطاقة الشمسية": 1.02,
+      "الراعبي للطاقة الشمسية (Al-Raebi For Solar Energy)": 1.04,
+      "ملك الطاقة - حمود جرمان وأخوانة (GEN GARMAN)": 1.01,
+      "مؤسسة الحمزي التجارية": 0.99,
+      "أكتس لأنظمة الطاقة وحلولها (ACTES)": 1.05
+    };
+
+    const STORE_ICONS = {
+      "متجر سام انرجي (Sam Energy)": "☀️",
+      "متجر البكري للطاقة الشمسية": "🔆",
+      "متجر الحجاجي للطاقة الشمسية": "⚡",
+      "متجر المقبلي للطاقة الشمسية": "🔋",
+      "الراعبي للطاقة الشمسية (Al-Raebi For Solar Energy)": "🌞",
+      "ملك الطاقة - حمود جرمان وأخوانة (GEN GARMAN)": "👑",
+      "مؤسسة الحمزي التجارية": "🏢",
+      "أكتس لأنظمة الطاقة وحلولها (ACTES)": "🛠️"
+    };
+
+    const STORE_SECTIONS = [
+      { id: "panels", label: "1- قسم الواح الطاقة الشمسية", icon: "☀️" },
+      { id: "inverters", label: "2- قسم الانفرترات", icon: "⚡" },
+      { id: "pumps", label: "3- قسم الغطاسات", icon: "💧" },
+      { id: "cables", label: "4- قسم الكابلات", icon: "🔌" },
+      { id: "accessories", label: "5- قسم الاكسسوارات", icon: "🔩" }
+    ];
+
+    const STORE_PRODUCTS = [
+      { id: "pnl_trina_720", section: "panels", icon: "☀️", name: "1/ الواح تارينا 720", size: "720W • Trina Solar", baseUsd: 185.0 },
+      { id: "pnl_trina_715", section: "panels", icon: "☀️", name: "2/ الواح تارينا 715", size: "715W • Trina Solar", baseUsd: 180.0 },
+      { id: "pnl_trina_550", section: "panels", icon: "☀️", name: "3/ الواح تارينا 550", size: "550W • Trina Solar", baseUsd: 142.0 },
+      { id: "pnl_longi_650", section: "panels", icon: "🔆", name: "4/ الواح لونجي 650", size: "650W • LONGi Solar", baseUsd: 168.0 },
+      { id: "pnl_ja_550", section: "panels", icon: "⚡", name: "5/ الواح جي اية 550", size: "550W • JA Solar", baseUsd: 140.0 },
+
+      { id: "inv_deye_5k", section: "inverters", icon: "⚡", name: "إنفرتر Deye هجين 5kW", size: "5kW • 48V Single Phase", baseUsd: 780.0 },
+      { id: "inv_deye_8k", section: "inverters", icon: "⚡", name: "إنفرتر Deye هجين 8kW", size: "8kW • 48V Hybrid", baseUsd: 1180.0 },
+      { id: "inv_sofar_10k", section: "inverters", icon: "🔌", name: "إنفرتر SOFAR ثلاثي الطور 10kW", size: "10kW • 380V 3-Phase", baseUsd: 1350.0 },
+      { id: "inv_growatt_6k", section: "inverters", icon: "🔋", name: "إنفرتر Growatt شمسي 6kW", size: "6kW • 48V Pure Sine", baseUsd: 860.0 },
+      { id: "inv_vfd_15k", section: "inverters", icon: "🌀", name: "إنفرتر مضخات شمسية VFD 15kW", size: "15kW • 380V Solar Pump", baseUsd: 1420.0 },
+
+      { id: "pmp_2hp", section: "pumps", icon: "💧", name: "غطاس مياه شمسية 2HP", size: "2HP (1.5kW) • 4 إنش", baseUsd: 520.0 },
+      { id: "pmp_4hp", section: "pumps", icon: "💦", name: "غطاس مياه شمسية 4HP", size: "4HP (3.0kW) • 4 إنش", baseUsd: 790.0 },
+      { id: "pmp_7_5hp", section: "pumps", icon: "🌊", name: "غطاس مياه شمسية 7.5HP", size: "7.5HP (5.5kW) • 6 إنش", baseUsd: 1240.0 },
+      { id: "pmp_15hp", section: "pumps", icon: "⛲", name: "غطاس مياه شمسية 15HP", size: "15HP (11kW) • 380V 6 إنش", baseUsd: 1980.0 },
+
+      { id: "cab_cu_6", section: "cables", icon: "🔌", name: "كابل نحاس بحرة", size: "6 mm²", baseUsd: 95.0 },
+      { id: "cab_cu_16", section: "cables", icon: "🔌", name: "كابل نحاس بحرة", size: "16 mm²", baseUsd: 220.0 },
+      { id: "cab_cu_35", section: "cables", icon: "🔌", name: "كابل نحاس بحرة", size: "35 mm²", baseUsd: 450.0 },
+      { id: "cab_cu_50", section: "cables", icon: "🔌", name: "كابل نحاس بحرة", size: "50 mm²", baseUsd: 620.0 },
+      { id: "cab_al_25", section: "cables", icon: "🧵", name: "كابل ألمنيوم", size: "25 mm²", baseUsd: 165.0 },
+      { id: "cab_al_50", section: "cables", icon: "🧵", name: "كابل ألمنيوم", size: "50 mm²", baseUsd: 290.0 },
+      { id: "cab_al_95", section: "cables", icon: "🧵", name: "كابل ألمنيوم", size: "95 mm²", baseUsd: 510.0 },
+
+      { id: "acc_lug_6", section: "accessories", icon: "🔩", name: "خوصة طرفية نحاس", size: "مقاس 6 mm²", baseUsd: 1.5 },
+      { id: "acc_lug_10", section: "accessories", icon: "🔩", name: "خوصة طرفية نحاس", size: "مقاس 10 mm²", baseUsd: 2.0 },
+      { id: "acc_lug_16", section: "accessories", icon: "🔩", name: "خوصة طرفية نحاس", size: "مقاس 16 mm²", baseUsd: 2.5 },
+      { id: "acc_lug_25", section: "accessories", icon: "🔩", name: "خوصة طرفية نحاس", size: "مقاس 25 mm²", baseUsd: 3.5 },
+      { id: "acc_lug_35", section: "accessories", icon: "🔩", name: "خوصة طرفية نحاس", size: "مقاس 35 mm²", baseUsd: 4.5 },
+      { id: "acc_lug_50", section: "accessories", icon: "🔩", name: "خوصة طرفية نحاس", size: "مقاس 50 mm²", baseUsd: 6.0 },
+      { id: "acc_lug_60", section: "accessories", icon: "🔩", name: "خوصة طرفية نحاس", size: "مقاس 60 mm²", baseUsd: 7.5 },
+      { id: "acc_earth_rod", section: "accessories", icon: "⚓", name: "منظومة تأريض (قضيب نحاس مطلي)", size: "1.5m - 2.4m Earthing Kit", baseUsd: 85.0 },
+      { id: "acc_spd_dc", section: "accessories", icon: "🛡️", name: "منظومة تأريض وحماية صواعق DC/AC SPD", size: "1000V DC / 40kA Surge", baseUsd: 110.0 },
+      { id: "acc_ground_grid", section: "accessories", icon: "🌐", name: "منظومة تأريض متكاملة للآبار والمنشآت", size: "Full Grounding & Lightning System", baseUsd: 240.0 }
+    ];
+
+    const INSTRUCTION_TOPICS = [
+      {
+            "cat": "guide",
+            "icon": "☀️",
+            "title": "مكونات النظام الشمسي",
+            "sub": "تعرف على الأجزاء الأساسية لأي نظام شمسي.",
+            "body": "1. الألواح الشمسية (Solar Panels): تقوم بتحويل ضوء الشمس إلى طاقة كهربائية مستمرة (DC)، وهي قلب النظام وتحدد قدرته القصوى.\\n2. منظم الشحن (Charge Controller): يتحكم في تدفق الطاقة من الألواح إلى البطاريات لحمايتها من الشحن الزائد والتفريغ العميق، مما يطيل عمر البطارية.\\nتصنيف منظمات الشحن:\\n• PWM (Pulse Width Modulation): أقل تكلفة وفعال مع أنظمة الجهد المطابق.\\n• MPPT (Maximum Power Point Tracking): أكثر كفاءة (يستخرج طاقة أكبر بنسبة 15-30%) ومناسب للأنظمة التي تختلف فيها جهود الألواح عن جهد البطارية.\\n3. البطاريات (Batteries): تخزن الطاقة الكهربائية لاستخدامها في الليل أو الأيام الغائمة، ويجب اختيار نوع وسعة البطارية بناءً على الأحمال ووقت التشغيل المطلوب.\\n4. الإنفرتر (Inverter): يحول التيار المستمر (DC) من البطاريات إلى تيار متردد (AC) لتشغيل الأجهزة المنزلية. العواكس المتقدمة (Hybrid) يمكنها أيضاً إدارة الشحن وتوزيع الطاقة بين الشبكة والألواح والبطاريات.\\n5. أسلاك النظام ومعدات الحماية (Wiring & Safety): ضرورية لسلامة وكفاءة النظام؛ يجب أن تكون الأسلاك والكابلات ذات مقطع مناسب لتقليل فقدان الطاقة وتجنب ارتفاع الحرارة ومقاومة للأشعة فوق البنفسجية (UV)، وتُستخدم المفاتيح والقواطع (Breakers/Fuses) لحماية المكونات من التيارات الزائدة والقصر على جانبي DC وAC."
+      },
+      {
+            "cat": "guide",
+            "icon": "🔆",
+            "title": "أنواع الألواح الشمسية",
+            "sub": "الفرق بين الألواح المونو، البولي، وThin Film.",
+            "body": "1. الألواح أحادية البلورة (Monocrystalline - Mono): تُعد الأكثر كفاءة (17-22%) والأعلى سعراً، وتتميز بلونها الأسود الداكن ومظهرها المتجانس. الميزات: تتطلب مساحة أقل لتوليد نفس القدرة ولديها أداء حراري أفضل قليلاً (تتأثر بالحرارة بدرجة أقل)، مما يجعلها الخيار الأفضل للأنظمة المنزلية ذات المساحة المحدودة.\\n2. الألواح متعددة البلورات (Polycrystalline - Poly): أقل كفاءة وسعراً من المونو (15-17%)، وتتميز بلونها الأزرق ومظهرها غير المتجانس. الميزات: خيار أكثر اقتصادية وتُستخدم في المشاريع الكبيرة حيث تتوفر مساحة واسعة ولا تكون الكفاءة القصوى هي الأولوية الأولى.\\n3. الألواح الرقيقة (Thin Film): الأقل كفاءة بين الأنواع الثلاثة (7-13%)، لكنها الأرخص والأكثر مرونة وخفة في الوزن. التطبيق: تُستخدم في التطبيقات الصناعية الكبيرة أو في الأسطح التي لا تتحمل وزناً كبيراً أو في المنتجات الصغيرة نظراً لمرونتها.\\nملخص المقارنة بين Mono و Poly: في الوقت الحالي تعتبر الألواح أحادية البلورة (Mono) هي الخيار السائد والأفضل لمعظم الاستخدامات المنزلية والتجارية نظراً لكفاءتها العالية واستغلالها الأمثل للمساحة."
+      },
+      {
+            "cat": "guide",
+            "icon": "🔋",
+            "title": "أنواع البطاريات",
+            "sub": "تعرف على الأنواع الشائعة مثل الليثيوم والجل.",
+            "body": "1. بطاريات الليثيوم أيون (Lithium-Ion): تتميز بأعلى عمر افتراضي (دورة حياة) وكفاءة عالية، وتتيح لك التفريغ العميق (DoD) حتى 90-100%، وتُعد الأعلى في كثافة الطاقة (خفيفة الوزن وصغيرة الحجم)، لكنها الأعلى سعراً وتتطلب نظام إدارة بطارية (BMS).\\n2. بطاريات الجل (Gel): بطاريات محكمة الغلق ولا تحتاج إلى صيانة، مناسبة للتفريغ العميق وتتحمل الحرارة جيداً. يُوصى بالحفاظ على عمق تفريغ لا يتجاوز 50-80% لضمان عمرها الطويل.\\n3. بطاريات AGM (Absorbed Glass Mat): نوع آخر من البطاريات محكمة الغلق، أفضل في تقديم تيارات عالية لحظية (كبدء تشغيل المحركات)، ذات مقاومة اهتزازات جيدة وتتحمل التفريغ حتى 50%، ولكنها حساسة للشحن الزائد.\\n4. بطاريات الرصاص الحمضية السائلة (Flooded Lead-Acid): النوع التقليدي والأرخص، تحتاج إلى صيانة دورية وإضافة الماء المقطر وتتطلب تهوية جيدة (تطلق غاز الهيدروجين)، ولا تتحمل التفريغ العميق (الحد الأقصى 30-50%) وهي الأثقل والأضخم حجماً."
+      },
+      {
+            "cat": "guide",
+            "icon": "🛠️",
+            "title": "طرق صيانة النظام",
+            "sub": "نصائح للحفاظ على كفاءة نظامك الشمسي.",
+            "body": "1. تنظيف الألواح (Solar Panels): يجب تنظيف الألواح بانتظام (شهرية في المناطق المغبرة) لإزالة الأوساخ التي تقلل الكفاءة. تنبيه: نظّف الألواح دائماً في الصباح الباكر أو المساء عندما تكون باردة، وتجنب استخدام المنظفات الكيميائية أو أدوات التنظيف الخشنة.\\n2. فحص البطاريات (Batteries): للبطاريات التقليدية (Flooded) يجب فحص مستوى الماء المقطر شهرياً وإضافته حسب الحاجة. لجميع الأنواع تأكد من نظافة وإحكام توصيلات الكابلات لتجنب الشرارة وفقدان الطاقة، وحافظ على تهوية جيدة لغرفة البطاريات.\\n3. متابعة وموقع الإنفرتر (Inverter): راقب شاشة الإنفرتر لمتابعة الإنتاج اليومي وحالة الشحن وانتبه لأي رسائل خطأ أو تحذيرات لمعالجتها فوراً، وتأكد من أن موقع الإنفرتر جيد التهوية وبعيد عن أشعة الشمس المباشرة للحفاظ على كفاءته.\\n4. فحص الأسلاك والتوصيلات: قم بفحص بصري دوري (ربع سنوي) لجميع الأسلاك خاصة الموصلات الخارجية (MC4)، وابحث عن أي تشققات أو تأكل في العزل أو علامات حرق بالقرب من نقاط التوصيل أو داخل الصناديق الكهربائية.\\n5. الصيانة الوقائية والفحص الفني (سنوياً): يُوصى باستدعاء فني مؤهل مرة واحدة سنوياً لإجراء فحص شامل يتضمن قياس جهد الألواح للتأكد من أدائها، فحص مكونات الحماية (المفاتيح، القواطع، واقيات الصواعق) والتأكد من سلامتها، والتحقق من صحة إعدادات منظم الشحن والإنفرتر."
+      },
+      {
+            "cat": "guide",
+            "icon": "⚡",
+            "title": "مفاهيم أساسية",
+            "sub": "شرح بسيط للجهد، التيار، والقدرة.",
+            "body": "1. الجهد (Voltage): يُقاس بالفولت (V)، وهو القوة الدافعة التي تدفع الإلكترونات للتحرك، ويمكن تشبيهه بالضغط في خرطوم المياه.\\n2. التيار (Current): يُقاس بالأمبير (A)، وهو كمية الإلكترونات التي تتدفق في الدائرة، ويمكن تشبيهه بحجم تدفق المياه في الخرطوم.\\n3. القدرة (Power): تُقاس بالواط (W) أو الكيلوواط (kW)، وهي حاصل ضرب الجهد في التيار (P = V × I)، وتمثل كمية الطاقة التي يمكن استخدامها في لحظة معينة.\\n4. الطاقة (Energy): تُقاس بالواط-ساعة (Wh) أو الكيلوواط-ساعة (kWh)، وهي القدرة المستهلكة أو المنتجة خلال فترة زمنية محددة (الطاقة = القدرة × الزمن).\\n5. المقاومة (Resistance): تُقاس بالأوم (Ω)، وهي ممانعة المادة لتدفق التيار الكهربائي؛ وفي أنظمة الطاقة الشمسية تؤدي مقاومة الأسلاك إلى فقدان الطاقة (losses) على شكل حرارة، ولذلك يجب اختيار أسلاك ذات مقطع مناسب.\\n6. قانون أوم (Ohm's Law): العلاقة بين الجهد (V) والتيار (I) والمقاومة (R) هي: V = I × R. هذا القانون أساسي لفهم كيفية عمل المكونات في نظامك الشمسي مثل الألواح والعواكس وأجهزة التحكم بالشحن.\\n7. التيار المباشر (DC) والتيار المتردد (AC): تنتج الألواح الشمسية تياراً مباشراً (DC) يتدفق في اتجاه واحد، بينما تستخدم الأجهزة المنزلية وشبكة الكهرباء تياراً متردداً (AC) يغير اتجاهه بشكل دوري، ودور العاكس (Inverter) هو تحويل التيار من DC إلى AC."
+      },
+      {
+            "cat": "guide",
+            "icon": "🗺️",
+            "title": "خريطة الإشعاع الشمسي",
+            "sub": "كيفية استخدام الخريطة لتقدير إنتاجك.",
+            "body": "خريطة الإشعاع الشمسي (Solar Irradiance Map): أداة حاسمة في تصميم الأنظمة الشمسية، توضح كمية الطاقة الشمسية الكلية التي تسقط على سطح أفقي أو مائل في منطقة جغرافية معينة، وتُقاس عادة بوحدة كيلوواط-ساعة لكل متر مربع في اليوم (kWh/m²/day).\\nلماذا هذه الخريطة مهمة لتصميم نظامك؟ القيمة التي توفرها الخريطة تمثل المدخل الأساسي لتقدير إنتاج نظامك اليومي؛ وبدون معرفة هذه القيمة لموقعك لا يمكن تحديد حجم الألواح والبطاريات بدقة لضمان تلبية احتياجك من الكهرباء على مدار العام. المناطق ذات الإشعاع الشمسي العالي تحتاج إلى عدد أقل من الألواح.\\nساعات الذروة الشمسية (Peak Sun Hours - PSH): تُترجم قيمة الإشعاع الشمسي (kWh/m²/day) مباشرة إلى عدد ساعات الذروة الشمسية (PSH)، أي عدد الساعات اليومية التي لو كان الإشعاع ثابتاً خلالها عند 1000 واط/م² لأنتج اللوح نفس الطاقة المنتجة فعلياً. مثال: 5.5 PSH للوح 300 واط تعطي حوالي 300 × 5.5 = 1650 واط/ساعة يومياً.\\nاختيار القيمة المناسبة للتصميم: لضمان موثوقية النظام خاصة في أنظمة (Off-Grid) المعزولة، يجب استخدام قيمة أقل شهر إنتاجاً (عادة ديسمبر أو يناير) لـ PSH في حسابات التصميم لضمان عمل النظام بكفاءة حتى في أسوأ الظروف الجوية أو أقصر أيام السنة شتاءً."
+      },
+      {
+            "cat": "guide",
+            "icon": "❓",
+            "title": "أسئلة وأجوبة شائعة (FAQ)",
+            "sub": "إجابات على أكثر الأسئلة شيوعاً.",
+            "body": "س: كم يعيش النظام الشمسي؟ ج: يمكن للألواح الشمسية أن تدوم لأكثر من 25 سنة مع ضمان أداء يصل إلى 80% من قدرتها الأصلية، والبطاريات تحتاج إلى التغيير كل 5-15 سنة حسب نوعها.\\nس: ما هي أفضل زاوية لميلان الألواح؟ ج: تعتمد على خط العرض (Latitude) لموقعك؛ للحصول على أفضل إنتاج سنوي يجب أن تكون الزاوية مساوية لخط العرض.\\nس: هل يمكن للنظام العمل في الأيام الغائمة؟ ج: نعم، النظام يعمل ولكنه ينتج طاقة أقل بكثير (10-25% من الإنتاج الطبيعي) لأن الألواح تعتمد على الإضاءة المنتشرة وليست الشمس المباشرة.\\nس: هل أحتاج إلى بطاريات إذا كان نظامي متصلاً بالشبكة (On-Grid)؟ ج: لا، في النظام المتصل بالشبكة لا تحتاج عادة لبطاريات بل تستخدم شبكة الكهرباء العامة كمخزن للطاقة (من خلال عداد صافي القياس).\\nس: ما هو الفرق بين التيار المباشر (DC) والتيار المتردد (AC)؟ ج: الألواح والبطاريات تنتج تيار DC (يسري باتجاه واحد)، والمنازل والأجهزة تستخدم تيار AC (يغير اتجاهه)، ويتم التحويل بينهما بواسطة العاكس (Inverter).\\nس: هل يمكن تركيب الألواح بنفسي؟ ج: يمكن تركيب الألواح والأسلاك البسيطة، لكن يُوصى بشدة بالاستعانة بفني مؤهل لتوصيل العاكس والدارات الكهربائية لضمان السلامة والالتزام بالأكواد المحلية.\\nس: ما هو أفضل نوع من الألواح؟ أحادية البلورة (Mono) أم متعددة البلورات (Poly)؟ ج: ألواح أحادية البلورة (Mono) هي الأكثر شيوعاً؛ هي أغلى لكنها أكثر كفاءة وتناسب المساحات المحدودة.\\nس: ما هو تأثير الظل على الألواح؟ ج: الظل على لوح واحد يمكن أن يقلل بشكل كبير من إنتاج السلسلة بأكملها حيث يتدفق التيار بأقل قيمة إنتاج في السلسلة (قانون ربط التوالي).\\nس: كم مرة يجب تنظيف الألواح؟ ج: يُفضل تنظيفها شهرياً في المناطق المغبرة أو على الأقل كل 3-6 أشهر؛ إذ يمكن أن يقلل الغبار من الكفاءة بنسبة 5-20%.\\nس: ما هي حاسبة الأحمال ولماذا هي مهمة؟ ج: هي أداة لحساب الاستهلاك اليومي للطاقة (بالواط-ساعة أو كيلوواط-ساعة) لجميع أجهزتك وهي الخطوة الأولى لتحديد حجم الألواح والبطاريات والعاكس المطلوبين.\\nس: متى تكون الألواح في ذروة إنتاجها اليومي؟ ج: تكون في ذروة إنتاجها (أو قريبة منها) عندما تكون الشمس عمودية على الألواح، وعادة ما يكون ذلك بين الساعة 10 صباحاً والساعة 3 مساءً.\\nس: ما الفرق بين الأنظمة المعزولة (Off-Grid) والأنظمة المتصلة (On-Grid)؟ ج: المعزولة تستخدم البطاريات وتعمل بشكل مستقل عن الشبكة (مناسبة للمناطق البعيدة)، والمتصلة مرتبطة بشبكة الكهرباء وتعتمد عليها كنسخة احتياطية ولا تحتاج لبطاريات.\\nس: ما هو أهم اعتبار عند اختيار العاكس (Inverter)؟ ج: التأكد من أن قدرته (بالواط) أعلى من مجموع ذروة الأحمال التي سيعمل على تشغيلها في آن واحد (خاصة الأجهزة ذات تيار البدء العالي مثل المضخات والثلاجات).\\nس: هل يمكن تركيب الألواح على سقف مائل؟ ج: نعم، يتم تركيبها مباشرة على السقف باستخدام حوامل خاصة، وهذا يوفر في تكلفة الهيكل المعدني ويستغل زاوية ميلان السقف.\\nس: ما هي نقطة الطاقة القصوى (MPP)؟ ج: هي نقطة الجهد والتيار التي ينتج عندها اللوح أعلى قدرة ممكنة (الواط)، ومنظم الشحن MPPT يعمل على تتبع هذه النقطة لزيادة كفاءة الإنتاج.\\nس: ما هو ضمان الألواح النموذجي؟ ج: ضمانان: ضمان المنتج لمدة 10-12 سنة (ضد العيوب الصناعية)، وضمان الأداء لمدة 25 سنة (ضمان بقاء الإنتاج فوق 80%).\\nس: ما هي مخاطر العمل على بطاريات الرصاص الحمضية؟ ج: إطلاق غاز الهيدروجين القابل للاشتعال (يتطلب تهوية)، ووجود حمض الكبريتيك المسبب للتآكل؛ يجب العمل في منطقة مفتوحة وارتداء معدات حماية.\\nس: هل تؤثر درجة الحرارة العالية على كفاءة الألواح؟ ج: نعم، كفاءة الألواح تنخفض قليلاً مع ارتفاع درجة حرارة اللوح فوق 25 درجة مئوية، وتحتاج الألواح للتهوية لتقليل الحرارة.\\nس: ما هو دور منظم الشحن؟ ج: هو صمام الأمان، يمنع البطاريات من الشحن الزائد (Overcharge)، كما يمنع عودة التيار ليلاً من البطارية إلى الألواح (التفريغ العميق).\\nس: ما هو عمق التفريغ (DoD) الموصى به؟ ج: يعتمد على النوع؛ يُوصى بـ 30-50% للرصاص الحمضية، و50-80% للجل وAGM، و90-100% لبطاريات الليثيوم للحفاظ على عمر البطارية.\\nس: هل يمكن دمج بطاريات مختلفة الأنواع أو الأحجام؟ ج: لا يُوصى بذلك إطلاقاً؛ لضمان التوازن وإطالة العمر الافتراضي يجب أن تكون جميع البطاريات في نفس البنك من نفس النوع والجهد والسعة والحالة.\\nس: ما هو الشحن الصافي (Net Metering)؟ ج: هو نظام يسمح لك بتصدير الطاقة الفائضة من نظامك الشمسي إلى شبكة الكهرباء العامة والحصول على رصيد مقابلها في فاتورتك.\\nس: لماذا أحتاج إلى عاكس بموجة جيبية نقية (Pure Sine Wave)؟ ج: العاكس ذو الموجة النقية يوفر طاقة مماثلة لشبكة الكهرباء وهو ضروري لتشغيل الأجهزة الحساسة والمحركات (مثل الثلاجات والمكيفات) دون تلف أو ضوضاء.\\nس: هل يجب أن تكون الألواح موجهة نحو الشمال أو الجنوب؟ ج: في الكرة الأرضية الشمالية يجب توجيه الألواح نحو الجنوب، وفي الكرة الأرضية الجنوبية يجب توجيهها نحو الشمال لضمان أقصى تعرض للشمس.\\nس: ما هو أهم عامل يؤثر على تكلفة النظام؟ ج: أهم عامل هو حجم النظام (بالواط أو الكيلوواط)، وكذلك اختيار مكونات التخزين (البطاريات) التي تعتبر الأغلى عموماً.\\nس: هل يمكن أن يسبب النظام الشمسي حريقاً؟ ج: خطر الحريق ضئيل جداً في حال التركيب الصحيح، والأسباب الرئيسية هي التوصيلات الرديئة والأسلاك غير المناسبة التي تؤدي للقصر وارتفاع الحرارة، ويجب استخدام مفاتيح حماية (DC Breakers)."
+      },
+      {
+            "cat": "guide",
+            "icon": "🛡️",
+            "title": "درجات الحماية IP والتركيب الداخلي والخارجي",
+            "sub": "فهم تصنيف IP (مثل IP65 وIP66) وشجرة أنواع الإنفرتر حسب الاستخدام والبيئة.",
+            "body": "درجة الحماية (Ingress Protection - IP): تحدد مدى مقاومة الجهاز لدخول الأجسام الصلبة والغبار (الرقم الأول 0-6) والسوائل والماء (الرقم الثاني 0-9 و6K). مثال: IP65 / IP66 مناسب للتركيب الخارجي ومقاوم للغبار ونفاثات الماء، بينما IP20 / IP21 مخصص للتركيب الداخلي.\\nشجرة أنواع الإنفرتر:\\n• 1. حسب جهد البطارية: منخفض الجهد (12V / 24V / 48V) أو عالي الجهد (120V / 240V / 360V وما فوق — يقلل التيار ومقطع الكابل لنفس القدرة).\\n• 2. حسب الربط بالشبكة: متصل بالشبكة (On-Grid)، معزول عن الشبكة (Off-Grid)، أو هجين (Hybrid).\\n• 3. حسب عدد المراحل: أحادي الطور (Single Phase 220-240V) أو ثلاثي الطور (Three Phase 380-400V).\\n• 4. حسب مكان التركيب: داخلي (IP20/IP21) أو خارجي (IP65/IP66).\\n• 5. حسب الاستخدام: سكني (Residential)، تجاري وصناعي (Commercial & Industrial)، زراعي مضخات (Pump)، أو محطات كبيرة (Utility Scale).\\nإنفرتر الضخ الشمسي (Solar VFD): يُستخدم لتشغيل محركات الغطاسات والمضخات الزراعية (مثل منظومة 20kWp مع محرك غاطس ثلاثي الطور 15kW / 20HP) لتحويل الطاقة الشمسية وتشغيل المضخة بكفاءة."
+      },
+      {
+            "cat": "guide",
+            "icon": "🧮",
+            "title": "حساب تيار شحن البطاريات (I_charge)",
+            "sub": "العلاقة بين قدرة الشحن وفولتية النظام وتأثير الهاي فولتاج على التيار.",
+            "body": "لحساب تيار شحن بنك البطاريات نستخدم العلاقة: P_charge = I_charge × V_DC، أي أن I_charge = P_charge / V_DC.\\nمثال عملي (قدرة شحن 30,000 واط = 30kW):\\n• على نظام 48 فولت: I_charge = 30000W / 48V = 625 Amp (تيار شحن مرتفع جداً).\\n• على نظام هاي فولتاج 300 فولت: I_charge = 30000W / 300V = 100 Amp (تيار شحن معقول ومقطع كابل أقل)."
+      },
+      {
+            "cat": "connections",
+            "icon": "🔗",
+            "title": "توصيل الألواح على التوالي (Series)",
+            "sub": "لرفع الجهد الكلي مع بقاء التيار ثابتاً وتقليل فقد الطاقة في الكابلات.",
+            "body": "عند توصيل الألواح الشمسية على التوالي يُربط الطرف الموجب (+) للوح الأول بالطرف السالب (-) للوح الثاني، مما يؤدي إلى زيادة الجهد الكلي (V) مع بقاء التيار (I) ثابتاً (يساوي تيار اللوح الواحد).\\nالمعادلة: الجهد الكلي = مجموع جهود الألواح، والتيار الكلي = تيار اللوح الواحد.\\nمزايا الربط على التوالي: (1) تقليل فقد الطاقة (Power Loss) في الكابلات نتيجة انخفاض التيار مما يسمح بأسلاك أرفع وأطول، (2) مطابقة منظمات الشحن MPPT والعواكس ذات جهود الدخل الأعلى.\\nملاحظة هامة — تأثير الظل (Shading): في الربط على التوالي إذا تعرض لوح واحد للظل الجزئي أو الأوساخ فإن التيار الكلي للسلسلة ينخفض ليتساوى مع تيار اللوح الأضعف، لذا يجب تجنب الظلال تماماً."
+      },
+      {
+            "cat": "connections",
+            "icon": "⚡",
+            "title": "توصيل الألواح على التوازي (Parallel)",
+            "sub": "لرفع التيار الكلي مع بقاء الجهد ثابتاً وملاءمة أنظمة الجهد المنخفض.",
+            "body": "في التوصيل على التوازي تُربط جميع الأطراف الموجبة (+) معاً وجميع الأطراف السالبة (-) معاً، مما يؤدي إلى زيادة التيار الكلي (I) مع بقاء الجهد (V) ثابتاً (يساوي جهد اللوح الواحد).\\nالمعادلة: الجهد الكلي = جهد اللوح الواحد، والتيار الكلي = مجموع تيارات الألواح.\\nمتى نستخدم الربط على التوازي؟ يُستخدم في الأنظمة الصغيرة أو المتوسطة ذات الجهد المنخفض (12V أو 24V) أو مع منظم شحن PWM الذي يتطلب تطابق جهد الألواح والبطاريات.\\nملاحظات السلامة والكفاءة: (1) يجب أن تكون الألواح الموصولة على التوازي متطابقة في الجهد والتيار والنوع، (2) نظراً لارتفاع التيار الكلي يجب استخدام أسلاك سميكة ووسائل حماية مناسبة."
+      },
+      {
+            "cat": "connections",
+            "icon": "🔀",
+            "title": "التوصيل المختلط (Series-Parallel)",
+            "sub": "مزيج لملاءمة الجهد والتيار معاً عبر سلاسل متوالية موصولة على التوازي.",
+            "body": "يجمع التوصيل المختلط بين التوالي والتوازي؛ حيث تُوصل الألواح في مجموعات متسلسلة لرفع الجهد ثم تُوصل هذه المجموعات مع بعضها على التوازي لزيادة التيار والقدرة الكلية.\\nمثال: 3 سلاسل، كل سلسلة بها 4 ألواح (بجهد 10V وتيار 9A):\\n• الجهد الكلي = 40V (4 ألواح × 10V)\\n• التيار الكلي = 27A (3 سلاسل × 9A)\\nملاحظات مهمة في الربط المختلط: (1) التوازن الإلزامي: يجب أن تكون جميع السلاسل المربوطة على التوازي متطابقة في عدد ونوع الألواح، (2) مطابقة المنظم/الإنفرتر: تأكد من أن الجهد الناتج يقع ضمن نطاق دخل MPPT أو الإنفرتر."
+      },
+      {
+            "cat": "connections",
+            "icon": "🔋",
+            "title": "طرق ربط البطاريات (توالي / توازي / مختلط)",
+            "sub": "أثر التوالي والتوازي والمختلط على جهد وسعة بنك البطاريات وتوازن البطاريات واحتياطات السلامة.",
+            "body": "يتم توصيل البطاريات بنفس طرق توصيل الألواح، ولكل طريقة أثرها على جهد وسعة بنك البطاريات:\\n1. التوصيل على التوالي (Series): يتم توصيل الطرف الموجب بآخر سالب. يزيد الجهد الكلي مع بقاء السعة ثابتة؛ مثلاً: بطاريتان 12V 100Ah على التوالي ستعطي نظاماً بجهد 24V وسعة 100Ah. الميزة: يسمح بالحصول على جهد أعلى مما يقلل من فقدان الطاقة في الأسلاك (باستخدام أسلاك أرفع).\\n2. التوصيل على التوازي (Parallel): يتم ربط كل الأطراف الموجبة معاً والسالبة معاً. يزيد السعة الكلية مع بقاء الجهد ثابتاً؛ مثلاً: بطاريتان 12V 100Ah على التوازي ستعطي نظاماً بجهد 12V وسعة 200Ah. الميزة: زيادة السعة الكلية مما يوفر وقتاً أطول لتشغيل الأحمال.\\n3. التوصيل المختلط (Series-Parallel): يُستخدم للحصول على جهد وسعة أعلى في نفس الوقت؛ مثلاً لتكوين نظام 24V 200Ah من أربع بطاريات 12V 100Ah يتم ربط مجموعتين على التوالي ثم يتم توصيل المجموعتين ببعضهما على التوازي.\\nملاحظة هامة: توازن البطاريات (Balancing)\\nلضمان أقصى عمر للبطاريات وكفاءة النظام يجب أن تكون جميع البطاريات المستخدمة في نفس البنك:\\n• من نفس النوع والمصنع، ويفضل أن تكون من نفس الدفعة.\\n• بنفس العمر وحالة الشحن تقريباً عند التوصيل.\\n• في أنظمة الليثيوم يجب استخدام نظام إدارة البطارية (BMS) لضمان شحن وتفريغ متساوٍ بين الخلايا (Balancing).\\n🚨 احتياطات السلامة عند الربط: استخدم أسلاك توصيل سميكة ومناسبة للتيار العالي المتوقع، وارتدِ معدات الحماية (مثل القفازات والنظارات) عند العمل، وقم دائماً بفصل مصدر الطاقة (الألواح والعاكس) قبل البدء في توصيل أو تعديل البطاريات لتجنب خطر القصر أو الصدمة."
+      },
+      {
+            "cat": "connections",
+            "icon": "🔄",
+            "title": "ربط النظام مع الإنفرتر (العاكس)",
+            "sub": "أنواع العواكس، اختيار القدرة وتيار البدء (Surge Power)، وسلامة التركيب.",
+            "body": "يعد الإنفرتر (Inverter) قلب النظام لتحويل التيار المستمر (DC) القادم من الألواح أو البطاريات إلى تيار متردد (AC) لتشغيل الأحمال الكهربائية.\\nأنواع العواكس الشائعة: (1) عاكس الموجة الجيبية النقية (Pure Sine Wave) للأجهزة الحساسة كالثلاجات والمكيفات والمحركات، (2) عاكس الموجة الجيبية المعدلة (Modified Sine Wave) للأحمال البسيطة غير الحساسة، (3) عاكس الشبكة (Grid-Tied Inverter) للربط المباشر بالشبكة.\\nاختيار القدرة وتيار البدء (Surge Power): يُنصح بأن تكون قدرة العاكس أكبر بنسبة 20-25% من أقصى الأحمال المتزامنة، مع مراعاة قدرة التحمل اللحظية (Surge Capacity) للمحركات والمضخات والثلاجات.\\nالسلامة وموقع التركيب: ركّب العاكس في مكان جيد التهوية وبعيد عن أشعة الشمس المباشرة، واحرص على التأريض الجيد (Grounding) لحماية الأشخاص والمعدات."
+      },
+      {
+            "cat": "connections",
+            "icon": "🔌",
+            "title": "النظام المنفصل عن الشبكة (Off-Grid)",
+            "sub": "نظام مستقل تماماً عن الشبكة العامة يعتمد على البطاريات للتخزين.",
+            "body": "النظام المنفصل عن الشبكة (Off-Grid): نظام مستقل تماماً عن الشبكة الكهربائية العامة، يعتمد بشكل أساسي على البطاريات لتخزين الطاقة المنتجة من الألواح الشمسية لاستخدامها في الليل أو في الأيام الغائمة، ويُستخدم في المناطق النائية التي لا تصلها شبكة الكهرباء أو حيث تكون الشبكة غير موثوقة.\\nالمكونات الأساسية للنظام المنفصل: الألواح الشمسية (Panels) لإنتاج DC، البطاريات (Batteries) لتخزين الطاقة، منظم الشحن (Charge Controller) لحماية البطاريات، والعاكس (Inverter) لتحويل DC إلى AC.\\n✅ مزايا النظام المنفصل: الاستقلالية الكاملة عن الشبكة، الحل المناسب للمواقع النائية، وحماية البيئة بالاعتماد على طاقة نظيفة ومستدامة 100%.\\n❌ تحديات النظام المنفصل: التكلفة الأولية العالية بسبب بنك البطاريات، الحاجة للصيانة والفحص الدوري، ومحدودية الطاقة التي تتطلب ترشيد الاستهلاك."
+      },
+      {
+            "cat": "connections",
+            "icon": "🌐",
+            "title": "النظام المتصل بالشبكة (On-Grid) وصافي القياس",
+            "sub": "آلية الربط بالشبكة العامة، Anti-islanding، صافي القياس (Net Metering)، والمزايا والتحديات.",
+            "body": "النظام المتصل بالشبكة (On-Grid): نظام شمسي يتم ربطه مباشرة بالشبكة الكهربائية العامة. لا يحتوي هذا النظام عادة على بطاريات تخزين، بل يتم توجيه الطاقة المنتجة مباشرة إلى الشبكة مما يقلل من فاتورة الكهرباء.\\nملاحظة أمان: في حالة انقطاع الكهرباء عن الشبكة يتوقف النظام عن العمل فوراً (Anti-islanding) كإجراء أمان لحماية عمال الصيانة.\\nالمكونات الأساسية للنظام المتصل: يتميز ببساطته نسبياً؛ ويتكون من: الألواح الشمسية (Panels) لإنتاج الطاقة (DC)، عاكس الشبكة (Grid-Tied Inverter) الذي يحول DC إلى AC ويقوم بمطابقة تردد الشبكة وجهدها، وعداد صافي القياس (Net Meter) وهو عداد ثنائي الاتجاه يسجل الطاقة المسحوبة والمصدرة للشبكة.\\nما هو صافي القياس (Net Metering)؟\\nهو الآلية التي تسمح للمستخدم ببيع الطاقة الفائضة عن حاجته للشبكة والحصول على رصيد مقابلها؛ في الأساس تصبح الشبكة هي (البطارية الافتراضية) للنظام مما يلغي الحاجة للتخزين الفيزيائي للبطاريات.\\n✅ المزايا: تكلفة أقل (الإلغاء الكلي لتكاليف البطاريات وصيانتها واستبدالها)، كفاءة أعلى (انتقال الطاقة مباشرة من الألواح للاستخدام أو للشبكة دون خسائر شحن/تفريغ البطارية)، وبساطة التركيب مع متطلبات صيانة أقل.\\n❌ التحديات: الاعتماد على الشبكة (لا يوفر طاقة احتياطية عند انقطاع الشبكة)، والتنظيم الحكومي (يتطلب موافقة وتصاريح للربط بالشبكة العامة)."
+      }
+];
+
+    function cloneDefaultState() {
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return cloneDefaultState();
+        const parsed = JSON.parse(raw);
+        const merged = Object.assign(cloneDefaultState(), parsed || {});
+        merged.screen = "login";
+        merged.lang = merged.lang === "en" ? "en" : "ar";
+        merged.ownerInfo = DEFAULT_OWNER_INFO;
+        merged.home = Object.assign(cloneDefaultState().home, parsed.home || {});
+        merged.factory = Object.assign(cloneDefaultState().factory, parsed.factory || {});
+        merged.pump = Object.assign(cloneDefaultState().pump, parsed.pump || {});
+        if (!Array.isArray(merged.savedStudies)) merged.savedStudies = [];
+        if (!Array.isArray(merged.cartItems)) merged.cartItems = [];
+        if (!merged.productQuantities || typeof merged.productQuantities !== "object") merged.productQuantities = {};
+        return merged;
+      } catch (_) {
+        return cloneDefaultState();
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {}
+    }
+
+    function showToast(msg) {
+      const root = document.getElementById("toast-root");
+      if (!root) return;
+      root.innerHTML = `<div class="toast">${escapeHtml(msg)}</div>`;
+      clearTimeout(window.__samToastTimer);
+      window.__samToastTimer = setTimeout(() => {
+        if (root) root.innerHTML = "";
+      }, 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatYer(amount) {
+      const rounded = Math.round(Number(amount) || 0);
+      const formatted = rounded.toString().replace(/\B(?=(\d{3}})+(?!\d))/g, ",");
+      return state.lang === "en" ? `${formatted} YER` : `${formatted} ر.ي`;
+    }
+
+    function calcStandardCableMm2({ amps, distanceMeters, voltage, isCopper, allowedDropPct, isThreePhase }) {
+      const stdSizes = [2.5, 4.0, 6.0, 10.0, 16.0, 25.0, 35.0, 50.0, 70.0, 95.0, 120.0, 150.0, 185.0, 240.0];
+      const rho = isCopper ? 0.0175 : 0.0283;
+      const factor = isThreePhase ? 1.732 : 2.0;
+      const maxDropV = Math.max((Number(voltage) || 220) * ((Number(allowedDropPct) || 3.0) / 100.0), 0.1);
+      const exactMm2 = (factor * Math.max(Number(distanceMeters) || 0.1, 0.1) * Math.max(Number(amps) || 0.1, 0.1) * rho) / maxDropV;
+      for (const size of stdSizes) {
+        if (size >= exactMm2) return size;
+      }
+      return 240.0;
+    }
+
+    function getGreetingName() {
+      const raw = (state.sessionName || "").trim();
+      if (!raw || raw.toLowerCase() === "sadekmushwar") return "صادق مشوار";
+      return raw;
+    }
+
+    function getGreetingText() {
+      const name = getGreetingName();
+      return state.lang === "en" ? `Welcome, ${name}` : `مرحبا ${name}`;
+    }
+
+    function getDefaultOwnerText() {
+      return state.ownerInfo || DEFAULT_OWNER_INFO;
+    }
+
+    function applyThemeAndLang() {
+      try {
+        document.body.classList.toggle("dark", !!state.darkMode);
+        document.documentElement.lang = state.lang === "en" ? "en" : "ar";
+        document.documentElement.dir = state.lang === "en" ? "ltr" : "rtl";
+      } catch (_) {}
+    }
+
+    function setLanguage(lang) {
+      state.lang = lang === "en" ? "en" : "ar";
+      saveState();
+      render();
+    }
+
+    function navigate(screen) {
+      state.screen = screen;
+      saveState();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function getProductQty(productId) {
+      const q = parseInt(state.productQuantities[productId], 10);
+      return Number.isFinite(q) && q >= 1 ? q : 1;
+    }
+
+    function changeProductQty(productId, delta) {
+      const next = Math.max(1, getProductQty(productId) + delta);
+      state.productQuantities[productId] = next;
+      saveState();
+      render();
+    }
+
+    function setProductQtyDirect(productId, value) {
+      const parsed = parseInt(value, 10);
+      state.productQuantities[productId] = Number.isFinite(parsed) && parsed >= 1 ? parsed : 1;
+      saveState();
+    }
+
+    function getStoreFactor(storeName) {
+      return STORE_MULTIPLIERS[storeName] || 1.0;
+    }
+
+    function addProductToCart(productId) {
+      const prod = STORE_PRODUCTS.find((p) => p.id === productId);
+      if (!prod) return;
+      const qty = getProductQty(productId);
+      const storeName = state.selectedStore;
+      const factor = getStoreFactor(storeName);
+      const unitUsd = Number((prod.baseUsd * factor).toFixed(2));
+
+      const existingIdx = state.cartItems.findIndex(
+        (item) => item.productId === prod.id && item.storeName === storeName
+      );
+
+      if (existingIdx >= 0) {
+        state.cartItems[existingIdx].qty += qty;
+        state.cartItems[existingIdx].unitUsd = unitUsd;
+      } else {
+        state.cartItems.push({
+          productId: prod.id,
+          name: prod.name,
+          size: prod.size,
+          icon: prod.icon,
+          storeName: storeName,
+          unitUsd: unitUsd,
+          qty: qty
+        });
+      }
+
+      state.productQuantities[productId] = 1;
+      saveState();
+      render();
+      showToast(
+        state.lang === "en"
+          ? `Added ${qty} × ${prod.name} to cart`
+          : `تمت إضافة (${qty}) من ${prod.name} إلى السلة`
+      );
+    }
+
+    function updateCartItemQty(index, delta) {
+      if (index < 0 || index >= state.cartItems.length) return;
+      const nextQty = state.cartItems[index].qty + delta;
+      if (nextQty <= 0) {
+        state.cartItems.splice(index, 1);
+      } else {
+        state.cartItems[index].qty = nextQty;
+      }
+      saveState();
+      renderCartModal();
+      render();
+    }
+
+    function removeCartItem(index) {
+      if (index < 0 || index >= state.cartItems.length) return;
+      state.cartItems.splice(index, 1);
+      saveState();
+      renderCartModal();
+      render();
+    }
+
+    function getCartTotals() {
+      const rate = Math.max(1.0, Number(state.exchangeRateYer) || 530.0);
+      const count = state.cartItems.reduce((acc, it) => acc + (Number(it.qty) || 0), 0);
+      const totalUsd = state.cartItems.reduce((acc, it) => acc + ((Number(it.unitUsd) || 0) * (Number(it.qty) || 0)), 0);
+      const totalYer = totalUsd * rate;
+      return { count, totalUsd, totalYer, rate };
+    }
+
+    function buildPurchaseInvoiceText() {
+      const { totalUsd, totalYer, rate } = getCartTotals();
+      const targetStore = state.cartItems.length > 0 ? state.cartItems[0].storeName : state.selectedStore;
+      const lines = [
+        `فاتورة شراء - ${targetStore}`,
+        `العميل: ${getGreetingName()}`,
+        `البيانات الافتراضية: ${getDefaultOwnerText()}`,
+        "----------------------------------------"
+      ];
+      if (state.cartItems.length === 0) {
+        lines.push("السلة فارغة حالياً.");
+      } else {
+        state.cartItems.forEach((it, i) => {
+          const lineUsd = it.unitUsd * it.qty;
+          lines.push(
+            `${i + 1}. ${it.name} (${it.size}) | الكمية: ${it.qty} × $${it.unitUsd.toFixed(2)} = $${lineUsd.toFixed(2)} (${formatYer(lineUsd * rate)})`
+          );
+        });
+      }
+      lines.push("----------------------------------------");
+      lines.push(`سعر الصرف: ${Math.round(rate)} ر.ي / $`);
+      lines.push(`الإجمالي النهائي: $${totalUsd.toFixed(2)} | ${formatYer(totalYer)}`);
+      return lines.join("\n");
+    }
+
+    async function sendInvoiceToStore() {
+      if (state.cartItems.length === 0) {
+        showToast(state.lang === "en" ? "Cart is empty" : "السلة فارغة، أضف منتجات أولاً");
+        return;
+      }
+      const invoiceText = buildPurchaseInvoiceText();
+      const targetStore = state.cartItems[0].storeName || state.selectedStore;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(invoiceText);
+        }
+      } catch (_) {}
+      showToast(
+        state.lang === "en"
+          ? `Purchase invoice prepared and copied for ${targetStore}`
+          : `تم تجهيز ونسخ فاتورة الشراء وإرسالها إلى ${targetStore}`
+      );
+    }
+
+    function openCartModal() {
+      state.cartModalOpen = true;
+      renderCartModal();
+    }
+
+    function closeCartModal() {
+      state.cartModalOpen = false;
+      const modalRoot = document.getElementById("modal-root");
+      if (modalRoot) modalRoot.innerHTML = "";
+    }
+
+    function renderCartModal() {
+      const modalRoot = document.getElementById("modal-root");
+      if (!modalRoot) return;
+      if (!state.cartModalOpen) {
+        modalRoot.innerHTML = "";
+        return;
+      }
+
+      const { count, totalUsd, totalYer } = getCartTotals();
+      const targetStore = state.cartItems.length > 0 ? state.cartItems[0].storeName : state.selectedStore;
+
+      const itemsHtml = state.cartItems.length === 0
+        ? `<div class="muted" style="text-align:center; padding:18px 8px;">${state.lang === "en" ? "No products added to cart yet." : "لم يتم إضافة أي منتجات إلى السلة بعد."}</div>`
+        : state.cartItems.map((it, idx) => {
+            const lineUsd = it.unitUsd * it.qty;
+            return `
+              <div style="border:1px solid var(--border); border-radius:12px; padding:10px; margin-bottom:8px;">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                  <div>
+                    <div style="font-weight:700; font-size:13px;">${escapeHtml(it.icon)} ${escapeHtml(it.name)}</div>
+                    <div class="muted">${escapeHtml(it.size)} • ${escapeHtml(it.storeName)}</div>
+                  </div>
+                  <button class="btn-outline btn-sm" style="color:#DC2626; border-color:#DC2626;" onclick="removeCartItem(${idx})">✕</button>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; gap:8px; flex-wrap:wrap;">
+                  <div class="qty-stepper">
+                    <button type="button" class="qty-step-btn" onclick="updateCartItemQty(${idx}, -1)">-</button>
+                    <span style="padding:0 10px; font-weight:700; font-size:13px;">${it.qty}</span>
+                    <button type="button" class="qty-step-btn" onclick="updateCartItemQty(${idx}, 1)">+</button>
+                  </div>
+                  <div style="font-weight:700; font-size:12.5px; color:var(--accent);">
+                    $${lineUsd.toFixed(2)} • ${escapeHtml(formatYer(lineUsd * (Number(state.exchangeRateYer) || 530)))}
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join("");
+
+      modalRoot.innerHTML = `
+        <div class="modal-backdrop" onclick="if(event.target===this) closeCartModal()">
+          <div class="modal-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <h3 style="margin:0; font-size:16px;">${state.lang === "en" ? "Purchase Invoice & Cart" : "فاتورة الشراء والسلة"} (${count})</h3>
+              <button class="btn-outline btn-sm" onclick="closeCartModal()">✕</button>
+            </div>
+            <div class="muted" style="margin-bottom:8px;">${state.lang === "en" ? "Store:" : "المتجر:"} <strong>${escapeHtml(targetStore)}</strong></div>
+            <div>${itemsHtml}</div>
+            <div style="background:var(--soft-green); border-radius:12px; padding:10px; margin:10px 0;">
+              <div style="display:flex; justify-content:space-between; font-weight:700; font-size:13.5px;">
+                <span>${state.lang === "en" ? "Total (USD):" : "الإجمالي بالدولار:"}</span>
+                <span>$${totalUsd.toFixed(2)}</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-weight:700; font-size:13.5px; color:var(--accent); margin-top:4px;">
+                <span>${state.lang === "en" ? "Total (YER):" : "الإجمالي بالريال:"}</span>
+                <span>${escapeHtml(formatYer(totalYer))}</span>
+              </div>
+            </div>
+            <div class="row-flex">
+              <button type="button" class="btn-outline" style="flex:1;" onclick="closeCartModal()">${state.lang === "en" ? "Close" : "إغلاق"}</button>
+              <button type="button" class="btn-accent" style="flex:2;" onclick="sendInvoiceToStore()">${state.lang === "en" ? "Send Invoice to Store" : "إرسال الفاتورة للمتجر"}</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTopBar({ title, subtitle, showBack = false, backTarget = "home", showSettings = false, showLogin = false }) {
+      const isEn = state.lang === "en";
+      return `
+        <header class="top-bar">
+          <div class="top-bar-title-group">
+            <img src="${SAM_LOGO_SRC}" alt="SAM Calc Logo" class="brand-logo-img" />
+            <div style="min-width:0;">
+              <div class="top-title">${escapeHtml(title)}</div>
+              ${subtitle ? `<div class="top-subtitle">${escapeHtml(subtitle)}</div>` : ""}
+            </div>
+          </div>
+          <div class="row-flex">
+            ${showLogin ? `<button type="button" class="icon-btn" title="${isEn ? "Login" : "الدخول"}" onclick="navigate('login')">👤</button>` : ""}
+            ${showSettings ? `<button type="button" class="icon-btn" title="${isEn ? "Settings" : "الإعدادات"}" onclick="navigate('settings')">⚙️</button>` : ""}
+            ${showBack ? `<button type="button" class="icon-btn" title="${isEn ? "Back" : "رجوع"}" onclick="navigate('${backTarget}')">${isEn ? "←" : "→"}</button>` : ""}
+          </div>
+        </header>
+      `;
+    }
+
+    function renderLoginScreen() {
+      const isEn = state.lang === "en";
+      return `
+        <main class="content-area" style="display:flex; align-items:center; justify-content:center;">
+          <div class="login-box" style="width:100%; margin:12px auto;">
+            <div class="login-badge-wrap">
+              <img src="${SAM_LOGO_SRC}" alt="Sam Energy Logo" class="login-logo-img" />
+              <div style="font-size:19px; font-weight:800;">SAM Calc</div>
+            </div>
+
+            <form onsubmit="handleLoginSubmit(event)">
+              <div class="field-group">
+                <label class="field-label">${isEn ? "Email" : "البريد الإلكتروني"}</label>
+                <input type="email" id="login-email" value="${escapeHtml(state.sessionEmail || "Sadekmushwar@gmail.com")}" required />
+              </div>
+
+              <div class="field-group">
+                <label class="field-label">${isEn ? "Password" : "كلمة السر"}</label>
+                <div class="row-flex">
+                  <input type="password" id="login-password" placeholder="${isEn ? "Password" : "كلمة السر"}" style="flex:1;" />
+                  <button type="button" class="btn-outline" onclick="toggleLoginPass()">👁️</button>
+                </div>
+              </div>
+
+              <div style="text-align:start; margin-bottom:12px;">
+                <button type="button" class="btn-outline btn-sm" style="border:none; padding:2px 0; color:var(--muted);" onclick="showToast('${isEn ? "Password reset request prepared" : "تم تجهيز طلب استعادة كلمة السر"}')">
+                  ${isEn ? "Forgot password?" : "نسيت كلمة السر ؟"}
+                </button>
+              </div>
+
+              <button type="submit" class="btn-primary" style="margin-bottom:10px;">
+                ${isEn ? "Sign In" : "تسجيل الدخول"}
+              </button>
+
+              <button type="button" class="btn-accent" style="margin-bottom:10px;" onclick="handleGuestLogin()">
+                ${isEn ? "Continue as Guest" : "دخول ك زائر"}
+              </button>
+
+              <button type="button" class="btn-outline" style="width:100%; flex-direction:column; padding:10px;" onclick="openRegisterModal()">
+                <span style="font-weight:700;">${isEn ? "Create Account" : "انشاء حساب"}</span>
+                <span class="muted">${isEn ? "I don't have an account" : "لا املك حساب"}</span>
+              </button>
+            </form>
+          </div>
+        </main>
+      `;
+    }
+
+    function toggleLoginPass() {
+      const inp = document.getElementById("login-password");
+      if (inp) inp.type = inp.type === "password" ? "text" : "password";
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const emailEl = document.getElementById("login-email");
+      const email = (emailEl ? emailEl.value : "").trim();
+      state.sessionEmail = email || "Sadekmushwar@gmail.com";
+      state.sessionName = email && !email.toLowerCase().startsWith("sadekmushwar")
+        ? email.split("@")[0]
+        : "صادق مشوار";
+      state.isGuest = false;
+      state.ownerInfo = DEFAULT_OWNER_INFO;
+      saveState();
+      navigate("home");
+    }
+
+    function handleGuestLogin() {
+      state.isGuest = true;
+      state.sessionName = state.lang === "en" ? "Guest" : "زائر";
+      state.sessionEmail = "";
+      state.ownerInfo = DEFAULT_OWNER_INFO;
+      saveState();
+      navigate("home");
+    }
+
+    function openRegisterModal() {
+      const isEn = state.lang === "en";
+      const modalRoot = document.getElementById("modal-root");
+      if (!modalRoot) return;
+      modalRoot.innerHTML = `
+        <div class="modal-backdrop" onclick="if(event.target===this) document.getElementById('modal-root').innerHTML=''">
+          <div class="modal-card">
+            <h3 style="margin:0 0 12px; font-size:16px;">${isEn ? "Create New Account - SAM Calc" : "انشاء حساب جديد - SAM Calc"}</h3>
+            <div class="field-group">
+              <label class="field-label">${isEn ? "Full Name" : "الاسم الكامل"}</label>
+              <input type="text" id="reg-name" placeholder="${isEn ? "Full Name" : "الاسم الكامل"}" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">${isEn ? "Phone Number" : "رقم الهاتف"}</label>
+              <input type="tel" id="reg-phone" placeholder="77xxxxxxx" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">${isEn ? "Email" : "البريد الإلكتروني"}</label>
+              <input type="email" id="reg-email" value="${escapeHtml(state.sessionEmail || "Sadekmushwar@gmail.com")}" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">${isEn ? "Password" : "كلمة السر"}</label>
+              <input type="password" id="reg-pass" placeholder="${isEn ? "Password" : "كلمة السر"}" />
+            </div>
+            <div class="row-flex" style="margin-top:12px;">
+              <button type="button" class="btn-outline" style="flex:1;" onclick="document.getElementById('modal-root').innerHTML=''">${isEn ? "Cancel" : "إلغاء"}</button>
+              <button type="button" class="btn-accent" style="flex:2;" onclick="submitRegisterModal()">${isEn ? "Create & Enter" : "إنشاء ودخول"}</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function submitRegisterModal() {
+      const name = (document.getElementById("reg-name")?.value || "").trim();
+      const phone = (document.getElementById("reg-phone")?.value || "").trim();
+      const email = (document.getElementById("reg-email")?.value || "").trim();
+      state.sessionName = name || "صادق مشوار";
+      state.sessionPhone = phone;
+      state.sessionEmail = email;
+      state.isGuest = false;
+      state.ownerInfo = DEFAULT_OWNER_INFO;
+      document.getElementById("modal-root").innerHTML = "";
+      saveState();
+      navigate("home");
+    }
+
+    function renderHomeScreen() {
+      const isEn = state.lang === "en";
+      const studiesCount = state.savedStudies.length;
+      const tiles = [
+        {
+          icon: "🏠",
+          bg: "rgba(13, 59, 70, 0.12)",
+          title: isEn ? "Home Solar" : "المنظومة المنزلية",
+          desc: isEn ? "Panels, inverter, batteries, cables" : "الألواح، الإنفرتر، البطاريات، والكابلات",
+          target: "home_calc"
+        },
+        {
+          icon: "🏭",
+          bg: "rgba(20, 83, 99, 0.14)",
+          title: isEn ? "Factories & Workshops" : "المصانع والورش",
+          desc: isEn ? "Motor loads (HP), inverter, feeder cable" : "أحمال المحركات (HP)، الإنفرتر، وكابل التغذية",
+          target: "factory_calc"
+        },
+        {
+          icon: "💧",
+          bg: "rgba(46, 139, 87, 0.14)",
+          title: isEn ? "Solar Water Pumps" : "الغطاسات ورفع المياه",
+          desc: isEn ? "Pump power, impellers, TDH, pipes" : "قدرة الغطاس، المراوح، TDH، والأنابيب",
+          target: "pump_calc"
+        },
+        {
+          icon: "🏪",
+          bg: "rgba(180, 123, 0, 0.14)",
+          title: isEn ? "Stores & Invoice" : "متاجر المنظومات والفاتورة",
+          desc: isEn ? "Stores, sections, cart & purchase invoice" : "المتاجر، الأقسام، السلة، وفاتورة الشراء",
+          target: "stores"
+        },
+        {
+          icon: "🕒",
+          bg: "rgba(31, 78, 95, 0.14)",
+          title: isEn ? "Saved Studies" : "سجل الدراسات",
+          desc: isEn ? `Saved studies: ${studiesCount}` : `عدد الدراسات المحفوظة: ${studiesCount}`,
+          target: "studies"
+        },
+        {
+          icon: "📖",
+          bg: "rgba(37, 109, 73, 0.14)",
+          title: isEn ? "Guide & Wiring" : "تعليمات وإرشادات",
+          desc: isEn ? "System parts, DoD, wiring guide" : "مكونات المنظومة، عمق التفريغ، والتوصيلات",
+          target: "instructions"
+        }
+      ];
+
+      return `
+        ${renderTopBar({
+          title: "SAM Calc",
+          subtitle: getGreetingText(),
+          showBack: false,
+          showSettings: true,
+          showLogin: true
+        })}
+        <main class="content-area">
+          <div class="grid-2col">
+            ${tiles.map((t) => `
+              <div class="feature-card" onclick="navigate('${t.target}')">
+                <div class="feature-icon-circle" style="background:${t.bg};">${t.icon}</div>
+                <div class="feature-title">${escapeHtml(t.title)}</div>
+                <div class="feature-desc">${escapeHtml(t.desc)}</div>
+              </div>
+            `).join("")}
+          </div>
+        </main>
+      `;
+    }
+
+    function recordStudy(category, title, summary, estUsd) {
+      const nowStr = new Date().toLocaleTimeString(state.lang === "en" ? "en-US" : "ar-EG", {
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+      state.savedStudies.unshift({
+        title,
+        category,
+        summary,
+        createdAt: nowStr,
+        estUsd: Number(estUsd) || 0
+      });
+      saveState();
+      showToast(state.lang === "en" ? "Study saved locally" : "تم احتساب وحفظ الدراسة محلياً في سجل الدراسات");
+    }
+
+    function renderHomeCalcScreen() {
+      const isEn = state.lang === "en";
+      const h = state.home;
+      const totalPeakW = h.appliances.reduce((s, a) => s + (a.watts * a.count), 0);
+      const totalDayWh = h.appliances.reduce((s, a) => s + (a.watts * a.count * a.dayHours), 0);
+      const totalNightWh = h.appliances.reduce((s, a) => s + (a.watts * a.count * a.nightHours), 0);
+
+      return `
+        ${renderTopBar({
+          title: isEn ? "Home Solar" : "المنظومة المنزلية",
+          subtitle: "SAM Calc",
+          showBack: true,
+          backTarget: "home",
+          showSettings: true
+        })}
+        <main class="content-area">
+          <div class="card">
+            <div style="font-weight:700; margin-bottom:10px;">${isEn ? "System & Cable Settings" : "إعدادات النظام والكابلات"}</div>
+
+            <div class="field-group">
+              <label class="field-label">${isEn ? "Peak Sun Hours (PSH)" : "ساعات الذروة الشمسية (PSH)"}</label>
+              <select onchange="state.home.psh=this.value; saveState();">
+                <option value="" ${!h.psh ? "selected" : ""}>${isEn ? "Select PSH" : "اختر ساعات الذروة الشمسية"}</option>
+                <option value="5.0" ${h.psh === "5.0" ? "selected" : ""}>5.0</option>
+                <option value="5.5" ${h.psh === "5.5" ? "selected" : ""}>5.5</option>
+                <option value="6.0" ${h.psh === "6.0" ? "selected" : ""}>6.0</option>
+                <option value="6.5" ${h.psh === "6.5" ? "selected" : ""}>6.5</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">${isEn ? "Battery Type" : "نوع البطارية"}</label>
+              <select onchange="state.home.batteryType=this.value; saveState();">
+                <option value="" ${!h.batteryType ? "selected" : ""}>${isEn ? "Select Battery" : "اختر نوع البطارية"}</option>
+                <option value="lithium" ${h.batteryType === "lithium" ? "selected" : ""}>${isEn ? "Lithium (DoD 85%)" : "ليثيوم (DoD 85%)"}</option>
+                <option value="gel" ${h.batteryType === "gel" ? "selected" : ""}>${isEn ? "Gel / Tubular (DoD 50%)" : "جيل / أنبوبية (DoD 50%)"}</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">${isEn ? "System Voltage" : "فولتية النظام"}</label>
+              <select onchange="state.home.voltMode=this.value; saveState();">
+                <option value="" ${!h.voltMode ? "selected" : ""}>${isEn ? "Select Voltage" : "اختر فولتية النظام"}</option>
+                <option value="auto" ${h.voltMode === "auto" ? "selected" : ""}>${isEn ? "Auto" : "تلقائي حسب حجم الإنفرتر"}</option>
+                <option value="12" ${h.voltMode === "12" ? "selected" : ""}>12V</option>
+                <option value="24" ${h.voltMode === "24" ? "selected" : ""}>24V</option>
+                <option value="48" ${h.voltMode === "48" ? "selected" : ""}>48V</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">${isEn ? "Solar Panel Wattage" : "قدرة اللوح الشمسي"}</label>
+              <select onchange="state.home.panelWatts=this.value; saveState();">
+                <option value="" ${!h.panelWatts ? "selected" : ""}>${isEn ? "Select Panel Wattage" : "اختر قدرة اللوح"}</option>
+                <option value="550" ${h.panelWatts === "550" ? "selected" : ""}>550W</option>
+                <option value="585" ${h.panelWatts === "585" ? "selected" : ""}>585W</option>
+                <option value="650" ${h.panelWatts === "650" ? "selected" : ""}>650W</option>
+              </select>
+            </div>
+
+            <div class="row-flex field-group">
+              <div style="flex:2;">
+                <label class="field-label">${isEn ? "PV Distance (m)" : "مسافة الألواح (متر)"}</label>
+                <input type="number" value="${escapeHtml(h.pvDist)}" oninput="state.home.pvDist=this.value; saveState();" />
+              </div>
+              <div style="flex:1;">
+                <label class="field-label">${isEn ? "PV Cable" : "كابل PV"}</label>
+                <select onchange="state.home.pvCopper=this.value; saveState();">
+                  <option value="" ${!h.pvCopper ? "selected" : ""}>-</option>
+                  <option value="copper" ${h.pvCopper === "copper" ? "selected" : ""}>${isEn ? "Copper" : "نحاس"}</option>
+                  <option value="alu" ${h.pvCopper === "alu" ? "selected" : ""}>${isEn ? "Aluminum" : "ألمنيوم"}</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row-flex field-group">
+              <div style="flex:2;">
+                <label class="field-label">${isEn ? "Battery Distance (m)" : "مسافة البطاريات (متر)"}</label>
+                <input type="number" value="${escapeHtml(h.batDist)}" oninput="state.home.batDist=this.value; saveState();" />
+              </div>
+              <div style="flex:1;">
+                <label class="field-label">${isEn ? "Bat Cable" : "كابل البطارية"}</label>
+                <select onchange="state.home.batCopper=this.value; saveState();">
+                  <option value="" ${!h.batCopper ? "selected" : ""}>-</option>
+                  <option value="copper" ${h.batCopper === "copper" ? "selected" : ""}>${isEn ? "Copper" : "نحاس"}</option>
+                  <option value="alu" ${h.batCopper === "alu" ? "selected" : ""}>${isEn ? "Aluminum" : "ألمنيوم"}</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="row-flex" style="justify-content:space-between; margin-bottom:10px;">
+              <div style="font-weight:700;">${isEn ? "Appliances" : "الأجهزة المنزلية"}</div>
+              <button type="button" class="btn-outline btn-sm" onclick="openAddApplianceModal()">+ ${isEn ? "Add Device" : "إضافة جهاز"}</button>
+            </div>
+            <div class="muted" style="margin-bottom:8px;">
+              ${isEn ? "Peak:" : "الذروة:"} <strong>${totalPeakW}W</strong> •
+              ${isEn ? "Day:" : "النهار:"} <strong>${Math.round(totalDayWh)}Wh</strong> •
+              ${isEn ? "Night:" : "الليل:"}} <strong>${Math.round(totalNightWh)}Wh</strong>
+            </div>
+            ${h.appliances.length === 0
+              ? `<div class="muted" style="text-align:center; padding:12px;">${isEn ? "No devices added yet." : "لم يتم إضافة أجهزة بعد."}</div>`
+              : h.appliances.map((a, idx) => `
+                  <div style="border:1px solid var(--border); border-radius:12px; padding:10px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;">
+                    <div>
+                      <div style="font-weight:700; font-size:13px;">${escapeHtml(a.name)} (${a.watts}W × ${a.count})</div>
+                      <div class="muted">${isEn ? "Day:" : "النهار:"} ${a.dayHours}h • ${isEn ? "Night:" : "الليل:"} ${a.nightHours}h</div>
+                    </div>
+                    <button type="button" class="btn-outline btn-sm" onclick="removeHomeAppliance(${idx})">✕</button>
+                  </div>
+                `).join("")}
+            <button type="button" class="btn-primary" style="margin-top:8px;" onclick="calculateHomeSolar()">
+              ${isEn ? "Calculate Home Solar" : "احسب المنظومة المنزلية"}
+            </button>
+          </div>
+
+          ${h.resultSummary ? `
+            <div class="card-result">
+              <div style="font-weight:700; margin-bottom:6px;">${isEn ? "Calculation Summary" : "ملخص الدراسة"}</div>
+              <div style="font-size:13px; line-height:1.6;">${escapeHtml(h.resultSummary)}</div>
+            </div>
+          ` : ""}
+        </main>
+      `;
+    }
+
+    function openAddApplianceModal() {
+      const isEn = state.lang === "en";
+      const modalRoot = document.getElementById("modal-root");
+      if (!modalRoot) return;
+      modalRoot.innerHTML = `
+        <div class="modal-backdrop" onclick="if(event.target===this) document.getElementById('modal-root').innerHTML=''">
+          <div class="modal-card">
+            <h3 style="margin:0 0 10px; font-size:15px;">${isEn ? "Add Appliance" : "إضافة جهاز منزلي"}</h3>
+            <div class="field-group">
+              <label class="field-label">${isEn ? "Device Name" : "اسم الجهاز"}</label>
+              <input type="text" id="app-name" placeholder="${isEn ? "Inverter AC" : "مكيف إنفرتر"}" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">${isEn ? "Power (W)" : "القدرة (واط)"}</label>
+              <input type="number" id="app-watts" placeholder="1200" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">${isEn ? "Count" : "العدد"}</label>
+              <input type="number" id="app-count" value="1" />
+            </div>
+            <div class="row-flex field-group">
+              <div style="flex:1;">
+                <label class="field-label">${isEn ? "Day Hours" : "ساعات النهار"}</label>
+                <input type="number" step="0.5" id="app-day" value="4" />
+              </div>
+              <div style="flex:1;">
+                <label class="field-label">${isEn ? "Night Hours" : "ساعات الليل"}</label>
+                <input type="number" step="0.5" id="app-night" value="4" />
+              </div>
+            </div>
+            <div class="row-flex">
+              <button type="button" class="btn-outline" style="flex:1;" onclick="document.getElementById('modal-root').innerHTML=''">${isEn ? "Cancel" : "إلغاء"}</button>
+              <button type="button" class="btn-accent" style="flex:2;" onclick="saveHomeAppliance()">${isEn ? "Add" : "إضافة"}</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveHomeAppliance() {
+      const name = (document.getElementById("app-name")?.value || "").trim() || (state.lang === "en" ? "Device" : "جهاز منزلي");
+      const watts = Math.max(1, Number(document.getElementById("app-watts")?.value) || 0);
+      const count = Math.max(1, parseInt(document.getElementById("app-count")?.value, 10) || 1);
+      const dayHours = Math.max(0, Number(document.getElementById("app-day")?.value) || 0);
+      const nightHours = Math.max(0, Number(document.getElementById("app-night")?.value) || 0);
+      state.home.appliances.push({ name, watts, count, dayHours, nightHours });
+      document.getElementById("modal-root").innerHTML = "";
+      saveState();
+      render();
+    }
+
+    function removeHomeAppliance(idx) {
+      state.home.appliances.splice(idx, 1);
+      saveState();
+      render();
+    }
+
+    function calculateHomeSolar() {
+      const h = state.home;
+      const psh = Number(h.psh) || 0;
+      const panelW = Number(h.panelWatts) || 0;
+      const pvDist = Number(h.pvDist) || 0;
+      const batDist = Number(h.batDist) || 0;
+      const peakW = h.appliances.reduce((s, a) => s + (a.watts * a.count), 0);
+
+      if (!psh || !h.batteryType || !h.voltMode || !panelW || !h.pvCopper || !h.batCopper || pvDist <= 0 || batDist <= 0 || peakW <= 0) {
+        showToast(state.lang === "en" ? "Please fill all fields and add at least one appliance" : "يرجى تعبئة جميع الحقول وإضافة جهاز واحد على الأقل");
+        return;
+      }
+
+      const dayWh = h.appliances.reduce((s, a) => s + (a.watts * a.count * a.dayHours), 0);
+      const nightWh = h.appliances.reduce((s, a) => s + (a.watts * a.count * a.nightHours), 0);
+      const totalWh = dayWh + nightWh;
+      const panelsCount = Math.max(1, Math.ceil(((totalWh / Math.max(psh, 0.5)) * 1.25) / Math.max(panelW, 50)));
+      const invKva = Math.max(1.0, Math.ceil(((peakW * 1.3) / 1000.0) * 2.0) / 2.0);
+      const sysVolt = h.voltMode === "auto"
+        ? (invKva >= 5 ? 48.0 : (invKva >= 2 ? 24.0 : 12.0))
+        : (Number(h.voltMode) || 48.0);
+      const dod = h.batteryType === "lithium" ? 0.85 : 0.50;
+      const reqBatKwh = nightWh / (1000.0 * dod * 0.92);
+      const pvVolt = sysVolt >= 48 ? 120.0 : 60.0;
+
+      const pvCab = calcStandardCableMm2({
+        amps: (panelsCount * panelW) / pvVolt,
+        distanceMeters: pvDist,
+        voltage: pvVolt,
+        isCopper: h.pvCopper === "copper",
+        allowedDropPct: 2.0,
+        isThreePhase: false
+      });
+      const batCab = calcStandardCableMm2({
+        amps: (invKva * 1000.0) / sysVolt,
+        distanceMeters: batDist,
+        voltage: sysVolt,
+        isCopper: h.batCopper === "copper",
+        allowedDropPct: 1.5,
+        isThreePhase: false
+      });
+
+      const estUsd = (panelsCount * panelW * 0.15) + (invKva * 95) + (reqBatKwh * 165);
+      const summary = `الألواح: ${panelsCount} لوح (${panelW}W) | الإنفرتر: ${invKva} kVA (${sysVolt}V) | البطاريات: ${reqBatKwh.toFixed(2)} kWh | PV: ${pvCab} mm² | البطارية: ${batCab} mm²`;
+      h.resultSummary = summary;
+      h.lastUsd = estUsd;
+      saveState();
+      recordStudy("منزلية", "دراسة منظومة منزلية", summary, estUsd);
+      render();
+    }
+
+    function renderFactoryCalcScreen() {
+      const isEn = state.lang === "en";
+      const f = state.factory;
+      return `
+        ${renderTopBar({
+          title: isEn ? "Factories & Workshops" : "المصانع والورش",
+          subtitle: "SAM Calc",
+          showBack: true,
+          backTarget: "home",
+          showSettings: true
+        })}
+        <main class="content-area">
+          <div class="card">
+            <div class="field-group">
+              <label class="field-label">${isEn ? "Power Phase" : "نظام التغذية الكهربائية"}</label>
+              <select onchange="state.factory.threePhase=this.value; saveState();">
+                <option value="" ${!f.threePhase ? "selected" : ""}>${isEn ? "Select Phase" : "اختر نظام التغذية"}</option>
+                <option value="true" ${f.threePhase === "true" ? "selected" : ""}>${isEn ? "Three Phase (380V)" : "ثلاثي الطور (380V)"}</option>
+                <option value="false" ${f.threePhase === "false" ? "selected" : ""}>${isEn ? "Single Phase (220V)" : "أحادي الطور (220V)"}</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label">${isEn ? "Peak Sun Hours (PSH)" : "ساعات الذروة الشمسية (PSH)"}</label>
+              <select onchange="state.factory.psh=this.value; saveState();">
+                <option value="" ${!f.psh ? "selected" : ""}>${isEn ? "Select PSH" : "اختر ساعات الذروة"}</option>
+                <option value="5.5" ${f.psh === "5.5" ? "selected" : ""}>5.5</option>
+                <option value="6.0" ${f.psh === "6.0" ? "selected" : ""}>6.0</option>
+                <option value="6.5" ${f.psh === "6.5" ? "selected" : ""}>6.5</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label">${isEn ? "Panel Wattage" : "قدرة اللوح الشمسي"}</label>
+              <select onchange="state.factory.panelWatts=this.value; saveState();">
+                <option value="" ${!f.panelWatts ? "selected" : ""}>${isEn ? "Select Wattage" : "اختر قدرة اللوح"}</option>
+                <option value="550" ${f.panelWatts === "550" ? "selected" : ""}>550W</option>
+                <option value="585" ${f.panelWatts === "585" ? "selected" : ""}>585W</option>
+                <option value="650" ${f.panelWatts === "650" ? "selected" : ""}>650W</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label">${isEn ? "Cable Type" : "نوع كابل التغذية"}</label>
+              <select onchange="state.factory.copper=this.value; saveState();">
+                <option value="" ${!f.copper ? "selected" : ""}>${isEn ? "Select Cable" : "اختر نوع الكابل"}</option>
+                <option value="copper" ${f.copper === "copper" ? "selected" : ""}>${isEn ? "Copper" : "نحاس"}</option>
+                <option value="alu" ${f.copper === "alu" ? "selected" : ""}>${isEn ? "Aluminum" : "ألمنيوم"}</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label">${isEn ? "Total Motor Power (HP)" : "إجمالي قدرة المحركات (HP)"}</label>
+              <input type="number" value="${escapeHtml(f.hp)}" oninput="state.factory.hp=this.value; saveState();" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">${isEn ? "Daily Operating Hours" : "ساعات التشغيل اليومية"}</label>
+              <input type="number" value="${escapeHtml(f.hrs)}" oninput="state.factory.hrs=this.value; saveState();" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">${isEn ? "Cable Distance (m)" : "مسافة الكابل (متر)"}</label>
+              <input type="number" value="${escapeHtml(f.dist)}" oninput="state.factory.dist=this.value; saveState();" />
+            </div>
+            <button type="button" class="btn-primary" onclick="calculateFactorySolar()">
+              ${isEn ? "Calculate Factory Solar" : "احسب المنظومة الصناعية"}
+            </button>
+          </div>
+          ${f.resultSummary ? `
+            <div class="card-result">
+              <div style="font-weight:700; margin-bottom:6px;">${isEn ? "Calculation Summary" : "ملخص الدراسة"}</div>
+              <div style="font-size:13px;">${escapeHtml(f.resultSummary)}</div>
+            </div>
+          ` : ""}
+        </main>
+      `;
+    }
+
+    function calculateFactorySolar() {
+      const f = state.factory;
+      const hp = Number(f.hp) || 0;
+      const hrs = Number(f.hrs) || 0;
+      const dist = Number(f.dist) || 0;
+      const psh = Number(f.psh) || 0;
+      const panelW = Number(f.panelWatts) || 0;
+      if (!f.threePhase || !psh || !panelW || !f.copper || hp <= 0 || hrs <= 0 || dist <= 0) {
+        showToast(state.lang === "en" ? "Please fill all required fields" : "يرجى تعبئة جميع الحقول المطلوبة للمنظومة الصناعية");
+        return;
+      }
+      const threePhase = f.threePhase === "true";
+      const totalKw = hp * 0.746;
+      const totalKwh = totalKw * hrs;
+      const invKva = Math.max(1, Math.ceil(totalKw * 1.4));
+      const panels = Math.max(1, Math.ceil((((totalKwh / Math.max(psh, 0.5)) * 1.22) * 1000.0) / Math.max(panelW, 50)));
+      const sysV = threePhase ? 380.0 : 220.0;
+      const amps = (invKva * 1000.0) / (threePhase ? (1.732 * sysV) : sysV);
+      const cabMm2 = calcStandardCableMm2({
+        amps,
+        distanceMeters: dist,
+        voltage: sysV,
+        isCopper: f.copper === "copper",
+        allowedDropPct: 3.0,
+        isThreePhase: threePhase
+      });
+      const estUsd = (panels * panelW * 0.15) + (invKva * 95);
+      const summary = `الإنفرتر الصناعي: ${invKva} kVA (${sysV}V) | الألواح: ${panels} لوح | كابل التغذية: ${cabMm2} mm²`;
+      f.resultSummary = summary;
+      f.lastUsd = estUsd;
+      saveState();
+      recordStudy("صناعية", "دراسة مصنع / ورشة", summary, estUsd);
+      render();
+    }
+
+    function renderPumpCalcScreen() {
+      const isEn = state.lang === "en";
+      const p = state.pump;
+      return `
+        ${renderTopBar({
+          title: isEn ? "Solar Water Pumps" : "الغطاسات ورفع المياه",
+          subtitle: "SAM Calc",
+          showBack: true,
+          backTarget: "home",
+          showSettings: true
+        })}
+        <main class="content-area">
+          <div class="card">
+            <div class="field-group">
+              <label class="field-label">${isEn ? "Dynamic Water Depth (m)" : "العمق الديناميكي للماء (متر)"}</label>
+              <input type="number" value="${escapeHtml(p.depth)}" oninput="state.pump.depth=this.value; saveState();" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">${isEn ? "Elevation Above Ground (m)" : "الارتفاع فوق سطح الأرض (متر)"}</label>
+              <input type="number" value="${escapeHtml(p.tank)}" oninput="state.pump.tank=this.value; saveState();" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">${isEn ? "Flow Rate (L/min)" : "كمية الماء (لتر / دقيقة)"}</label>
+              <input type="number" value="${escapeHtml(p.flow)}" oninput="state.pump.flow=this.value; saveState();" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">${isEn ? "Pipe Length (m)" : "طول خط الضخ (متر)"}</label>
+              <input type="number" value="${escapeHtml(p.pipeLen)}" oninput="state.pump.pipeLen=this.value; saveState();" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">${isEn ? "Pipe Size (Inch)" : "حجم خط الضخ"}</label>
+              <select onchange="state.pump.pipeInch=this.value; saveState();">
+                <option value="" ${!p.pipeInch ? "selected" : ""}>${isEn ? "Select Pipe Size" : "اختر حجم خط الضخ"}</option>
+                <option value="1" ${p.pipeInch === "1" ? "selected" : ""}>1"</option>
+                <option value="2" ${p.pipeInch === "2" ? "selected" : ""}>2"</option>
+                <option value="3" ${p.pipeInch === "3" ? "selected" : ""}>3"</option>
+                <option value="4" ${p.pipeInch === "4" ? "selected" : ""}>4"</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label">${isEn ? "Panel Wattage" : "قدرة اللوح الشمسي"}</label>
+              <select onchange="state.pump.panelWatts=this.value; saveState();">
+                <option value="" ${!p.panelWatts ? "selected" : ""}>${isEn ? "Select Wattage" : "اختر قدرة اللوح"}</option>
+                <option value="550" ${p.panelWatts === "550" ? "selected" : ""}>550W</option>
+                <option value="585" ${p.panelWatts === "585" ? "selected" : ""}>585W</option>
+                <option value="650" ${p.panelWatts === "650" ? "selected" : ""}>650W</option>
+              </select>
+            </div>
+            <div class="row-flex field-group">
+              <div style="flex:2;">
+                <label class="field-label">${isEn ? "Pump Cable Distance (m)" : "مسافة كابل الغطاس (متر)"}</label>
+                <input type="number" value="${escapeHtml(p.cableDist)}" oninput="state.pump.cableDist=this.value; saveState();" />
+              </div>
+              <div style="flex:1;">
+                <label class="field-label">${isEn ? "Cable Type" : "نوع الكابل"}</label>
+                <select onchange="state.pump.copper=this.value; saveState();">
+                  <option value="" ${!p.copper ? "selected" : ""}>-</option>
+                  <option value="copper" ${p.copper === "copper" ? "selected" : ""}>${isEn ? "Copper" : "نحاس"}</option>
+                  <option value="alu" ${p.copper === "alu" ? "selected" : ""}>${isEn ? "Aluminum" : "ألمنيوم"}</option>
+                </select>
+              </div>
+            </div>
+            <button type="button" class="btn-primary" onclick="calculatePumpSolar()">
+              ${isEn ? "Calculate Pump System" : "احسب الغطاس والمنظومة"}
+            </button>
+          </div>
+          ${p.resultSummary ? `
+            <div class="card-result">
+              <div style="font-weight:700; margin-bottom:6px;">${isEn ? "Calculation Summary" : "ملخص الدراسة"}</div>
+              <div style="font-size:13px;">${escapeHtml(p.resultSummary)}</div>
+            </div>
+          ` : ""}
+        </main>
+      `;
+    }
+
+    function calculatePumpSolar() {
+      const p = state.pump;
+      const depth = Number(p.depth) || 0;
+      const tank = Number(p.tank) || 0;
+      const flowMinL = Number(p.flow) || 0;
+      const pipeLen = Number(p.pipeLen) || 0;
+      const cabDist = Number(p.cableDist) || 0;
+      const panelW = Number(p.panelWatts) || 0;
+
+      if (!p.pipeInch || !panelW || !p.copper || depth <= 0 || flowMinL <= 0 || cabDist <= 0) {
+        showToast(state.lang === "en" ? "Please fill all pump inputs" : "يرجى تعبئة جميع الحقول المطلوبة للغطاس والمنظومة");
+        return;
+      }
+
+      const diamMap = { "1": 0.025, "2": 0.050, "3": 0.080, "4": 0.100 };
+      const diamM = diamMap[p.pipeInch] || 0.050;
+      const flowHr = (flowMinL * 60.0) / 1000.0;
+      const qM3s = flowHr / 3600.0;
+      const areaM2 = Math.PI * Math.pow(diamM / 2.0, 2);
+      const vel = areaM2 > 0 ? (qM3s / areaM2) : 1.5;
+      const totalRun = depth + tank + pipeLen;
+      let friction = 0.016 * (totalRun / Math.max(diamM, 0.008)) * (Math.pow(vel, 2) / (2.0 * 9.81));
+      friction = Math.max(friction, (pipeLen * 0.024) + ((depth + tank) * 0.012));
+      const tdh = depth + tank + friction;
+      const rawKw = (flowHr * tdh) / (367.0 * 0.62);
+      const stdKw = [1.1, 1.5, 2.2, 3.0, 4.0, 5.5, 7.5, 9.2, 11.0, 15.0, 18.5, 22.0, 30.0, 37.0, 45.0];
+      let pumpKw = 45.0;
+      for (const k of stdKw) {
+        if (k >= rawKw * 0.96) {
+          pumpKw = k;
+          break;
+        }
+      }
+      const hpVal = (pumpKw / 0.746).toFixed(1);
+      const panels = Math.max(1, Math.ceil(((pumpKw * 1.35) * 1000.0) / Math.max(panelW, 50)));
+      const pV = pumpKw >= 3.0 ? 380.0 : 220.0;
+      const cabMm2 = calcStandardCableMm2({
+        amps: (pumpKw * 1000.0) / (pumpKw >= 3.0 ? (1.732 * pV) : pV),
+        distanceMeters: cabDist,
+        voltage: pV,
+        isCopper: p.copper === "copper",
+        allowedDropPct: 3.0,
+        isThreePhase: pumpKw >= 3.0
+      });
+      const estUsd = (panels * panelW * 0.15) + (pumpKw * 240);
+      const summary = `الغطاس: ${pumpKw} kW (${hpVal} HP) | TDH: ${tdh.toFixed(1)} م | كابل الغطاس: ${cabMm2} mm² | الألواح: ${panels} لوح`;
+      p.resultSummary = summary;
+      p.lastUsd = estUsd;
+      saveState();
+      recordStudy("غطاس", "دراسة غطاس ورفع مياه", summary, estUsd);
+      render();
+    }
+
+    function selectStore(storeName) {
+      state.selectedStore = storeName;
+      state.storeCatalogOpen = true;
+      state.viewAllStoreSections = false;
+      if (!state.activeStoreSection) state.activeStoreSection = "panels";
+      saveState();
+      render();
+    }
+
+    function backToStoresGrid() {
+      state.storeCatalogOpen = false;
+      saveState();
+      render();
+    }
+
+    function selectStoreSection(sectionId) {
+      state.viewAllStoreSections = false;
+      state.activeStoreSection = sectionId;
+      saveState();
+      render();
+    }
+
+    function toggleAllStoreSections() {
+      state.viewAllStoreSections = !state.viewAllStoreSections;
+      saveState();
+      render();
+    }
+
+    function renderStoresScreen() {
+      const isEn = state.lang === "en";
+      const { count, totalUsd, totalYer } = getCartTotals();
+      const storeNames = Object.keys(STORE_MULTIPLIERS);
+      const factor = getStoreFactor(state.selectedStore);
+      const rate = Math.max(1.0, Number(state.exchangeRateYer) || 530.0);
+
+      const sectionsToShow = state.viewAllStoreSections
+        ? STORE_SECTIONS
+        : STORE_SECTIONS.filter((s) => s.id === (state.activeStoreSection || "panels"));
+
+      return `
+        ${renderTopBar({
+          title: isEn ? "Stores & Invoice" : "متاجر المنظومات والفاتورة",
+          subtitle: "SAM Calc",
+          showBack: true,
+          backTarget: "home",
+          showSettings: true
+        })}
+        <main class="content-area">
+          <div class="card">
+            <div class="row-flex" style="justify-content:space-between; flex-wrap:wrap; gap:10px;">
+              <div>
+                <div style="font-weight:700; font-size:14px;">
+                  ${isEn ? "Shopping Cart:" : "سلة المشتريات:"} ${count} ${isEn ? "items" : "عنصر"}
+                </div>
+                <div class="muted" style="color:var(--accent); font-weight:700;">
+                  $${totalUsd.toFixed(2)} • ${escapeHtml(formatYer(totalYer))}
+                </div>
+              </div>
+              <button type="button" class="btn-accent btn-sm" onclick="openCartModal()">
+                🛒 ${isEn ? "View Cart & Invoice" : "عرض السلة والفاتورة"} (${count})
+              </button>
+            </div>
+          </div>
+
+          ${!state.storeCatalogOpen ? `
+            <div class="card">
+              <div style="font-weight:700; font-size:14px; margin-bottom:10px;">
+                ${isEn ? "Approved Stores (Tap a store icon)" : "المتاجر المعتمدة (اضغط على أيقونة المتجر)"}
+              </div>
+              <div class="grid-2col">
+                ${storeNames.map((st) => {
+                  const isSel = st === state.selectedStore;
+                  return `
+                    <div class="store-icon-card ${isSel ? "selected" : ""}" onclick="selectStore('${escapeHtml(st)}')">
+                      <div class="feature-icon-circle" style="background:var(--soft-green); margin-bottom:4px;">
+                        ${STORE_ICONS[st] || "🏪"}
+                      </div>
+                      <div style="font-weight:700; font-size:12.5px; line-height:1.35;">${escapeHtml(st)}</div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          ` : `
+            <div class="card">
+              <div class="row-flex" style="justify-content:space-between; gap:8px;">
+                <div class="row-flex" style="gap:8px; min-width:0;">
+                  <div class="product-icon-box">${STORE_ICONS[state.selectedStore] || "🏪"}</div>
+                  <div style="min-width:0;">
+                    <div style="font-weight:700; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(state.selectedStore)}</div>
+                    <div class="muted">${isEn ? "Select a section and quantity" : "اختر القسم والكمية وأضف إلى السلة"}</div>
+                  </div>
+                </div>
+                <button type="button" class="btn-outline btn-sm" onclick="backToStoresGrid()">
+                  ${isEn ? "Change Store" : "تغيير المتجر"}
+                </button>
+              </div>
+            </div>
+
+            <div class="section-tabs-bar">
+              ${STORE_SECTIONS.map((sec) => {
+                const active = !state.viewAllStoreSections && state.activeStoreSection === sec.id;
+                return `
+                  <button type="button" class="section-tab-btn ${active ? "active" : ""}" onclick="selectStoreSection('${sec.id}')">
+                    ${escapeHtml(sec.label)}
+                  </button>
+                `;
+              }).join("")}
+              <button type="button" class="section-tab-btn ${state.viewAllStoreSections ? "active" : ""}" onclick="toggleAllStoreSections()">
+                ${state.viewAllStoreSections ? (isEn ? "Single Section" : "قسم واحد") : (isEn ? "All Sections" : "عرض الكل")}
+              </button>
+            </div>
+
+            ${sectionsToShow.map((sec) => {
+              const secProducts = STORE_PRODUCTS.filter((p) => p.section === sec.id);
+              return `
+                <div class="card">
+                  <div style="font-weight:700; font-size:14px; margin-bottom:10px; color:var(--primary);">
+                    ${escapeHtml(sec.icon)} ${escapeHtml(sec.label)}
+                  </div>
+                  ${secProducts.map((prod) => {
+                    const qty = getProductQty(prod.id);
+                    const priceUsd = Number((prod.baseUsd * factor).toFixed(2));
+                    const priceYer = priceUsd * rate;
+                    return `
+                      <div class="product-item-card">
+                        <div class="product-top-row">
+                          <div class="product-icon-box">${escapeHtml(prod.icon)}</div>
+                          <div style="flex:1; min-width:0;">
+                            <div style="font-weight:700; font-size:13.5px;">${escapeHtml(prod.name)}</div>
+                            <div class="muted">${escapeHtml(prod.size)}</div>
+                            <div style="font-weight:700; font-size:12.5px; color:var(--accent); margin-top:3px;">
+                              $${priceUsd.toFixed(2)} • ${escapeHtml(formatYer(priceYer))}
+                            </div>
+                          </div>
+                        </div>
+                        <div class="row-flex" style="justify-content:space-between; gap:8px;">
+                          <div class="qty-stepper">
+                            <button type="button" class="qty-step-btn" onclick="changeProductQty('${prod.id}', -1)">-</button>
+                            <input type="number" min="1" class="qty-step-input" value="${qty}" onchange="setProductQtyDirect('${prod.id}', this.value)" />
+                            <button type="button" class="qty-step-btn" onclick="changeProductQty('${prod.id}', 1)">+</button>
+                          </div>
+                          <button type="button" class="btn-primary btn-sm" style="flex:1; padding:9px 12px;" onclick="addProductToCart('${prod.id}')">
+                            + ${isEn ? "Add to Cart" : "إضافة إلى السلة"}
+                          </button>
+                        </div>
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              `;
+            }).join("")}
+          `}
+        </main>
+      `;
+    }
+
+    function renderStudiesScreen() {
+      const isEn = state.lang === "en";
+      const cats = ["الكل", "منزلية", "صناعية", "غطاس"];
+      const filtered = state.studiesFilter === "الكل"
+        ? state.savedStudies
+        : state.savedStudies.filter((r) => r.category === state.studiesFilter);
+
+      return `
+        ${renderTopBar({
+          title: isEn ? "Saved Studies" : "سجل الدراسات",
+          subtitle: "SAM Calc",
+          showBack: true,
+          backTarget: "home",
+          showSettings: true
+        })}
+        <main class="content-area">
+          <div class="row-wrap" style="margin-bottom:10px;">
+            ${cats.map((c) => `
+              <button type="button" class="chip ${state.studiesFilter === c ? "active" : ""}" onclick="state.studiesFilter='${c}'; saveState(); render();">${escapeHtml(c)}</button>
+            `).join("")}
+          </div>
+          ${filtered.length === 0
+            ? `<div class="card" style="text-align:center;"><div class="muted">${isEn ? "No matching studies." : "لا توجد دراسات مطابقة للفلتر"}</div></div>`
+            : filtered.map((r, i) => `
+                <div class="card">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                    <strong>${escapeHtml(r.title)} (${escapeHtml(r.category)})</strong>
+                    <button type="button" class="btn-outline btn-sm" onclick="deleteStudyRecord(${i})">✕</button>
+                  </div>
+                  <div style="font-size:12.5px; line-height:1.55; margin-bottom:6px;">${escapeHtml(r.summary)}</div>
+                  <div class="muted">${escapeHtml(r.createdAt || "")}</div>
+                </div>
+              `).join("")}
+        </main>
+      `;
+    }
+
+    function deleteStudyRecord(index) {
+      state.savedStudies.splice(index, 1);
+      saveState();
+      render();
+    }
+
+    function renderInstructionsScreen() {
+      const isEn = state.lang === "en";
+      if (state.selectedTopicTitle) {
+        const topic = INSTRUCTION_TOPICS.find((t) => t.title === state.selectedTopicTitle);
+        if (topic) {
+          return `
+            ${renderTopBar({
+              title: `${topic.icon} ${topic.title}`,
+              subtitle: "SAM Calc",
+              showBack: false,
+              showSettings: true
+            })}
+            <main class="content-area">
+              <div class="card">
+                <div style="font-weight:700; color:var(--accent); margin-bottom:8px;">${escapeHtml(topic.sub)}</div>
+                <div style="font-size:13.5px; line-height:1.75; white-space:pre-line;">${escapeHtml(topic.body)}</div>
+                <button type="button" class="btn-outline" style="width:100%; margin-top:14px;" onclick="state.selectedTopicTitle=''; saveState(); render();">
+                  ${isEn ? "Back to Topics" : "العودة إلى قائمة التعليمات"}
+                </button>
+              </div>
+            </main>
+          `;
+        }
+      }
+
+      const items = INSTRUCTION_TOPICS.filter((t) => t.cat === state.instructionsCat);
+      return `
+        ${renderTopBar({
+          title: isEn ? "Guide & Wiring" : "تعليمات وإرشادات",
+          subtitle: "SAM Calc",
+          showBack: true,
+          backTarget: "home",
+          showSettings: true
+        })}
+        <main class="content-area">
+          <div class="row-flex" style="margin-bottom:10px;">
+            <button type="button" class="chip ${state.instructionsCat === "guide" ? "active" : ""}" style="flex:1;" onclick="state.instructionsCat='guide'; saveState(); render();">
+              📖 ${isEn ? "Guide" : "الدليل"}
+            </button>
+            <button type="button" class="chip ${state.instructionsCat === "connections" ? "active" : ""}" style="flex:1;" onclick="state.instructionsCat='connections'; saveState(); render();">
+              🔌 ${isEn ? "Wiring" : "التوصيلات"}
+            </button>
+          </div>
+          ${items.map((item) => `
+            <div class="card" style="cursor:pointer;" onclick="state.selectedTopicTitle='${escapeHtml(item.title)}'; saveState(); render();">
+              <div class="row-flex" style="gap:10px;">
+                <div class="product-icon-box">${escapeHtml(item.icon)}</div>
+                <div style="flex:1;">
+                  <div style="font-weight:700; font-size:13.5px;">${escapeHtml(item.title)}</div>
+                  <div class="muted">${escapeHtml(item.sub)}</div>
+                </div>
+              </div>
+            </div>
+          `).join("")}
+        </main>
+      `;
+    }
+
+    function renderSettingsScreen() {
+      const isEn = state.lang === "en";
+      state.ownerInfo = DEFAULT_OWNER_INFO;
+
+      return `
+        ${renderTopBar({
+          title: isEn ? "App Settings" : "إعدادات التطبيق",
+          subtitle: isEn ? "SAM Calc • Version v1.0" : "SAM Calc • النسخة v1.0",
+          showBack: true,
+          backTarget: "home",
+          showSettings: false
+        })}
+        <main class="content-area">
+          <div class="card">
+            <div class="switch-row">
+              <div>
+                <div style="font-weight:700;">${isEn ? "Dark Mode" : "الوضع الليلي (Dark Mode)"}</div>
+                <div class="muted">${isEn ? "Switch between light and dark theme" : "تبديل مظهر التطبيق بين النهاري والليلي وحفظه"}</div>
+              </div>
+              <input type="checkbox" ${state.darkMode ? "checked" : ""} onchange="state.darkMode=this.checked; applyThemeAndLang(); saveState(); render();" style="width:20px; height:20px;" />
+            </div>
+
+            <div style="height:1px; background:var(--border); margin:10px 0;"></div>
+
+            <div class="field-group">
+              <label class="field-label">${isEn ? "Language" : "اللغة / Language"}</label>
+              <div class="row-flex">
+                <button type="button" class="chip ${state.lang === "ar" ? "active" : ""}" style="flex:1;" onclick="setLanguage('ar')">العربية</button>
+                <button type="button" class="chip ${state.lang === "en" ? "active" : ""}" style="flex:1;" onclick="setLanguage('en')">English</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">${isEn ? "USD to YER Exchange Rate" : "سعر صرف الدولار مقابل الريال اليمني (ر.ي / $)"}</label>
+              <input type="number" id="settings-rate" value="${escapeHtml(state.exchangeRateYer)}" />
+            </div>
+
+            <button type="button" class="btn-primary" style="margin-top:8px;" onclick="saveAppSettings()">
+              💾 ${isEn ? "Save Settings" : "حفظ الإعدادات"}
+            </button>
+          </div>
+
+          <div class="card">
+            <div class="row-flex" style="justify-content:space-between;">
+              <div>
+                <div class="muted">${isEn ? "Active Account:" : "الحساب الحالي:"}</div>
+                <div style="font-weight:700;">${escapeHtml(getGreetingName())}</div>
+              </div>
+              <button type="button" class="btn-outline" onclick="navigate('login')">
+                ${isEn ? "Login Screen" : "شاشة الدخول"}
+              </button>
+            </div>
+          </div>
+        </main>
+      `;
+    }
+
+    function saveAppSettings() {
+      const rateVal = Number(document.getElementById("settings-rate")?.value);
+      if (Number.isFinite(rateVal) && rateVal > 0) {
+        state.exchangeRateYer = rateVal;
+      }
+      state.ownerInfo = DEFAULT_OWNER_INFO;
+      saveState();
+      render();
+      showToast(state.lang === "en" ? "Settings saved" : "تم حفظ الإعدادات بنجاح");
+    }
+
+    function render() {
+      applyThemeAndLang();
+      const root = document.getElementById("app");
+      if (!root) return;
+
+      try {
+        let html = "";
+        switch (state.screen) {
+          case "login":
+            html = renderLoginScreen();
+            break;
+          case "home_calc":
+            html = renderHomeCalcScreen();
+            break;
+          case "factory_calc":
+            html = renderFactoryCalcScreen();
+            break;
+          case "pump_calc":
+            html = renderPumpCalcScreen();
+            break;
+          case "stores":
+            html = renderStoresScreen();
+            break;
+          case "studies":
+            html = renderStudiesScreen();
+            break;
+          case "instructions":
+            html = renderInstructionsScreen();
+            break;
+          case "settings":
+            html = renderSettingsScreen();
+            break;
+          case "home":
+          default:
+            html = renderHomeScreen();
+            break;
+        }
+        root.innerHTML = html;
+        if (state.cartModalOpen) {
+          renderCartModal();
+        }
+      } catch (err) {
+        root.innerHTML = `
+          <div class="card" style="margin:16px;">
+            <div style="font-weight:700; margin-bottom:6px;">SAM Calc</div>
+            <div class="muted" style="margin-bottom:10px;">${escapeHtml(err && err.message ? err.message : "Display error")}</div>
+            <button type="button" class="btn-primary" onclick="state = cloneDefaultState(); saveState(); render();">إعادة التحميل</button>
+          </div>
+        `;
+      }
+    }
+
+    window.addEventListener("error", function (e) {
+      const root = document.getElementById("app");
+      if (root && !root.innerHTML.trim()) {
+        root.innerHTML = `<div class="card" style="margin:16px;">SAM Calc — ${escapeHtml(e.message || "")}</div>`;
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
