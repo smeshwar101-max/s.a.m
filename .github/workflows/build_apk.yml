@@ -41,25 +41,46 @@ jobs:
           fi
           MANIFEST="android/app/src/main/AndroidManifest.xml"
           if [ -f "$MANIFEST" ] && ! grep -q "android.permission.INTERNET" "$MANIFEST"; then
-            sed -i 's/<application/<uses-permission android:name="android.permission.INTERNET" \/>\n    <application/' "$MANIFEST"
+            python3 - <<'PY'
+from pathlib import Path
+p = Path("android/app/src/main/AndroidManifest.xml")
+text = p.read_text(encoding="utf-8")
+target = "<application"
+perm = '<uses-permission android:name="android.permission.INTERNET" />\n    '
+if target in text and "android.permission.INTERNET" not in text:
+    p.write_text(text.replace(target, perm + target, 1), encoding="utf-8")
+PY
           fi
 
       - name: Fix Kotlin and NDK in generated Android project
         run: |
-          if [ -f "android/settings.gradle" ]; then
-            sed -i -E 's/(org\.jetbrains\.kotlin\.android["\'\']?\s*version\s*["\'\'])[^"\'\']+/"11.9.22/g' android/settings.gradle
-          fi
-          if [ -f "android/settings.gradle.kts" ]; then
-            sed -i -E 's/(kotlin\("android"\)\s*version\s*")[^"]+/11.9.22/g' android/settings.gradle.kts
-          fi
-          if [ -f "android/build.gradle" ]; then
-            sed -i -E 's/(ext\.kotlin_version\s*=\s*["\'\'])[^"\'\']+/"11.9.22/g' android/build.gradle
-          fi
-          GRADLE_APP="android/app/build.gradle.kts"
-          [ -f "android/app/build.gradle" ] && GRADLE_APP="android/app/build.gradle"
-          if [ -f "$GRADLE_APP" ]; then
-            sed -i -E 's/(ndkVersion\s*=\s*["\'\'])[^"\'\']+/"25.1.8937393/g' "$GRADLE_APP"
-          fi
+          python3 - <<'PY'
+import re
+from pathlib import Path
+
+def patch(path_str: str, patterns: list[tuple[str, str]]) -> None:
+    p = Path(path_str)
+    if not p.exists():
+        return
+    text = p.read_text(encoding="utf-8")
+    for pattern, repl in patterns:
+        text = re.sub(pattern, repl, text, flags=re.MULTILINE)
+    p.write_text(text, encoding="utf-8")
+
+patch("android/settings.gradle", [
+    (r'(org\.jetbrains\.kotlin\.android[\"\']?\s*version\s*[\"\'])[^\"\']+', r'\g<1>1.9.22'),
+])
+patch("android/settings.gradle.kts", [
+    (r'(kotlin\("android"\)\s*version\s*")[^"]+', r'\g<1>1.9.22'),
+])
+patch("android/build.gradle", [
+    (r'(ext\.kotlin_version\s*=\s*[\"\'])[^\"\']+', r'\g<1>1.9.22'),
+])
+for gradle_app in ("android/app/build.gradle", "android/app/build.gradle.kts"):
+    patch(gradle_app, [
+        (r'(ndkVersion\s*=\s*[\"\'])[^\"\']+', r'\g<1>25.1.8937393'),
+    ])
+PY
 
       - name: Install dependencies
         run: flutter pub get
