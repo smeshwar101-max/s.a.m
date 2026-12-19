@@ -39,22 +39,26 @@ jobs:
           if [ ! -d "android" ]; then
             flutter create --platforms=android --org com.samenergy.solarcalc --project-name sam_energy .
           fi
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          if [ -f "$MANIFEST" ] && ! grep -q "android.permission.INTERNET" "$MANIFEST"; then
+            sed -i 's/<application/<uses-permission android:name="android.permission.INTERNET" \/>\n    <application/' "$MANIFEST"
+          fi
 
       - name: Fix Kotlin and NDK in generated Android project
         run: |
           if [ -f "android/settings.gradle" ]; then
-            sed -i -E 's/(org\.jetbrains\.kotlin\.android["'\'']?\s+version\s+["'\''])[^"'\'']+/\11.9.22/g' android/settings.gradle
+            sed -i -E 's/(org\.jetbrains\.kotlin\.android["\'\']?\s*version\s*["\'\'])[^"\'\']+/"11.9.22/g' android/settings.gradle
           fi
           if [ -f "android/settings.gradle.kts" ]; then
-            sed -i -E 's/(kotlin\("android"\)\s+version\s+")[^"]+/\11.9.22/g' android/settings.gradle.kts
+            sed -i -E 's/(kotlin\("android"\)\s*version\s*")[^"]+/11.9.22/g' android/settings.gradle.kts
           fi
           if [ -f "android/build.gradle" ]; then
-            sed -i -E "s/(ext\.kotlin_version\s*=\s*['\"])[^'\"]+/\11.9.22/g" android/build.gradle
+            sed -i -E 's/(ext\.kotlin_version\s*=\s*["\'\'])[^"\'\']+/"11.9.22/g' android/build.gradle
           fi
-          GRADLE_APP="android/app/build.gradle"
-          [ -f "android/app/build.gradle.kts" ] && GRADLE_APP="android/app/build.gradle.kts"
+          GRADLE_APP="android/app/build.gradle.kts"
+          [ -f "android/app/build.gradle" ] && GRADLE_APP="android/app/build.gradle"
           if [ -f "$GRADLE_APP" ]; then
-            sed -i -E 's/(ndkVersion\s*=?\s*["'\''])[^"'\'']+/\125.1.8937393/g' "$GRADLE_APP"
+            sed -i -E 's/(ndkVersion\s*=\s*["\'\'])[^"\'\']+/"25.1.8937393/g' "$GRADLE_APP"
           fi
 
       - name: Install dependencies
