@@ -125,8 +125,7 @@ class _StoreInvoiceScreenState extends State<StoreInvoiceScreen> {
   @override
   void initState() {
     super.initState();
-    _api = widget.apiRepository ??
-        SamCalculatorApiRepository(baseUrl: 'https://admin-sam.onrender.com');
+    _api = widget.apiRepository ?? samPrefs.samApiRepository;
     _rateCtrl = TextEditingController(
       text: samPrefs.exchangeRateYer.toStringAsFixed(0),
     );

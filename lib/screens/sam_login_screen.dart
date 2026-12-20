@@ -36,8 +36,7 @@ class _SamLoginScreenState extends State<SamLoginScreen> {
   @override
   void initState() {
     super.initState();
-    _api = widget.apiRepository ??
-        SamCalculatorApiRepository(baseUrl: 'https://admin-sam.onrender.com');
+    _api = widget.apiRepository ?? samPrefs.samApiRepository;
   }
 
   @override
@@ -81,6 +80,8 @@ class _SamLoginScreenState extends State<SamLoginScreen> {
         throw StateError('لم يرجع الخادم رمز جلسة صالح.');
       }
 
+      await samPrefs.setAuthToken(token);
+
       final derivedName = email.contains('@') ? email.split('@').first : email;
       await _completeAuth({
         'mode': 'user',
@@ -98,14 +99,20 @@ class _SamLoginScreenState extends State<SamLoginScreen> {
   }
 
   Future<void> _handleGuestEntry() async {
-    _api.authToken = null;
-    await _completeAuth({
+    await samPrefs.clearSession();
+    widget.onAuthSuccess?.call({
       'mode': 'guest',
       'role': 'guest',
       'isGuest': true,
       'email': '',
       'name': 'زائر',
     });
+    if (!mounted) return;
+    if (widget.navigateToHomeOnSuccess) {
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(builder: (_) => const SamHomeMenuScreen()),
+      );
+    }
   }
 
   void _handleRegister() {
