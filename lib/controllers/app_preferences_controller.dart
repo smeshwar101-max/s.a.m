@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/study_models.dart';
+import '../repositories/sam_calculator_api_repository.dart';
 
 String formatYer(double amount, {String lang = 'ar'}) {
   final rounded = amount.round();
@@ -26,9 +27,14 @@ class AppPreferencesController extends ChangeNotifier {
   static const _kSessionName = 'sam_session_name';
   static const _kSessionEmail = 'sam_session_email';
   static const _kIsGuest = 'sam_is_guest';
+  static const _kAuthToken = 'sam_auth_token';
   static const _kStudiesJson = 'sam_saved_studies_v1';
 
   static const String defaultOwnerInfo = 'صادق مشوار — SAM Calc';
+
+  final SamCalculatorApiRepository samApiRepository = SamCalculatorApiRepository(
+    baseUrl: 'https://admin-sam.onrender.com',
+  );
 
   bool isDarkMode = false;
   String lang = 'ar';
@@ -36,15 +42,18 @@ class AppPreferencesController extends ChangeNotifier {
   double groundingUsd = 140.0;
   double exchangeRateYer = 530.0;
   String ownerInfo = defaultOwnerInfo;
-  String sessionName = 'صادق مشوار';
-  String sessionEmail = 'Sadekmushwar@gmail.com';
-  bool isGuest = false;
+  String sessionName = '';
+  String sessionEmail = '';
+  bool isGuest = true;
+  String? _authToken;
   final List<SavedStudyRecord> savedStudies = [];
 
   bool get isEnglish => lang == 'en';
+  String? get authToken => _authToken;
 
   String get greetingName {
     final raw = sessionName.trim();
+    if (isGuest) return 'زائر';
     if (raw.isEmpty || raw.toLowerCase() == 'sadekmushwar') return 'صادق مشوار';
     return raw;
   }
@@ -60,11 +69,16 @@ class AppPreferencesController extends ChangeNotifier {
     lang = savedLang == 'en' ? 'en' : 'ar';
     installRatePct = (prefs.getDouble(_kInstallRate) ?? 12.0).clamp(0.0, 50.0);
     groundingUsd = (prefs.getDouble(_kGroundingUsd) ?? 140.0).clamp(0.0, 2000.0);
-    exchangeRateYer = (prefs.getDouble(_kExchangeRateYer) ?? 530.0).clamp(1.0, 100000.0);
+    exchangeRateYer =
+        (prefs.getDouble(_kExchangeRateYer) ?? 530.0).clamp(1.0, 100000.0);
     ownerInfo = defaultOwnerInfo;
-    sessionName = prefs.getString(_kSessionName) ?? 'صادق مشوار';
-    sessionEmail = prefs.getString(_kSessionEmail) ?? 'Sadekmushwar@gmail.com';
-    isGuest = prefs.getBool(_kIsGuest) ?? false;
+    sessionName = prefs.getString(_kSessionName) ?? '';
+    sessionEmail = prefs.getString(_kSessionEmail) ?? '';
+    isGuest = prefs.getBool(_kIsGuest) ?? true;
+
+    final savedToken = prefs.getString(_kAuthToken)?.trim();
+    _authToken = (savedToken != null && savedToken.isNotEmpty) ? savedToken : null;
+    samApiRepository.authToken = _authToken;
 
     final rawStudies = prefs.getString(_kStudiesJson);
     savedStudies.clear();
@@ -82,12 +96,24 @@ class AppPreferencesController extends ChangeNotifier {
     }
   }
 
+  Future<void> setAuthToken(String? token) async {
+    final cleaned = token?.trim();
+    _authToken = (cleaned != null && cleaned.isNotEmpty) ? cleaned : null;
+    samApiRepository.authToken = _authToken;
+    final prefs = await SharedPreferences.getInstance();
+    if (_authToken == null) {
+      await prefs.remove(_kAuthToken);
+    } else {
+      await prefs.setString(_kAuthToken, _authToken!);
+    }
+  }
+
   Future<void> setLoggedInSession({
     required String name,
     required String email,
     required bool isGuest,
   }) async {
-    sessionName = name.trim().isEmpty ? (isGuest ? 'زائر' : 'صادق مشوار') : name.trim();
+    sessionName = name.trim().isEmpty ? (isGuest ? 'زائر' : 'مستخدم') : name.trim();
     sessionEmail = email.trim();
     this.isGuest = isGuest;
     ownerInfo = defaultOwnerInfo;
@@ -96,6 +122,11 @@ class AppPreferencesController extends ChangeNotifier {
     await prefs.setString(_kSessionName, sessionName);
     await prefs.setString(_kSessionEmail, sessionEmail);
     await prefs.setBool(_kIsGuest, this.isGuest);
+  }
+
+  Future<void> clearSession() async {
+    await setAuthToken(null);
+    await setLoggedInSession(name: 'زائر', email: '', isGuest: true);
   }
 
   Future<void> setLanguage(String newLang) async {
