@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
 import '../controllers/app_preferences_controller.dart';
+import '../repositories/sam_calculator_api_repository.dart';
 import 'home_menu_screen.dart';
 
 class SamLoginScreen extends StatefulWidget {
   final ValueChanged<Map<String, dynamic>>? onAuthSuccess;
   final bool navigateToHomeOnSuccess;
+  final SamCalculatorApiRepository? apiRepository;
 
   const SamLoginScreen({
     super.key,
     this.onAuthSuccess,
     this.navigateToHomeOnSuccess = true,
+    this.apiRepository,
   });
 
   @override
@@ -18,9 +21,10 @@ class SamLoginScreen extends StatefulWidget {
 
 class _SamLoginScreenState extends State<SamLoginScreen> {
   final _formKey = GlobalKey<FormState>();
-  final TextEditingController _emailController =
-      TextEditingController(text: 'Sadekmushwar@gmail.com');
+  final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
+  late final SamCalculatorApiRepository _api;
+
   bool _obscurePassword = true;
   bool _isSubmitting = false;
 
@@ -28,6 +32,13 @@ class _SamLoginScreenState extends State<SamLoginScreen> {
   static const Color _solarGold = Color(0xFFD4A017);
   static const Color _solarGreen = Color(0xFF1E7E34);
   static const Color _softBg = Color(0xFFF1F4F5);
+
+  @override
+  void initState() {
+    super.initState();
+    _api = widget.apiRepository ??
+        SamCalculatorApiRepository(baseUrl: 'https://admin-sam.onrender.com');
+  }
 
   @override
   void dispose() {
@@ -59,24 +70,35 @@ class _SamLoginScreenState extends State<SamLoginScreen> {
   Future<void> _handleSignIn() async {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _isSubmitting = true);
-    await Future<void>.delayed(const Duration(milliseconds: 200));
-    if (!mounted) return;
-    setState(() => _isSubmitting = false);
+
     final email = _emailController.text.trim();
-    final derivedName =
-        (email.isEmpty || email.toLowerCase().startsWith('sadekmushwar'))
-            ? 'صادق مشوار'
-            : email.split('@').first;
-    await _completeAuth({
-      'mode': 'user',
-      'role': 'user',
-      'isGuest': false,
-      'email': email,
-      'name': derivedName,
-    });
+    final password = _passwordController.text;
+
+    try {
+      await _api.login(phoneOrEmail: email, password: password);
+      final token = _api.authToken?.trim() ?? '';
+      if (token.isEmpty) {
+        throw StateError('لم يرجع الخادم رمز جلسة صالح.');
+      }
+
+      final derivedName = email.contains('@') ? email.split('@').first : email;
+      await _completeAuth({
+        'mode': 'user',
+        'role': 'user',
+        'isGuest': false,
+        'email': email,
+        'name': derivedName,
+        'token': token,
+      });
+    } catch (e) {
+      _showNotice('تعذر تسجيل الدخول: $e');
+    } finally {
+      if (mounted) setState(() => _isSubmitting = false);
+    }
   }
 
   Future<void> _handleGuestEntry() async {
+    _api.authToken = null;
     await _completeAuth({
       'mode': 'guest',
       'role': 'guest',
@@ -145,23 +167,13 @@ class _SamLoginScreenState extends State<SamLoginScreen> {
               child: const Text('إلغاء'),
             ),
             ElevatedButton(
-              onPressed: () async {
-                final email = emailCtrl.text.trim();
-                final name = nameCtrl.text.trim().isNotEmpty
-                    ? nameCtrl.text.trim()
-                    : (email.contains('@')
-                        ? email.split('@').first
-                        : 'مستخدم جديد');
+              onPressed: () {
                 Navigator.pop(ctx);
-                await _completeAuth({
-                  'mode': 'user',
-                  'role': 'user',
-                  'isGuest': false,
-                  'email': email,
-                  'name': name,
-                });
+                _showNotice(
+                  'إنشاء الحساب الجديد يتم عبر الإدارة أو تفعيل مسار التسجيل في الخادم.',
+                );
               },
-              child: const Text('إنشاء ودخول'),
+              child: const Text('إغلاق'),
             ),
           ],
         ),
@@ -174,7 +186,7 @@ class _SamLoginScreenState extends State<SamLoginScreen> {
     _showNotice(
       emailText.isEmpty
           ? 'يرجى إدخال البريد الإلكتروني أولاً لاستعادة كلمة السر.'
-          : 'تم إرسال طلب استعادة كلمة السر إلى $emailText',
+          : 'تواصل مع الإدارة لاستعادة كلمة السر للحساب $emailText',
     );
   }
 
