@@ -27,6 +27,27 @@ class SamCalculatorApiRepository {
           'Authorization': 'Bearer ${authToken!.trim()}',
       };
 
+  String? _extractToken(dynamic data) {
+    if (data is! Map) return null;
+    final map = Map<String, dynamic>.from(data);
+    final candidates = [
+      map['token'],
+      map['accessToken'],
+      map['access_token'],
+      map['jwt'],
+      if (map['data'] is Map) ...[
+        (map['data'] as Map)['token'],
+        (map['data'] as Map)['accessToken'],
+        (map['data'] as Map)['access_token'],
+      ],
+    ];
+    for (final raw in candidates) {
+      final cleaned = (raw ?? '').toString().trim();
+      if (cleaned.isNotEmpty) return cleaned;
+    }
+    return null;
+  }
+
   Future<dynamic> _request({
     required String method,
     required String path,
@@ -89,22 +110,47 @@ class SamCalculatorApiRepository {
         'password': password,
       },
     );
-    if (data is Map) {
-      final map = Map<String, dynamic>.from(data);
-      final token = (map['token'] ?? map['accessToken'] ?? '').toString().trim();
-      if (token.isNotEmpty) authToken = token;
-    }
+    final token = _extractToken(data);
+    if (token != null) authToken = token;
+  }
+
+  Future<void> register({
+    required String name,
+    required String phone,
+    required String email,
+    required String password,
+  }) async {
+    final data = await _request(
+      method: 'POST',
+      path: '/api/auth/register',
+      body: {
+        'name': name.trim(),
+        'phone': phone.trim(),
+        'email': email.trim(),
+        'password': password,
+      },
+    );
+    final token = _extractToken(data);
+    if (token != null) authToken = token;
   }
 
   Future<List<Map<String, dynamic>>> fetchActiveStores() async {
     final data = await _request(method: 'GET', path: '/api/workspace/bootstrap');
     if (data is! Map) return const [];
-    final rawStores = (data['stores'] as List?) ?? const [];
+    final root = Map<String, dynamic>.from(data);
+    final rawStores = (root['stores'] is List)
+        ? root['stores'] as List
+        : (root['data'] is Map && (root['data'] as Map)['stores'] is List)
+            ? (root['data'] as Map)['stores'] as List
+            : const [];
 
     return rawStores
         .where((e) => e is Map)
         .map((e) => Map<String, dynamic>.from(e as Map))
-        .where((store) => (store['is_active'] ?? store['isActive'] ?? true) == true)
+        .where((store) {
+          final active = store['is_active'] ?? store['isActive'] ?? true;
+          return active == true || active == 1;
+        })
         .toList();
   }
 
