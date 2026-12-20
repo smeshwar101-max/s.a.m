@@ -81,8 +81,18 @@ class SamCalculatorApiRepository {
       final rawBody = await response.transform(utf8.decoder).join();
 
       if (response.statusCode == 401) {
-        authToken = null;
-        throw HttpException('انتهت صلاحية الجلسة (401).', uri: uri);
+        final isAuthRoute =
+            path == '/api/auth/login' || path == '/api/auth/register';
+        if (!isAuthRoute) {
+          authToken = null;
+          throw HttpException('انتهت صلاحية الجلسة (401).', uri: uri);
+        }
+        throw HttpException(
+          rawBody.trim().isNotEmpty
+              ? rawBody
+              : 'فشل التحقق من بيانات الحساب (401).',
+          uri: uri,
+        );
       }
       if (response.statusCode < 200 || response.statusCode >= 300) {
         throw HttpException(
