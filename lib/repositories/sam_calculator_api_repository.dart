@@ -96,7 +96,7 @@ class SamCalculatorApiRepository {
     }
   }
 
-  Future<List>> fetchActiveStores() async {
+  Future<List<Map<String, dynamic>>> fetchActiveStores() async {
     final data = await _request(method: 'GET', path: '/api/workspace/bootstrap');
     if (data is! Map) return const [];
     final rawStores = (data['stores'] as List?) ?? const [];
