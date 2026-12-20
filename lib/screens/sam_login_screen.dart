@@ -120,69 +120,123 @@ class _SamLoginScreenState extends State<SamLoginScreen> {
     final nameCtrl = TextEditingController();
     final phoneCtrl = TextEditingController();
     final passCtrl = TextEditingController();
+    bool isRegistering = false;
 
     showDialog<void>(
       context: context,
-      builder: (ctx) => Directionality(
-        textDirection: TextDirection.rtl,
-        child: AlertDialog(
-          title: const Text('انشاء حساب جديد - SAM Calc'),
-          content: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                TextField(
-                  controller: nameCtrl,
-                  decoration: const InputDecoration(
-                    labelText: 'الاسم الكامل',
-                    border: OutlineInputBorder(),
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDialogState) => Directionality(
+          textDirection: TextDirection.rtl,
+          child: AlertDialog(
+            title: const Text('انشاء حساب جديد - SAM Calc'),
+            content: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  TextField(
+                    controller: nameCtrl,
+                    decoration: const InputDecoration(
+                      labelText: 'الاسم الكامل',
+                      border: OutlineInputBorder(),
+                    ),
                   ),
-                ),
-                const SizedBox(height: 10),
-                TextField(
-                  controller: phoneCtrl,
-                  keyboardType: TextInputType.phone,
-                  decoration: const InputDecoration(
-                    labelText: 'رقم الهاتف',
-                    border: OutlineInputBorder(),
+                  const SizedBox(height: 10),
+                  TextField(
+                    controller: phoneCtrl,
+                    keyboardType: TextInputType.phone,
+                    decoration: const InputDecoration(
+                      labelText: 'رقم الهاتف',
+                      border: OutlineInputBorder(),
+                    ),
                   ),
-                ),
-                const SizedBox(height: 10),
-                TextField(
-                  controller: emailCtrl,
-                  keyboardType: TextInputType.emailAddress,
-                  decoration: const InputDecoration(
-                    labelText: 'البريد الإلكتروني',
-                    border: OutlineInputBorder(),
+                  const SizedBox(height: 10),
+                  TextField(
+                    controller: emailCtrl,
+                    keyboardType: TextInputType.emailAddress,
+                    decoration: const InputDecoration(
+                      labelText: 'البريد الإلكتروني',
+                      border: OutlineInputBorder(),
+                    ),
                   ),
-                ),
-                const SizedBox(height: 10),
-                TextField(
-                  controller: passCtrl,
-                  obscureText: true,
-                  decoration: const InputDecoration(
-                    labelText: 'كلمة السر',
-                    border: OutlineInputBorder(),
+                  const SizedBox(height: 10),
+                  TextField(
+                    controller: passCtrl,
+                    obscureText: true,
+                    decoration: const InputDecoration(
+                      labelText: 'كلمة السر',
+                      border: OutlineInputBorder(),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
+            actions: [
+              TextButton(
+                onPressed: isRegistering ? null : () => Navigator.pop(ctx),
+                child: const Text('إلغاء'),
+              ),
+              ElevatedButton(
+                onPressed: isRegistering
+                    ? null
+                    : () async {
+                        final name = nameCtrl.text.trim();
+                        final phone = phoneCtrl.text.trim();
+                        final email = emailCtrl.text.trim();
+                        final password = passCtrl.text;
+
+                        if (name.isEmpty ||
+                            email.isEmpty ||
+                            password.trim().isEmpty) {
+                          _showNotice(
+                            'يرجى إدخال الاسم الكامل والبريد الإلكتروني وكلمة السر.',
+                          );
+                          return;
+                        }
+
+                        setDialogState(() => isRegistering = true);
+                        try {
+                          await _api.register(
+                            name: name,
+                            phone: phone,
+                            email: email,
+                            password: password,
+                          );
+                          final token = _api.authToken?.trim() ?? '';
+                          if (token.isEmpty) {
+                            throw StateError(
+                              'تم إنشاء الحساب لكن الخادم لم يرجع رمز جلسة (token).',
+                            );
+                          }
+
+                          await samPrefs.setAuthToken(token);
+                          if (!ctx.mounted) return;
+                          Navigator.pop(ctx);
+                          await _completeAuth({
+                            'mode': 'user',
+                            'role': 'customer',
+                            'isGuest': false,
+                            'email': email,
+                            'name': name,
+                            'token': token,
+                          });
+                        } catch (e) {
+                          _showNotice('تعذر إنشاء الحساب: $e');
+                        } finally {
+                          if (ctx.mounted) {
+                            setDialogState(() => isRegistering = false);
+                          }
+                        }
+                      },
+                child: isRegistering
+                    ? const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Text('إنشاء ودخول'),
+              ),
+            ],
           ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx),
-              child: const Text('إلغاء'),
-            ),
-            ElevatedButton(
-              onPressed: () {
-                Navigator.pop(ctx);
-                _showNotice(
-                  'إنشاء الحساب الجديد يتم عبر الإدارة أو تفعيل مسار التسجيل في الخادم.',
-                );
-              },
-              child: const Text('إغلاق'),
-            ),
-          ],
         ),
       ),
     );
