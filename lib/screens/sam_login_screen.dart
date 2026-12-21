@@ -4,7 +4,7 @@ import '../repositories/sam_calculator_api_repository.dart';
 import 'home_menu_screen.dart';
 
 class SamLoginScreen extends StatefulWidget {
-  final ValueChanged<Map<String, dynamic>>? onAuthSuccess;
+  final ValueChanged>? onAuthSuccess;
   final bool navigateToHomeOnSuccess;
   final SamCalculatorApiRepository? apiRepository;
 
@@ -120,6 +120,9 @@ class _SamLoginScreenState extends State<SamLoginScreen> {
     final nameCtrl = TextEditingController();
     final phoneCtrl = TextEditingController();
     final passCtrl = TextEditingController();
+    final confirmPassCtrl = TextEditingController();
+    bool obscurePass = true;
+    bool obscureConfirmPass = true;
     bool isRegistering = false;
 
     showDialog<void>(
@@ -161,10 +164,42 @@ class _SamLoginScreenState extends State<SamLoginScreen> {
                   const SizedBox(height: 10),
                   TextField(
                     controller: passCtrl,
-                    obscureText: true,
-                    decoration: const InputDecoration(
+                    obscureText: obscurePass,
+                    decoration: InputDecoration(
                       labelText: 'كلمة السر',
-                      border: OutlineInputBorder(),
+                      border: const OutlineInputBorder(),
+                      suffixIcon: IconButton(
+                        tooltip: obscurePass ? 'إظهار كلمة السر' : 'إخفاء كلمة السر',
+                        icon: Icon(
+                          obscurePass
+                              ? Icons.visibility_outlined
+                              : Icons.visibility_off_outlined,
+                        ),
+                        onPressed: () =>
+                            setDialogState(() => obscurePass = !obscurePass),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  TextField(
+                    controller: confirmPassCtrl,
+                    obscureText: obscureConfirmPass,
+                    decoration: InputDecoration(
+                      labelText: 'تأكيد كلمة السر',
+                      border: const OutlineInputBorder(),
+                      suffixIcon: IconButton(
+                        tooltip: obscureConfirmPass
+                            ? 'إظهار تأكيد كلمة السر'
+                            : 'إخفاء تأكيد كلمة السر',
+                        icon: Icon(
+                          obscureConfirmPass
+                              ? Icons.visibility_outlined
+                              : Icons.visibility_off_outlined,
+                        ),
+                        onPressed: () => setDialogState(
+                          () => obscureConfirmPass = !obscureConfirmPass,
+                        ),
+                      ),
                     ),
                   ),
                 ],
@@ -183,13 +218,19 @@ class _SamLoginScreenState extends State<SamLoginScreen> {
                         final phone = phoneCtrl.text.trim();
                         final email = emailCtrl.text.trim();
                         final password = passCtrl.text;
+                        final confirmPassword = confirmPassCtrl.text;
 
                         if (name.isEmpty ||
                             email.isEmpty ||
-                            password.trim().isEmpty) {
+                            password.trim().isEmpty ||
+                            confirmPassword.trim().isEmpty) {
                           _showNotice(
-                            'يرجى إدخال الاسم الكامل والبريد الإلكتروني وكلمة السر.',
+                            'يرجى إدخال الاسم الكامل والبريد الإلكتروني وكلمة السر وتأكيدها.',
                           );
+                          return;
+                        }
+                        if (password != confirmPassword) {
+                          _showNotice('كلمتا السر غير متطابقتين.');
                           return;
                         }
 
