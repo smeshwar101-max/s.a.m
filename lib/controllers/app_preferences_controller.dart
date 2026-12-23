@@ -28,7 +28,8 @@ class AppPreferencesController extends ChangeNotifier {
   static const _kSessionEmail = 'sam_session_email';
   static const _kIsGuest = 'sam_is_guest';
   static const _kAuthToken = 'sam_auth_token';
-  static const _kStudiesJson = 'sam_saved_studies_v1';
+  static const _kLegacyStudiesJson = 'sam_saved_studies_v1';
+  static const _kStudiesPrefix = 'sam_saved_studies_user_v2_';
 
   static const String defaultOwnerInfo = 'صادق مشوار — SAM Calc';
 
@@ -46,10 +47,22 @@ class AppPreferencesController extends ChangeNotifier {
   String sessionEmail = '';
   bool isGuest = true;
   String? _authToken;
+  int sessionRevision = 0;
   final List<SavedStudyRecord> savedStudies = [];
 
   bool get isEnglish => lang == 'en';
   String? get authToken => _authToken;
+
+  String get currentAccountKey {
+    if (isGuest) return 'guest';
+    final email = sessionEmail.trim().toLowerCase();
+    if (email.isNotEmpty) return 'email_$email';
+    final name = sessionName.trim().toLowerCase();
+    if (name.isNotEmpty) return 'name_$name';
+    return 'guest';
+  }
+
+  String _studiesKeyFor(String accountKey) => '$_kStudiesPrefix$accountKey';
 
   String get greetingName {
     final raw = sessionName.trim();
@@ -60,6 +73,43 @@ class AppPreferencesController extends ChangeNotifier {
 
   String get greetingText {
     return isEnglish ? 'Welcome, $greetingName' : 'مرحبا $greetingName';
+  }
+
+  List<SavedStudyRecord> _decodeStudies(String? rawJson) {
+    final result = <SavedStudyRecord>[];
+    if (rawJson == null || rawJson.isEmpty) return result;
+    try {
+      final decoded = jsonDecode(rawJson);
+      if (decoded is List) {
+        for (final item in decoded) {
+          if (item is Map<String, dynamic>) {
+            result.add(SavedStudyRecord.fromJson(item));
+          } else if (item is Map) {
+            result.add(SavedStudyRecord.fromJson(Map<String, dynamic>.from(item)));
+          }
+        }
+      }
+    } catch (_) {}
+    return result;
+  }
+
+  Future<void> _loadStudiesForCurrentAccount(SharedPreferences prefs) async {
+    final key = _studiesKeyFor(currentAccountKey);
+    var raw = prefs.getString(key);
+
+    // ترحيل لمرة واحدة للدراسات القديمة إن وُجدت ولم يُنشأ سجل خاص بالحساب بعد
+    if ((raw == null || raw.isEmpty) && !isGuest) {
+      final legacy = prefs.getString(_kLegacyStudiesJson);
+      if (legacy != null && legacy.isNotEmpty) {
+        raw = legacy;
+        await prefs.setString(key, legacy);
+        await prefs.remove(_kLegacyStudiesJson);
+      }
+    }
+
+    savedStudies
+      ..clear()
+      ..addAll(_decodeStudies(raw));
   }
 
   Future<void> loadSavedPreferences() async {
@@ -80,20 +130,8 @@ class AppPreferencesController extends ChangeNotifier {
     _authToken = (savedToken != null && savedToken.isNotEmpty) ? savedToken : null;
     samApiRepository.authToken = _authToken;
 
-    final rawStudies = prefs.getString(_kStudiesJson);
-    savedStudies.clear();
-    if (rawStudies != null && rawStudies.isNotEmpty) {
-      try {
-        final decoded = jsonDecode(rawStudies);
-        if (decoded is List) {
-          for (final item in decoded) {
-            if (item is Map<String, dynamic>) {
-              savedStudies.add(SavedStudyRecord.fromJson(item));
-            }
-          }
-        }
-      } catch (_) {}
-    }
+    await _loadStudiesForCurrentAccount(prefs);
+    notifyListeners();
   }
 
   Future<void> setAuthToken(String? token) async {
@@ -113,20 +151,37 @@ class AppPreferencesController extends ChangeNotifier {
     required String email,
     required bool isGuest,
   }) async {
+    final previousKey = currentAccountKey;
     sessionName = name.trim().isEmpty ? (isGuest ? 'زائر' : 'مستخدم') : name.trim();
     sessionEmail = email.trim();
     this.isGuest = isGuest;
     ownerInfo = defaultOwnerInfo;
-    notifyListeners();
+
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_kSessionName, sessionName);
     await prefs.setString(_kSessionEmail, sessionEmail);
     await prefs.setBool(_kIsGuest, this.isGuest);
+
+    if (previousKey != currentAccountKey) {
+      sessionRevision++;
+      await _loadStudiesForCurrentAccount(prefs);
+    }
+    notifyListeners();
   }
 
   Future<void> clearSession() async {
     await setAuthToken(null);
-    await setLoggedInSession(name: 'زائر', email: '', isGuest: true);
+    sessionName = 'زائر';
+    sessionEmail = '';
+    isGuest = true;
+    sessionRevision++;
+    savedStudies.clear();
+
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_kSessionName, sessionName);
+    await prefs.setString(_kSessionEmail, sessionEmail);
+    await prefs.setBool(_kIsGuest, isGuest);
+    notifyListeners();
   }
 
   Future<void> setLanguage(String newLang) async {
@@ -139,7 +194,7 @@ class AppPreferencesController extends ChangeNotifier {
   Future<void> _persistStudies() async {
     final prefs = await SharedPreferences.getInstance();
     final encoded = jsonEncode(savedStudies.map((e) => e.toJson()).toList());
-    await prefs.setString(_kStudiesJson, encoded);
+    await prefs.setString(_studiesKeyFor(currentAccountKey), encoded);
   }
 
   Future<void> addStudyRecord(SavedStudyRecord record) async {
@@ -205,3 +260,4 @@ double calcStandardCableMm2({
   }
   return 240.0;
 }
+
