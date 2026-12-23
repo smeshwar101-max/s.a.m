@@ -4,7 +4,7 @@ import '../repositories/sam_calculator_api_repository.dart';
 import 'home_menu_screen.dart';
 
 class SamLoginScreen extends StatefulWidget {
-  final ValueChanged<Map<String, dynamic>>? onAuthSuccess;
+  final ValueChanged>? onAuthSuccess;
   final bool navigateToHomeOnSuccess;
   final SamCalculatorApiRepository? apiRepository;
 
@@ -52,6 +52,12 @@ class _SamLoginScreenState extends State<SamLoginScreen> {
   }
 
   Future<void> _completeAuth(Map<String, dynamic> session) async {
+    final token = (session['token'] ?? '').toString().trim();
+    if (token.isNotEmpty) {
+      await samPrefs.setAuthToken(token);
+      _api.authToken = token;
+    }
+
     await samPrefs.setLoggedInSession(
       name: (session['name'] ?? '').toString(),
       email: (session['email'] ?? '').toString(),
@@ -80,8 +86,6 @@ class _SamLoginScreenState extends State<SamLoginScreen> {
         throw StateError('لم يرجع الخادم رمز جلسة صالح.');
       }
 
-      await samPrefs.setAuthToken(token);
-
       final derivedName = email.contains('@') ? email.split('@').first : email;
       await _completeAuth({
         'mode': 'user',
@@ -99,7 +103,10 @@ class _SamLoginScreenState extends State<SamLoginScreen> {
   }
 
   Future<void> _handleGuestEntry() async {
+    _api.authToken = null;
     await samPrefs.clearSession();
+    _emailController.clear();
+    _passwordController.clear();
     widget.onAuthSuccess?.call({
       'mode': 'guest',
       'role': 'guest',
@@ -249,7 +256,6 @@ class _SamLoginScreenState extends State<SamLoginScreen> {
                             );
                           }
 
-                          await samPrefs.setAuthToken(token);
                           if (!ctx.mounted) return;
                           Navigator.pop(ctx);
                           await _completeAuth({
