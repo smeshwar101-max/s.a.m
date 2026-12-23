@@ -118,6 +118,9 @@ class _StoreInvoiceScreenState extends State<StoreInvoiceScreen> {
   bool _withInstall = true;
   bool _withGrounding = true;
 
+  String _trackedAccountKey = samPrefs.currentAccountKey;
+  int _trackedSessionRevision = samPrefs.sessionRevision;
+
   final List<_CartItem> _cart = [];
   final TextEditingController _phoneCtrl = TextEditingController();
   late final TextEditingController _rateCtrl;
@@ -129,10 +132,24 @@ class _StoreInvoiceScreenState extends State<StoreInvoiceScreen> {
     _rateCtrl = TextEditingController(
       text: samPrefs.exchangeRateYer.toStringAsFixed(0),
     );
+    samPrefs.addListener(_onPrefsChanged);
     _loadStoresFromServer();
   }
 
-  Future<void> _loadStoresFromServer() async {
+  void _onPrefsChanged() {
+    if (!mounted) return;
+    if (_trackedAccountKey != samPrefs.currentAccountKey ||
+        _trackedSessionRevision != samPrefs.sessionRevision) {
+      _trackedAccountKey = samPrefs.currentAccountKey;
+      _trackedSessionRevision = samPrefs.sessionRevision;
+      _cart.clear();
+      _phoneCtrl.clear();
+      _rateCtrl.text = samPrefs.exchangeRateYer.toStringAsFixed(0);
+      _loadStoresFromServer(seedDefaultStudyItem: false);
+    }
+  }
+
+  Future<void> _loadStoresFromServer({bool seedDefaultStudyItem = true}) async {
     setState(() {
       _loadingStores = true;
       _storesError = null;
@@ -163,7 +180,10 @@ class _StoreInvoiceScreenState extends State<StoreInvoiceScreen> {
         _loadingStores = false;
       });
 
-      if (widget.defaultBaseUsd > 0 && _selectedStore != null && _cart.isEmpty) {
+      if (seedDefaultStudyItem &&
+          widget.defaultBaseUsd > 0 &&
+          _selectedStore != null &&
+          _cart.isEmpty) {
         _cart.add(
           _CartItem(
             storeId: _selectedStore!.id,
@@ -194,6 +214,7 @@ class _StoreInvoiceScreenState extends State<StoreInvoiceScreen> {
 
   @override
   void dispose() {
+    samPrefs.removeListener(_onPrefsChanged);
     _phoneCtrl.dispose();
     _rateCtrl.dispose();
     super.dispose();
@@ -232,38 +253,12 @@ class _StoreInvoiceScreenState extends State<StoreInvoiceScreen> {
 
   double get _totalUsd => _subUsd + _installUsd;
 
-  void _addProductToCart(_StoreProduct product) {
-    final store = _selectedStore;
-    if (store == null) return;
-    final idx = _cart.indexWhere(
-      (c) => c.storeId == store.id && c.product.id == product.id,
-    );
-    setState(() {
-      if (idx >= 0) {
-        _cart[idx].qty += 1;
-      } else {
-        _cart.add(
-          _CartItem(
-            storeId: store.id,
-            storeName: store.name,
-            product: product,
-          ),
-        );
-      }
-    });
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('تمت إضافة "${product.name}" إلى السلة'),
-        duration: const Duration(seconds: 1),
-      ),
-    );
-  }
-
   String _buildInvoiceText() {
     final storeName = _selectedStore?.name ?? 'غير محدد';
     final phone = _phoneCtrl.text.trim();
     return [
       'طلب فاتورة منظومة شمسية - $storeName',
+      'الحساب: ${samPrefs.greetingName}',
       if (phone.isNotEmpty) 'رقم تواصل العميل: $phone',
       if (widget.defaultSummary.isNotEmpty)
         'تفاصيل الدراسة: ${widget.defaultSummary}',
@@ -284,7 +279,9 @@ class _StoreInvoiceScreenState extends State<StoreInvoiceScreen> {
     final orderId = 'ord_${DateTime.now().millisecondsSinceEpoch}';
     final requester = _phoneCtrl.text.trim().isNotEmpty
         ? _phoneCtrl.text.trim()
-        : 'عميل الحاسبة';
+        : (samPrefs.sessionEmail.isNotEmpty
+            ? samPrefs.sessionEmail
+            : samPrefs.greetingName);
 
     try {
       await _api.sendOrder(
@@ -299,6 +296,7 @@ class _StoreInvoiceScreenState extends State<StoreInvoiceScreen> {
       if (!sheetContext.mounted) return;
       Navigator.pop(sheetContext);
       if (!mounted) return;
+      setState(() => _cart.clear());
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('تم إرسال الفاتورة إلى ${store.name}')),
       );
@@ -499,7 +497,7 @@ class _StoreInvoiceScreenState extends State<StoreInvoiceScreen> {
           title: const Text('متاجر المنظومات والفاتورة'),
           actions: [
             IconButton(
-              onPressed: _loadStoresFromServer,
+              onPressed: () => _loadStoresFromServer(seedDefaultStudyItem: false),
               icon: const Icon(Icons.refresh),
               tooltip: 'تحديث المتاجر',
             ),
@@ -625,3 +623,4 @@ class _StoreInvoiceScreenState extends State<StoreInvoiceScreen> {
     );
   }
 }
+
