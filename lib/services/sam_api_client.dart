@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'remote_audit_sender.dart';
 
 class SamRemoteProduct {
   final String id;
@@ -105,8 +106,42 @@ class SamCalculatorApiClient {
       final res = await req.close().timeout(timeout);
       if (res.statusCode < 200 || res.statusCode >= 300) {
         final errBody = await res.transform(utf8.decoder).join();
+        await RemoteAuditSender.sendEvent(
+          actionType: 'order_submit_failed',
+          summary:
+              'فشل إرسال فاتورة ($orderId) للمتجر: $storeName (${res.statusCode})',
+          baseUrl: baseUrl,
+          bearerToken: authToken,
+          actorName: requesterName,
+          targetId: orderId,
+          success: false,
+        );
         throw HttpException('فشل إرسال الفاتورة (${res.statusCode}): $errBody');
       }
+
+      await RemoteAuditSender.sendEvent(
+        actionType: 'order_submitted',
+        summary:
+            'تم إرسال فاتورة ($orderId) للمتجر: $storeName بإجمالي $totalAmount',
+        baseUrl: baseUrl,
+        bearerToken: authToken,
+        actorName: requesterName,
+        targetId: orderId,
+        success: true,
+      );
+    } on HttpException {
+      rethrow;
+    } catch (e) {
+      await RemoteAuditSender.sendEvent(
+        actionType: 'order_submit_failed',
+        summary: 'تعذر إرسال فاتورة ($orderId) للمتجر: $storeName — $e',
+        baseUrl: baseUrl,
+        bearerToken: authToken,
+        actorName: requesterName,
+        targetId: orderId,
+        success: false,
+      );
+      rethrow;
     } finally {
       client.close(force: true);
     }
