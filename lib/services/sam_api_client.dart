@@ -68,7 +68,7 @@ class SamCalculatorApiClient {
           ? (decoded['products'] as List?) ?? const []
           : const [];
       return list
-          .whereType<Map<String, dynamic>>()
+          .whereType>()
           .map(SamRemoteProduct.fromJson)
           .toList();
     } finally {
@@ -83,6 +83,7 @@ class SamCalculatorApiClient {
     required String requesterName,
     required double totalAmount,
     String? linkedStudyId,
+    String? actorEmail,
   }) async {
     final client = HttpClient()..connectionTimeout = timeout;
     try {
@@ -97,6 +98,8 @@ class SamCalculatorApiClient {
         'store_id': storeId,
         'store_name': storeName,
         'requester_name': requesterName,
+        if (actorEmail != null && actorEmail.trim().isNotEmpty)
+          'requester_email': actorEmail.trim(),
         'linked_study_id': linkedStudyId,
         'total_amount': totalAmount,
         'status': 'pending',
@@ -147,3 +150,4 @@ class SamCalculatorApiClient {
     }
   }
 }
+
