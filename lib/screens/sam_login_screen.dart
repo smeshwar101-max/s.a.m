@@ -4,7 +4,7 @@ import '../repositories/sam_calculator_api_repository.dart';
 import 'home_menu_screen.dart';
 
 class SamLoginScreen extends StatefulWidget {
-  final ValueChanged>? onAuthSuccess;
+  final ValueChanged<Map<String, dynamic>>? onAuthSuccess;
   final bool navigateToHomeOnSuccess;
   final SamCalculatorApiRepository? apiRepository;
 
