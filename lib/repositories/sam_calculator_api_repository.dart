@@ -144,7 +144,7 @@ class SamCalculatorApiRepository {
     if (token != null) authToken = token;
   }
 
-  Future<List>> fetchActiveStores() async {
+  Future<List<Map<String, dynamic>>> fetchActiveStores() async {
     final data = await _request(method: 'GET', path: '/api/workspace/bootstrap');
     if (data is! Map) return const [];
     final root = Map<String, dynamic>.from(data);
@@ -208,4 +208,3 @@ class SamCalculatorApiRepository {
     );
   }
 }
-
